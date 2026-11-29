@@ -7,8 +7,8 @@ import { GTM_CONTAINER_ID } from "@/lib/analytics"
  *
  * The container holds the GA4 tags, so this is the only measurement script the
  * site ships — see `lib/analytics.ts` for why a `gtag.js` snippet must not sit
- * beside it. Renders nothing when `NEXT_PUBLIC_GTM_ID` is unset, which is how
- * local development and previews stay out of the reports.
+ * beside it. Renders nothing when `NEXT_PUBLIC_GTM_CONTAINER_ID` is unset,
+ * which is how local development and previews stay out of the reports.
  *
  * `afterInteractive` lets the page paint first and still runs the loader before
  * hydration settles, which is early enough for the container's "All Pages" tag.

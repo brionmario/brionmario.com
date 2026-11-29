@@ -2,17 +2,19 @@
  * Analytics wiring for the site.
  *
  * Measurement is delegated entirely to Google Tag Manager: the container
- * (`NEXT_PUBLIC_GTM_ID`) already owns the GA4 tags, the measurement ID and the
- * triggers, so the app ships the container loader and nothing else. Adding a
- * `gtag.js` snippet alongside it would double-count every page view, because
- * the container's own "All Pages" tag already sends one.
+ * (`NEXT_PUBLIC_GTM_CONTAINER_ID`) already owns the GA4 tags, the measurement
+ * ID and the triggers, so the app ships the container loader and nothing
+ * else. Adding a `gtag.js` snippet alongside it would double-count every page
+ * view, because the container's own "All Pages" tag already sends one.
  *
- * Nothing loads unless the container ID is set, which keeps local development
- * and preview deployments out of the reports by default.
+ * Nothing loads unless the container ID is set. Note that the Vercel project
+ * sets it on development and preview too, so a `vercel env pull` will report
+ * local traffic into the live property.
  */
 
 /** The GTM container to load, or `undefined` when analytics is switched off. */
-export const GTM_CONTAINER_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim() || undefined
+export const GTM_CONTAINER_ID =
+  process.env.NEXT_PUBLIC_GTM_CONTAINER_ID?.trim() || undefined
 
 /** Whether this environment should load the container at all. */
 export const isAnalyticsEnabled = Boolean(GTM_CONTAINER_ID)
@@ -40,7 +42,10 @@ declare global {
  * The queue is created on demand, so events pushed before the container
  * finishes loading are replayed once it does.
  */
-export function trackEvent(event: string, payload: Record<string, unknown> = {}): void {
+export function trackEvent(
+  event: string,
+  payload: Record<string, unknown> = {}
+): void {
   if (typeof window === "undefined" || !isAnalyticsEnabled) {
     return
   }

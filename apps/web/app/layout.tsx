@@ -99,7 +99,8 @@ export default function RootLayout({
         </ThemeProvider>
         {/*
           Measurement loads last: the container is not needed to render the
-          page, and it stays absent entirely unless NEXT_PUBLIC_GTM_ID is set.
+          page, and it stays absent entirely unless
+          NEXT_PUBLIC_GTM_CONTAINER_ID is set.
         */}
         <GoogleTagManager />
       </body>
