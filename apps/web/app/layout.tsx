@@ -4,6 +4,7 @@ import { Space_Grotesk, JetBrains_Mono } from "next/font/google"
 
 import "@workspace/ui/globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
+import { GoogleTagManager } from "@/components/analytics/google-tag-manager"
 import { SiteHeader } from "@/components/nav/site-header"
 import { SiteFooter } from "@/components/layout/site-footer"
 import { cn } from "@workspace/ui/lib/utils"
@@ -89,12 +90,18 @@ export default function RootLayout({
         goodBrush.variable
       )}
     >
-      <body className="font-sans overflow-x-clip">
+      {/* `grain` lays a fixed, blended noise field over the whole document. */}
+      <body className="grain font-sans overflow-x-clip">
         <ThemeProvider>
           <SiteHeader />
           <main className="min-h-screen">{children}</main>
           <SiteFooter />
         </ThemeProvider>
+        {/*
+          Measurement loads last: the container is not needed to render the
+          page, and it stays absent entirely unless NEXT_PUBLIC_GTM_ID is set.
+        */}
+        <GoogleTagManager />
       </body>
     </html>
   )
