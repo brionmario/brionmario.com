@@ -15,9 +15,7 @@ export const metadata: Metadata = {
 export default function ResearchPage() {
   return (
     <>
-      <section className="mx-auto max-w-[1240px] px-6 pt-16 pb-12 sm:px-7 sm:pt-[72px]">
-        <PageHeader eyebrow="Index / Peer reviewed" title="Research" />
-      </section>
+      <PageHeader eyebrow="Index / Peer reviewed" title="Research" />
 
       <section className="mx-auto max-w-[1240px] px-6 pb-28 sm:px-7">
         {publications.map((publication, index) => (

@@ -10,6 +10,7 @@ import {
   type CommunityEngagement,
 } from "@/lib/data/community"
 import { LiftCard } from "@/components/cards/lift-card"
+import { PageHeader } from "@/components/layout/section-heading"
 import { TalkPlayer } from "@/components/community/talk-player"
 import { Reveal } from "@/components/motion/reveal"
 import { MetaChip, MetaItem, MetaRow } from "@/components/ui/meta-row"
@@ -31,17 +32,11 @@ function cover(engagement: CommunityEngagement): string | null {
 export default function CommunityPage() {
   return (
     <>
-      <section className="mx-auto max-w-[1240px] px-6 pt-16 sm:px-7">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <h1 className="headline m-0 text-[clamp(3rem,11vw,8rem)] leading-[0.84] tracking-[-0.05em]">
-            On stage
-          </h1>
-          <p className="eyebrow max-w-[340px] text-muted-foreground">
-            {communityEngagements.length} talks, workshops and panels across
-            four countries
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        eyebrow="Index / Talks"
+        title="On stage"
+        aside={`${communityEngagements.length} talks, workshops and panels across four countries`}
+      />
 
       <section className="mx-auto max-w-[1240px] px-6 pt-10 sm:px-7">
         <Reveal>

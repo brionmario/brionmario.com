@@ -4,6 +4,7 @@ import { getAllBlogPosts } from "@/lib/blog-local"
 import { withTopic } from "@/lib/blog-topics"
 import { externalArticles } from "@/lib/data/articles"
 import { BlogIndex } from "@/components/blog/blog-index"
+import { PageHeader } from "@/components/layout/section-heading"
 import { CompactRow } from "@/components/cards/index-row"
 
 export const metadata: Metadata = {
@@ -17,14 +18,11 @@ export default function BlogPage() {
 
   return (
     <>
-      <section className="mx-auto max-w-[1240px] px-6 pt-16 sm:px-7">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <h1 className="headline m-0 text-[clamp(3rem,11vw,8rem)] leading-[0.84] tracking-[-0.05em]">
-            Writing
-          </h1>
-          <p className="eyebrow text-muted-foreground">{posts.length} posts</p>
-        </div>
-      </section>
+      <PageHeader
+        eyebrow="Index / Writing"
+        title="Writing"
+        aside={`${posts.length} posts`}
+      />
 
       <BlogIndex posts={posts} />
 

@@ -16,13 +16,11 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <>
-      <section className="mx-auto max-w-[1240px] px-6 pt-16 pb-10 sm:px-7 sm:pt-[72px]">
-        <PageHeader
-          eyebrow="Index / Open source"
-          title="Projects"
-          lede="Identity, security and developer tooling. Mostly the unglamorous plumbing that other people's logins depend on."
-        />
-      </section>
+      <PageHeader
+        eyebrow="Index / Open source"
+        title="Projects"
+        lede="Identity, security and developer tooling. Mostly the unglamorous plumbing that other people's logins depend on."
+      />
 
       <section className="mx-auto max-w-[1240px] px-6 pt-6 pb-28 sm:px-7">
         <div>
