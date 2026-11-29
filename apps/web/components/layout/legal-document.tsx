@@ -41,12 +41,14 @@ export function LegalDocument({
 }: LegalDocumentProps) {
   return (
     <>
-      <PageHeader
-        eyebrow={eyebrow}
-        title={title}
-        lede={lede}
-        aside={`Last updated / ${updated}`}
-      />
+      <section className="mx-auto max-w-[1240px] px-6 pt-16 pb-12 sm:px-7 sm:pt-[72px]">
+        <PageHeader
+          eyebrow={eyebrow}
+          title={title}
+          lede={lede}
+          aside={`Last updated / ${updated}`}
+        />
+      </section>
 
       <section className="mx-auto max-w-[1240px] px-6 pb-28 sm:px-7">
         <div className="max-w-[760px]">

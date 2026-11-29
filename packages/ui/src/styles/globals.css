@@ -232,45 +232,6 @@
     }
 }
 
-/*
- * Page grain. Flat #0b0d10 across a 1400px viewport is the look of a colour
- * declaration; a little fractal noise over the top is the look of something
- * printed. Fixed rather than per-section so the texture does not swim when the
- * page scrolls, and blended rather than laid on, so it darkens the paper and
- * lifts the ink instead of greying out both.
- */
-.grain::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 70;
-  pointer-events: none;
-  opacity: 0.055;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 160px 160px;
-}
-
-.dark .grain::after {
-  opacity: 0.085;
-  mix-blend-mode: screen;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  /* Marquee track — the list is rendered twice, so -50% is one seamless lap. */
-  .marquee-track {
-    animation: bm-marquee var(--marquee-duration, 38s) linear infinite;
-    }
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
-    }
-}
-
-@keyframes bm-marquee {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-50%, 0, 0); }
-}
-
 @keyframes bm-scrollhint {
   0%, 100% { transform: translateY(0); opacity: 0.5; }
   50% { transform: translateY(7px); opacity: 1; }

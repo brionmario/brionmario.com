@@ -45,14 +45,7 @@ export function BlogIndex({ posts }: BlogIndexProps) {
   return (
     <>
       <section className="mx-auto max-w-[1240px] px-6 sm:px-7">
-        {/*
-          A topic switcher, not a row of chips. Boxed pills with one filled
-          orange is the stock filter widget, and it sat especially badly under
-          a header built out of rules. These are words on a rule, the active
-          one holding the accent — the same device as the footer email and the
-          hero's WSO2 link, so the page runs on one idea instead of three.
-        */}
-        <div className="flex flex-wrap items-center gap-x-7 gap-y-1 border-b border-border pt-8">
+        <div className="flex flex-wrap gap-2 pt-9 pb-7">
           {ALL_TOPICS.map((name) => {
             const active = name === topic
 
@@ -63,10 +56,10 @@ export function BlogIndex({ posts }: BlogIndexProps) {
                 onClick={() => setTopic(name)}
                 aria-pressed={active}
                 className={cn(
-                  "eyebrow -mb-px border-b-2 py-3.5 transition-colors duration-200",
+                  "eyebrow border px-4 py-2.5 transition-colors duration-200",
                   active
-                    ? "border-primary font-semibold text-foreground"
-                    : "border-transparent text-muted-foreground hover:border-border-strong hover:text-foreground"
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border-strong text-muted-foreground hover:border-foreground hover:text-foreground"
                 )}
               >
                 {name}
