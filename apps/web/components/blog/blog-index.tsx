@@ -10,6 +10,7 @@ import { CompactRow } from "@/components/cards/index-row"
 import { LiftCard } from "@/components/cards/lift-card"
 import { Reveal } from "@/components/motion/reveal"
 import { MetaChip, MetaItem, MetaRow } from "@/components/ui/meta-row"
+import { ANALYTICS_EVENTS, trackEvent } from "@/lib/analytics"
 import { ALL_TOPICS, type TopicPost } from "@/lib/blog-topics"
 
 interface BlogIndexProps {
@@ -53,7 +54,16 @@ export function BlogIndex({ posts }: BlogIndexProps) {
               <button
                 key={name}
                 type="button"
-                onClick={() => setTopic(name)}
+                onClick={() => {
+                  // Re-clicking the active chip changes nothing, so it is
+                  // not worth a count.
+                  if (!active) {
+                    trackEvent(ANALYTICS_EVENTS.blogFilter, {
+                      blog_topic: name,
+                    })
+                  }
+                  setTopic(name)
+                }}
                 aria-pressed={active}
                 className={cn(
                   "eyebrow border px-4 py-2.5 transition-colors duration-200",

@@ -1,6 +1,7 @@
 import Link from "next/link"
 
 import { SocialIcon } from "@/components/icons/social-icon"
+import { FooterEmail } from "@/components/layout/footer-email"
 import { socialLinks } from "@/lib/data/socials"
 
 const EMAIL = "brionbmp@gmail.com"
@@ -10,12 +11,7 @@ export function SiteFooter() {
   return (
     <footer className="mt-20 px-6 pt-9 pb-7 sm:px-7">
       <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-x-8 gap-y-5">
-        <a
-          href={`mailto:${EMAIL}`}
-          className="border-b-2 border-primary pb-1 text-[22px] font-extrabold tracking-[-0.02em] transition-colors hover:text-primary"
-        >
-          {EMAIL}
-        </a>
+        <FooterEmail email={EMAIL} />
         {/* Icon-only links: the label moves to aria-label, and the 44px box
             keeps the tap target honest even though the glyph is 20px. */}
         <div className="-mr-2.5 flex flex-wrap items-center text-muted-foreground">

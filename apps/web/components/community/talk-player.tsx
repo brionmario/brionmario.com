@@ -3,6 +3,7 @@
 import { Play } from "lucide-react"
 import { useState } from "react"
 
+import { ANALYTICS_EVENTS, trackEvent } from "@/lib/analytics"
 import {
   embedUrl,
   thumbnailUrl,
@@ -40,7 +41,15 @@ export function TalkPlayer({ engagement, className }: TalkPlayerProps) {
   return (
     <button
       type="button"
-      onClick={() => setPlaying(true)}
+      onClick={() => {
+        // The only moment a watch is observable: the facade means nothing
+        // reaches youtube.com, and so nothing reaches analytics, until now.
+        trackEvent(ANALYTICS_EVENTS.talkPlay, {
+          talk_id: engagement.id,
+          talk_title: engagement.talk,
+        })
+        setPlaying(true)
+      }}
       aria-label={`Play “${engagement.talk}”`}
       className="group absolute inset-0 flex size-full items-center justify-center border-0 bg-transparent p-0"
     >

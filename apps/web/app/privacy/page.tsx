@@ -44,12 +44,13 @@ const sections: LegalSection[] = [
   {
     heading: "Analytics",
     body: [
-      "The site loads Google Tag Manager, which in turn loads Google Analytics 4. It records a page view when you open a page and when you move between pages, and from each request Google derives:",
+      "The site loads Google Tag Manager, which in turn loads Google Analytics 4. It records a page view when you open a page and when you move between pages, and a handful of named interactions besides. What that adds up to is:",
     ],
     bullets: [
       "Approximate location — country, and often region or city — worked out from your IP address",
       "Device, browser, operating system and screen size",
       "The page viewed, how you arrived, and how long the visit lasted",
+      "Three specific actions, if you take them: pressing play on an embedded talk, filtering the blog by topic, and clicking the email address in the footer. The first two record which talk and which topic. Nothing else on the site is counted, and nothing you type anywhere is",
       "A randomly generated identifier, stored in the cookies above, that links your page views into one visit",
     ],
   },
