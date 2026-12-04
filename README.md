@@ -1,5 +1,3 @@
-<div align="center">
-
 <a href="https://brionmario.com">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/banner-dark.png">
@@ -14,8 +12,6 @@
 **[Community](https://brionmario.com/community)** ·
 **[Research](https://brionmario.com/research)** ·
 **[About](https://brionmario.com/about)**
-
-</div>
 
 ---
 
