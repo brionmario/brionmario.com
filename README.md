@@ -1,6 +1,12 @@
 <div align="center">
 
-[![brionmario.com](.github/banner.png)](https://brionmario.com)
+<a href="https://brionmario.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/banner-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset=".github/banner-light.png">
+    <img alt="brionmario.com by Brion Mario" src=".github/banner-dark.png" width="400">
+  </picture>
+</a>
 
 **[Home](https://brionmario.com)** ·
 **[Blog](https://brionmario.com/blog)** ·
