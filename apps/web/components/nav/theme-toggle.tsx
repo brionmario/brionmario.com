@@ -25,22 +25,24 @@ export function ThemeToggle() {
       type="button"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
       aria-label="Toggle light and dark theme"
-      className="sky-toggle inline-flex size-9 items-center justify-center"
+      className="sky-toggle inline-flex size-10 items-center justify-center"
     >
-      <span className="sky-slot relative block h-6 w-11 overflow-hidden">
+      {/* A round porthole rather than a slot: the sky is cut by the circle, and
+          the horizon is the chord across it. */}
+      <span className="sky-slot relative block size-[34px] overflow-hidden rounded-full border border-border">
         {/* Stars arrive late and staggered, so night settles rather than snaps. */}
         <span
           aria-hidden
-          className="sky-star sky-star-1 absolute size-[1.5px] bg-foreground"
-          style={{ left: 7, top: 6 }}
+          className="sky-star sky-star-1 absolute size-[2px] bg-foreground"
+          style={{ left: 9, top: 9 }}
         />
         <span
           aria-hidden
-          className="sky-star sky-star-2 absolute size-[1.5px] bg-foreground"
-          style={{ left: 34, top: 4 }}
+          className="sky-star sky-star-2 absolute size-[2px] bg-foreground"
+          style={{ left: 24, top: 6 }}
         />
 
-        {/* The orbit: origin sits on the horizon, bodies at ±15px. */}
+        {/* The orbit: origin sits on the horizon, bodies at ±11px. */}
         <span
           aria-hidden
           className="sky-orbit absolute h-0 w-0"
@@ -48,14 +50,14 @@ export function ThemeToggle() {
         >
           <span
             className="absolute"
-            style={{ left: 0, top: -15, transform: "translate(-50%, -50%)" }}
+            style={{ left: 0, top: -11, transform: "translate(-50%, -50%)" }}
           >
             {/* Counter-rotated so the body never arrives upside down. */}
             <span className="sky-anti block">
               <svg
                 viewBox="-40 -40 80 80"
-                width="19"
-                height="19"
+                width="26"
+                height="26"
                 className="block overflow-visible"
               >
                 <g
@@ -80,12 +82,12 @@ export function ThemeToggle() {
 
           <span
             className="absolute"
-            style={{ left: 0, top: 15, transform: "translate(-50%, -50%)" }}
+            style={{ left: 0, top: 11, transform: "translate(-50%, -50%)" }}
           >
             <span className="sky-anti block">
               {/* The bite is cut in the page colour, so the crescent reads on
                   whatever the header is sitting over. */}
-              <svg viewBox="-24 -24 48 48" width="15" height="15" className="block">
+              <svg viewBox="-24 -24 48 48" width="18" height="18" className="block">
                 <circle cx="0" cy="0" r="17" fill="currentColor" />
                 <circle cx="-9" cy="-7" r="14" fill="var(--background)" />
               </svg>
@@ -93,8 +95,13 @@ export function ThemeToggle() {
           </span>
         </span>
 
-        {/* The horizon is the header's own hairline, continued. */}
-        <span aria-hidden className="sky-horizon absolute inset-x-0 bottom-0 h-px" />
+        {/* The horizon, drawn as the chord of the circle rather than the
+            bottom edge, so there is ground below it as well as sky above. */}
+        <span
+          aria-hidden
+          className="sky-horizon absolute inset-x-0 h-px"
+          style={{ top: 24 }}
+        />
       </span>
     </button>
   )
