@@ -6,13 +6,6 @@
   </picture>
 </a>
 
-**[Home](https://brionmario.com)** ·
-**[Blog](https://brionmario.com/blog)** ·
-**[Projects](https://brionmario.com/projects)** ·
-**[Community](https://brionmario.com/community)** ·
-**[Research](https://brionmario.com/research)** ·
-**[About](https://brionmario.com/about)**
-
 ---
 
 ## What's here
