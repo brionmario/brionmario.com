@@ -21,7 +21,7 @@ export default function AboutPage() {
 
   return (
     <>
-      <section className="relative mx-auto max-w-[1240px] px-6 pt-16 sm:px-7">
+      <section className="relative mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-block)]">
         {/* The photo is the backdrop: it runs off the right edge and the text
             sits on top of its dissolved left side. pointer-events-none so the
             paragraph stays selectable through it. */}
@@ -29,13 +29,13 @@ export default function AboutPage() {
 
         <p className="relative z-10 m-0 max-w-[600px] pt-[clamp(8rem,20vw,14rem)] pb-10 text-[clamp(1.35rem,3vw,2.1rem)] leading-[1.45] text-pretty md:max-w-[660px] md:pb-16 xl:max-w-[720px]">
           I&rsquo;m a fullstack engineer with{" "}
-          <strong className="font-extrabold">6+ years</strong> building
+          <strong className="font-semibold">6+ years</strong> building
           scalable, high-performant and secure software — most of it in identity
           and access management.
         </p>
       </section>
 
-      <section className="mx-auto max-w-[1240px] px-6 pt-10 sm:px-7">
+      <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-section)]">
         <div className="max-w-[760px]">
           <Disclosure
             openLabel="Hide the timeline"
@@ -52,25 +52,23 @@ export default function AboutPage() {
             {experience.map((entry) => (
               <div
                 key={entry.id}
-                className="grid grid-cols-1 gap-x-8 gap-y-2.5 py-7 md:grid-cols-[200px_minmax(0,1fr)]"
+                className="grid grid-cols-1 gap-x-14 gap-y-3 border-b border-border py-9 last:border-b-0 md:grid-cols-[220px_minmax(0,1fr)]"
               >
                 <div>
-                  <h3 className="m-0 text-lg font-extrabold tracking-[-0.02em]">
-                    {entry.company}
-                  </h3>
-                  <p className="eyebrow-sm mt-1.5 text-faint">
+                  <h3 className="card-title m-0">{entry.company}</h3>
+                  <p className="meta mt-2 text-muted-foreground">
                     {entry.location}
                   </p>
                 </div>
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col gap-2.5">
                   {entry.roles.map((role) => (
                     <div
                       key={role.title}
                       className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2"
                     >
-                      <span className="text-[15px]">{role.title}</span>
+                      <span className="text-[17px]">{role.title}</span>
                       <span
-                        className={`eyebrow-sm ${role.isCurrent ? "text-primary" : "text-faint"}`}
+                        className={`meta ${role.isCurrent ? "text-primary" : "text-muted-foreground"}`}
                       >
                         {role.period}
                       </span>
@@ -94,14 +92,16 @@ export default function AboutPage() {
             {honors.map((honor) => (
               <div
                 key={honor.id}
-                className="grid grid-cols-1 gap-x-7 gap-y-2 py-6 md:grid-cols-[110px_minmax(0,1fr)]"
+                className="grid grid-cols-1 gap-x-10 gap-y-2 border-b border-border py-7 last:border-b-0 md:grid-cols-[150px_minmax(0,1fr)]"
               >
-                <span className="eyebrow-sm pt-1 text-faint">{honor.date}</span>
+                <span className="meta pt-0.5 text-muted-foreground">
+                  {honor.date}
+                </span>
                 <div>
-                  <h3 className="m-0 text-[15px] leading-[1.4] font-semibold text-pretty">
+                  <h3 className="m-0 text-[17px] leading-[1.4] font-medium text-pretty">
                     {honor.title}
                   </h3>
-                  <p className="mt-1 text-[13px] text-muted-foreground">
+                  <p className="meta mt-1.5 text-muted-foreground">
                     {honor.issuer}
                   </p>
                 </div>
@@ -117,14 +117,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="mt-10 px-6 pt-10 pb-0 sm:px-7">
-        <div className="mx-auto max-w-[1240px]">
+      <section className="mt-10 px-[var(--gutter)] pt-[var(--space-section)] pb-0">
+        <div className="mx-auto max-w-[1800px]">
           <SectionHeading index="01" title="Off the clock" />
 
           <div className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2">
             {instagramAccounts.map((account) => (
               <Reveal key={account.handle}>
-                <div className="group flex h-full flex-col bg-card transition-[box-shadow] duration-200 hover:shadow-[10px_10px_0_var(--bm-accent)]">
+                <div className="group flex h-full flex-col border border-border bg-card transition-colors duration-200 hover:border-border-strong">
                   <div className="p-6">
                     <p className="eyebrow-sm mb-2 text-primary">
                       {account.label}
@@ -133,7 +133,7 @@ export default function AboutPage() {
                       href={account.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="headline m-0 inline-block text-[clamp(1.05rem,4.6vw,1.375rem)] break-words no-underline transition-colors hover:text-primary"
+                      className="card-title m-0 inline-block break-words no-underline transition-colors hover:text-primary"
                     >
                       {account.handle}
                     </a>
@@ -178,7 +178,7 @@ export default function AboutPage() {
                 <div className="flex flex-wrap items-baseline justify-between gap-4">
                   <div>
                     <p className="eyebrow-sm mb-2 text-primary">Passport</p>
-                    <h3 className="headline m-0 text-2xl">
+                    <h3 className="card-title m-0">
                       {visitedCountries.length} countries · {regions.size}{" "}
                       regions
                     </h3>
@@ -211,7 +211,7 @@ export default function AboutPage() {
       </section>
 
       <section>
-        <div className="mx-auto max-w-[1240px] px-6 pt-16 sm:px-7">
+        <div className="mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-block)]">
           <SectionHeading index="02" title="Where I've been" className="mb-8" />
         </div>
         <TravelMap />

@@ -14,11 +14,9 @@ export function SectionHeading({
   className,
 }: SectionHeadingProps) {
   return (
-    <div className={cn("flex items-baseline gap-4", className)}>
-      {index && <span className="eyebrow text-primary">{index}</span>}
-      <h2 className="headline m-0 text-[clamp(1.6rem,4vw,2.6rem)] tracking-[-0.035em]">
-        {title}
-      </h2>
+    <div className={cn("flex items-baseline gap-5", className)}>
+      {index && <span className="meta text-primary">{index}</span>}
+      <h2 className="section-title m-0">{title}</h2>
     </div>
   )
 }
@@ -47,18 +45,18 @@ export function PageHeader({
       )}
     >
       <div className="min-w-0">
-        {eyebrow && <p className="eyebrow mb-4 text-primary">{eyebrow}</p>}
-        <h1 className="headline m-0 text-[clamp(3rem,10vw,7.5rem)] leading-[0.88] tracking-[-0.045em]">
-          {title}
-        </h1>
+        {eyebrow && <p className="meta mb-5 text-primary">{eyebrow}</p>}
+        {/* The page title is the brush, same voice as the hero — one display
+            moment at the top, one at the close, and nothing in between. */}
+        <h1 className="brush m-0 text-[clamp(3.5rem,9vw,8.25rem)]">{title}</h1>
         {lede && (
-          <p className="mt-6 max-w-[620px] text-[17px] leading-[1.6] text-pretty text-muted-foreground">
+          <p className="lede mt-8 max-w-[560px] text-pretty text-muted-foreground">
             {lede}
           </p>
         )}
       </div>
       {aside && (
-        <p className="eyebrow max-w-[340px] text-muted-foreground">{aside}</p>
+        <p className="meta max-w-[340px] text-muted-foreground">{aside}</p>
       )}
     </div>
   )

@@ -61,7 +61,7 @@ export default async function PaperPage({ params }: Props) {
 
   return (
     <>
-      <section className="mx-auto max-w-[1240px] px-6 pt-14 sm:px-7">
+      <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-block)]">
         <Link
           href="/research"
           className="eyebrow inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-primary"
@@ -71,7 +71,7 @@ export default async function PaperPage({ params }: Props) {
         </Link>
       </section>
 
-      <section className="mx-auto grid max-w-[1240px] grid-cols-1 items-start gap-11 px-6 pt-9 sm:px-7 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <section className="mx-auto grid max-w-[1800px] grid-cols-1 items-start gap-11 px-[var(--gutter)] pt-[var(--space-section)] lg:grid-cols-[minmax(0,1fr)_340px]">
         <div>
           <MetaRow>
             <MetaChip>{publication.publisher}</MetaChip>
@@ -190,7 +190,7 @@ export default async function PaperPage({ params }: Props) {
       </section>
 
       {others.length > 0 && (
-        <section className="mx-auto max-w-[1240px] px-6 pt-16 pb-28 sm:px-7">
+        <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-section)] pb-[var(--space-section)]">
           <p className="eyebrow mb-1.5 text-faint">Other papers</p>
           {others.map((other) => (
             <CompactRow

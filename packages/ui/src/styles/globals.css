@@ -27,8 +27,22 @@
 
     --bm-accent: var(--bm-orange-500);
 
-    /* Headlines share Space Grotesk with the body copy — only the weight changes. */
+    /* Headlines share Archivo with the body copy — only the weight changes. */
     --font-heading: var(--font-sans);
+
+    /*
+     * Spatial system. The page is held off the window edge by a proportional
+     * gutter rather than a fixed column cap, so it breathes as the viewport
+     * grows; the clamp keeps it usable on a phone and stops it running away on
+     * a very wide display. At 1440px this resolves to 144px, which is the
+     * margin the reference site uses.
+     */
+    --gutter: clamp(24px, 10vw, 200px);
+
+    /* Vertical rhythm. These are deliberately large: the air between sections
+     * is what separates a designed page from a cramped one. */
+    --space-section: clamp(96px, 14vw, 224px);
+    --space-block: clamp(64px, 8vw, 144px);
 }
 
 /* Light theme — paper is the canvas, ink is the inverted surface. */
@@ -194,9 +208,134 @@
     }
 }
 
+/*
+ * Registered so they interpolate. A plain custom property is a string to the
+ * animation engine and would jump; `syntax` makes these a real angle and a
+ * real number, which is what lets the theme control animate at all — writing
+ * `rotate: 0deg` directly does not survive, since the CSS minifier folds a
+ * zero rotation to `rotate: none`, and `none` cannot interpolate with an
+ * angle.
+ */
+@property --sky-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --sky-scale {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --sky-body {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
 @layer components {
+  /* The proportional gutter, as a class for the containers that use it. */
+  .gutter {
+    padding-inline: var(--gutter);
+    }
+
   /*
-   * The small label that sits above or beside section content. Space Grotesk in
+   * The theme control's own motion.
+   *
+   * next-themes runs with `disableTransitionOnChange`, which injects
+   * `* { transition: none !important }` for one frame while it swaps the class
+   * — that is what stops the whole page muddily cross-fading, and we want to
+   * keep it. But it also freezes the one element that is supposed to animate
+   * through the swap. These rules are marked important and carry a class
+   * selector, so they outrank that `*` rule and the sun actually rises.
+   */
+  /*
+   * The angles are declared here rather than with Tailwind's `rotate-*`
+   * utilities because `rotate-0` — and even `rotate-[0deg]` — compile to
+   * `rotate: none`, and `none` does not interpolate with an angle: the browser
+   * holds the start value for the whole duration and then jumps. Writing
+   * `0deg` explicitly is what makes the sun travel instead of teleport.
+   *
+   * Tailwind v4 also writes `rotate` and `scale` as individual properties
+   * rather than into the `transform` shorthand, so the transitions name those
+   * properties directly.
+   */
+  .sky-orbit,
+  .sky-anti {
+    rotate: var(--sky-angle);
+    transition: --sky-angle 1100ms cubic-bezier(0.65, 0, 0.35, 1) !important;
+    }
+  /*
+   * Hover swells whichever body is up and brightens the horizon under it —
+   * the sky reacting to the pointer rather than a button lighting up. Scale is
+   * rotation-invariant, so it reads the same whether the sun or the moon is
+   * the one above the line.
+   */
+  .sky-anti {
+    scale: var(--sky-body);
+    transition:
+      --sky-angle 1100ms cubic-bezier(0.65, 0, 0.35, 1),
+      --sky-body 260ms cubic-bezier(0.34, 1.4, 0.64, 1) !important;
+    }
+  .sky-toggle:hover .sky-anti,
+  .sky-toggle:focus-visible .sky-anti {
+    --sky-body: 1.15;
+    }
+  .sky-horizon {
+    background-color: var(--border);
+    transition: background-color 260ms ease !important;
+    }
+  .sky-toggle:hover .sky-horizon,
+  .sky-toggle:focus-visible .sky-horizon {
+    background-color: var(--border-strong);
+    }
+  /* The slot is the hit target, so the focus ring belongs on it, not on the
+     36px box around it. */
+  .sky-toggle:focus-visible {
+    outline: none;
+    }
+  .sky-toggle:focus-visible .sky-slot {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    }
+  .sky-orbit { --sky-angle: 0deg; }
+  .sky-anti { --sky-angle: 0deg; }
+  .dark .sky-orbit { --sky-angle: 180deg; }
+  .dark .sky-anti { --sky-angle: -180deg; }
+
+  .sky-rays {
+    opacity: 1;
+    scale: var(--sky-scale);
+    --sky-scale: 1;
+    transform-origin: center;
+    transition:
+      opacity 600ms ease 200ms,
+      --sky-scale 900ms cubic-bezier(0.34, 1.3, 0.64, 1) 150ms !important;
+    }
+  .dark .sky-rays {
+    opacity: 0;
+    --sky-scale: 0.5;
+    }
+
+  .sky-star {
+    opacity: 0;
+    transition: opacity 700ms ease !important;
+    }
+  .dark .sky-star {
+    opacity: 1;
+    }
+  .sky-star-1 { transition-delay: 500ms !important; }
+  .sky-star-2 { transition-delay: 720ms !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sky-orbit, .sky-anti, .sky-rays, .sky-star {
+      transition-duration: 1ms !important;
+      transition-delay: 0ms !important;
+      }
+    }
+  /*
+   * The small label that sits above or beside section content. Archivo in
    * sentence case: uppercase mono at wide tracking is the one thing that read
    * as a generated template, so the whole UI now runs on a single family.
    * Mono is kept for code and nothing else.
@@ -217,10 +356,43 @@
     text-transform: none;
     line-height: 1.45;
     }
-  /* Display headline — the brush script used for the two big statements. */
+  /* Display headline — the brush script. Rationed to the page title and the
+     closing statement, so it stays a signature rather than a texture. */
   .brush {
     font-family: var(--font-brush);
     line-height: 0.92;
+    }
+  /*
+   * Section heading. Large and light rather than small and bold: the weight
+   * inversion is what keeps a dense page calm, and it lets the brush display
+   * carry all of the emphasis.
+   */
+  .section-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    text-transform: none;
+    }
+  /* The title of a card, a post row, a project — one step down from a section. */
+  .card-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.25rem, 2.2vw, 1.5625rem);
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    line-height: 1.3;
+    }
+  /* The paragraph directly under a title. */
+  .lede {
+    font-size: clamp(1.0625rem, 2vw, 1.25rem);
+    line-height: 1.6;
+    }
+  /* Dates, counts, tags — anything that annotates rather than says. */
+  .meta {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.4;
     }
   /* Heavy condensed-feeling uppercase headline. */
   .headline {

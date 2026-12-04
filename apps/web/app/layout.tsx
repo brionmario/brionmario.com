@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import localFont from "next/font/local"
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google"
+import { Archivo, JetBrains_Mono } from "next/font/google"
 
 import "@workspace/ui/globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -14,12 +14,12 @@ const goodBrush = localFont({
   variable: "--font-brush",
 })
 
-// Space Grotesk carries both body and headline weights in the design — one
-// family, 400 through 700, so the display headlines stay in the same voice as
-// the prose. Headings asking for 800/900 fall back to 700, the heaviest cut.
-const spaceGrotesk = Space_Grotesk({
+// Archivo carries both body and headline weights — one family for the whole UI,
+// as before, but a grotesque with a Franklin lineage rather than a geometric
+// one. It is variable across 100–900, so `.headline` finally gets the 900 it
+// asks for instead of falling back to 700.
+const archivo = Archivo({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
 })
 
@@ -86,7 +86,7 @@ export default function RootLayout({
       className={cn(
         "antialiased",
         jetbrainsMono.variable,
-        spaceGrotesk.variable,
+        archivo.variable,
         goodBrush.variable
       )}
     >

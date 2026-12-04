@@ -45,8 +45,8 @@ export function BlogIndex({ posts }: BlogIndexProps) {
 
   return (
     <>
-      <section className="mx-auto max-w-[1240px] px-6 sm:px-7">
-        <div className="flex flex-wrap gap-2 pt-9 pb-7">
+      <section className="mx-auto max-w-[1800px] px-[var(--gutter)]">
+        <div className="flex flex-wrap gap-2.5 pt-10 pb-10">
           {ALL_TOPICS.map((name) => {
             const active = name === topic
 
@@ -66,7 +66,7 @@ export function BlogIndex({ posts }: BlogIndexProps) {
                 }}
                 aria-pressed={active}
                 className={cn(
-                  "eyebrow border px-4 py-2.5 transition-colors duration-200",
+                  "meta border px-5 py-2.5 transition-colors duration-200",
                   active
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-border-strong text-muted-foreground hover:border-foreground hover:text-foreground"
@@ -80,7 +80,7 @@ export function BlogIndex({ posts }: BlogIndexProps) {
       </section>
 
       {featured && (
-        <section className="mx-auto max-w-[1240px] px-6 pt-11 sm:px-7">
+        <section className="mx-auto max-w-[1800px] px-[var(--gutter)]">
           <Reveal>
             <LiftCard href={`/blog/${featured.slug}`} lift="lg">
               <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
@@ -89,10 +89,10 @@ export function BlogIndex({ posts }: BlogIndexProps) {
                     <MetaRow className="mb-5">
                       <MetaChip>{topic === "All" ? "Latest" : topic}</MetaChip>
                     </MetaRow>
-                    <h2 className="headline m-0 text-[clamp(1.9rem,4.4vw,3.4rem)] tracking-[-0.035em] text-balance">
+                    <h2 className="section-title m-0 text-balance transition-colors duration-200 group-hover:text-primary">
                       {featured.title}
                     </h2>
-                    <p className="mt-5 max-w-[560px] text-base leading-[1.65] text-pretty text-muted-foreground">
+                    <p className="mt-6 max-w-[560px] text-[17px] leading-[1.65] text-pretty text-muted-foreground">
                       {featured.description}
                     </p>
                   </div>
@@ -103,7 +103,7 @@ export function BlogIndex({ posts }: BlogIndexProps) {
                         <MetaItem icon={Clock}>{featured.readingTime}</MetaItem>
                       )}
                     </MetaRow>
-                    <span className="eyebrow inline-flex items-center gap-2 text-primary">
+                    <span className="meta inline-flex items-center gap-2 text-primary">
                       Read post
                       <ArrowRight className="size-4 shrink-0" aria-hidden />
                     </span>
@@ -131,20 +131,20 @@ export function BlogIndex({ posts }: BlogIndexProps) {
         </section>
       )}
 
-      <section className="mx-auto max-w-[1240px] px-6 pt-16 pb-28 sm:px-7">
+      <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-section)] pb-[var(--space-section)]">
         {years.map((group) => (
           <div
             key={group.year}
-            className="grid grid-cols-1 gap-x-7 pt-6 md:grid-cols-[170px_minmax(0,1fr)]"
+            className="grid grid-cols-1 gap-x-10 pt-[var(--space-block)] first:pt-0 md:grid-cols-[170px_minmax(0,1fr)]"
           >
-            <div className="self-start pb-6 md:sticky md:top-24 md:pb-10">
+            <div className="self-start pb-7 md:sticky md:top-28 md:pb-10">
               <span
                 aria-hidden
                 className="block text-[clamp(2.4rem,5vw,4rem)] leading-none font-black tracking-[-0.04em] text-transparent [-webkit-text-stroke:1px_var(--border-strong)]"
               >
                 {group.year}
               </span>
-              <p className="eyebrow mt-1.5 text-faint">
+              <p className="meta mt-2 text-muted-foreground">
                 {group.posts.length}{" "}
                 {group.posts.length === 1 ? "post" : "posts"}
               </p>
@@ -155,6 +155,7 @@ export function BlogIndex({ posts }: BlogIndexProps) {
                   key={post.slug}
                   lead={post.day}
                   title={post.title}
+                  description={post.description}
                   trail={post.topic}
                   href={`/blog/${post.slug}`}
                 />

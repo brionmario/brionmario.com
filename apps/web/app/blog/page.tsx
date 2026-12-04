@@ -17,19 +17,19 @@ export default function BlogPage() {
 
   return (
     <>
-      <section className="mx-auto max-w-[1240px] px-6 pt-16 sm:px-7">
+      <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-block)]">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <h1 className="headline m-0 text-[clamp(3rem,11vw,8rem)] leading-[0.84] tracking-[-0.05em]">
+          <h1 className="brush m-0 text-[clamp(3.5rem,9vw,8.25rem)]">
             Writing
           </h1>
-          <p className="eyebrow text-muted-foreground">{posts.length} posts</p>
+          <p className="meta text-muted-foreground">{posts.length} posts</p>
         </div>
       </section>
 
       <BlogIndex posts={posts} />
 
       {externalArticles.length > 0 && (
-        <section className="mx-auto max-w-[1240px] px-6 pb-24 sm:px-7">
+        <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pb-[var(--space-section)]">
           <p className="eyebrow mb-4 text-faint">Published elsewhere</p>
           {externalArticles.map((article) => (
             <CompactRow

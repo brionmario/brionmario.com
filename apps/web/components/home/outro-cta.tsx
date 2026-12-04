@@ -2,8 +2,8 @@ import { ActionLink } from "@/components/ui/action-link"
 
 export function OutroCta() {
   return (
-    <section className="flex min-h-[92vh] flex-col justify-center px-6 pt-24 pb-20 sm:px-7">
-      <div className="mx-auto w-full max-w-[1240px]">
+    <section className="flex min-h-[92vh] flex-col justify-center px-[var(--gutter)] pt-[var(--space-section)] pb-[var(--space-block)]">
+      <div className="mx-auto w-full max-w-[1800px]">
         <h2 className="brush m-0 text-center text-[clamp(3rem,11vw,8.5rem)]">
           Let&rsquo;s build
           <br />

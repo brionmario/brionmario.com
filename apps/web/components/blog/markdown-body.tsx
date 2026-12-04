@@ -7,20 +7,21 @@ export function MarkdownBody({ children }: { children: string }) {
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
       components={{
+        /* Prose headings stay sentence case and keep a touch more weight than
+           a section title, so they read as structure inside running text
+           rather than as another display moment. */
         h1: ({ children }) => (
-          <h2 className="headline mt-12 mb-4 text-[clamp(1.5rem,3vw,2.1rem)]">
+          <h2 className="section-title mt-14 mb-4 text-[clamp(1.6rem,3vw,2.1rem)] font-medium">
             {children}
           </h2>
         ),
         h2: ({ children }) => (
-          <h2 className="headline mt-12 mb-4 text-[clamp(1.35rem,2.6vw,1.85rem)]">
+          <h2 className="section-title mt-14 mb-4 text-[clamp(1.45rem,2.6vw,1.85rem)] font-medium">
             {children}
           </h2>
         ),
         h3: ({ children }) => (
-          <h3 className="mt-9 mb-3 text-xl font-extrabold tracking-[-0.02em]">
-            {children}
-          </h3>
+          <h3 className="card-title mt-10 mb-3 font-semibold">{children}</h3>
         ),
         p: ({ children }) => (
           <p className="mb-6 text-[17px] leading-[1.8] text-pretty text-muted-foreground">

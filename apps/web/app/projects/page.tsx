@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <>
-      <section className="mx-auto max-w-[1240px] px-6 pt-16 pb-10 sm:px-7 sm:pt-[72px]">
+      <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-block)] pb-[var(--space-block)]">
         <PageHeader
           eyebrow="Index / Open source"
           title="Projects"
@@ -24,7 +24,7 @@ export default function ProjectsPage() {
         />
       </section>
 
-      <section className="mx-auto max-w-[1240px] px-6 pt-6 pb-28 sm:px-7">
+      <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pb-[var(--space-section)]">
         <div>
           {projects.map((project, index) => (
             <Reveal key={project.id} delay={Math.min(index, 6) * 55}>

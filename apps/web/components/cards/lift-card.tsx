@@ -8,28 +8,30 @@ interface LiftCardProps {
   href?: string
   external?: boolean
   className?: string
-  /** Depth of the hard offset shadow on hover. */
+  /**
+   * No longer used: the card does not lift. Kept so the existing call sites
+   * need not all change at once.
+   * @deprecated
+   */
   lift?: "sm" | "lg"
 }
 
 /**
- * A panel raised one step off the canvas by its own surface colour, which lifts
- * into a hard accent shadow on hover.
+ * A panel raised one step off the canvas by its own surface colour.
+ *
+ * On hover the border takes over: nothing moves and nothing is cast. The site
+ * runs one hover language throughout — a rule strengthens, the title takes the
+ * accent — so a card behaves like a row that happens to have a picture in it.
  */
 export function LiftCard({
   children,
   href,
   external = false,
   className,
-  lift = "sm",
 }: LiftCardProps) {
   const classes = cn(
-    "block bg-card transition-[transform,box-shadow] duration-[220ms]",
-    href && "hover:-translate-x-1 hover:-translate-y-1 hover:text-foreground",
-    href &&
-      (lift === "lg"
-        ? "hover:shadow-[12px_12px_0_var(--bm-accent)]"
-        : "hover:shadow-[10px_10px_0_var(--bm-accent)]"),
+    "group block border border-border bg-card transition-colors duration-[220ms]",
+    href && "hover:border-border-strong",
     className
   )
 

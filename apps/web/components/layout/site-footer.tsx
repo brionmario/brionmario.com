@@ -9,8 +9,8 @@ const SOURCE_URL = "https://github.com/brionmario/brionmario.com"
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 px-6 pt-9 pb-7 sm:px-7">
-      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-x-8 gap-y-5">
+    <footer className="mt-20 px-[var(--gutter)] pt-9 pb-7">
+      <div className="mx-auto flex max-w-[1800px] flex-wrap items-center justify-between gap-x-8 gap-y-5">
         <FooterEmail email={EMAIL} />
         {/* Icon-only links: the label moves to aria-label, and the 44px box
             keeps the tap target honest even though the glyph is 20px. */}
@@ -32,7 +32,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="eyebrow mx-auto mt-9 flex max-w-[1240px] flex-wrap items-center justify-between gap-x-6 gap-y-2 text-faint">
+      <div className="eyebrow mx-auto mt-9 flex max-w-[1800px] flex-wrap items-center justify-between gap-x-6 gap-y-2 text-faint">
         <span>© {new Date().getFullYear()} Brion Mario</span>
         <div className="flex flex-wrap items-center gap-x-[18px] gap-y-2">
           <Link

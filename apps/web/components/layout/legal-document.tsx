@@ -41,7 +41,7 @@ export function LegalDocument({
 }: LegalDocumentProps) {
   return (
     <>
-      <section className="mx-auto max-w-[1240px] px-6 pt-16 pb-12 sm:px-7 sm:pt-[72px]">
+      <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-block)] pb-[var(--space-block)]">
         <PageHeader
           eyebrow={eyebrow}
           title={title}
@@ -50,7 +50,7 @@ export function LegalDocument({
         />
       </section>
 
-      <section className="mx-auto max-w-[1240px] px-6 pb-28 sm:px-7">
+      <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pb-[var(--space-section)]">
         <div className="max-w-[760px]">
           {sections.map((section, index) => (
             <Reveal key={section.heading} delay={index * 45}>

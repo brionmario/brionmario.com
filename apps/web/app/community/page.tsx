@@ -31,19 +31,19 @@ function cover(engagement: CommunityEngagement): string | null {
 export default function CommunityPage() {
   return (
     <>
-      <section className="mx-auto max-w-[1240px] px-6 pt-16 sm:px-7">
+      <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-block)]">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <h1 className="headline m-0 text-[clamp(3rem,11vw,8rem)] leading-[0.84] tracking-[-0.05em]">
+          <h1 className="brush m-0 text-[clamp(3.5rem,9vw,8.25rem)]">
             On stage
           </h1>
-          <p className="eyebrow max-w-[340px] text-muted-foreground">
+          <p className="meta max-w-[340px] text-muted-foreground">
             {communityEngagements.length} talks, workshops and panels across
             four countries
           </p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1240px] px-6 pt-10 sm:px-7">
+      <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-section)]">
         <Reveal>
           <div className="grid grid-cols-1 bg-card md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
             <div className="relative aspect-video bg-black">
@@ -54,7 +54,7 @@ export default function CommunityPage() {
                 <MetaRow className="mb-4">
                   <MetaChip>Featured talk</MetaChip>
                 </MetaRow>
-                <h2 className="headline m-0 text-[clamp(1.6rem,3.4vw,2.6rem)] tracking-[-0.035em] text-pretty">
+                <h2 className="section-title m-0 text-pretty">
                   {featuredEngagement.talk}
                 </h2>
                 <p className="mt-4 text-[15px] leading-[1.65] text-pretty text-muted-foreground">
@@ -81,7 +81,7 @@ export default function CommunityPage() {
         </Reveal>
       </section>
 
-      <section className="mx-auto max-w-[1240px] px-6 pt-16 pb-28 sm:px-7">
+      <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-section)] pb-[var(--space-section)]">
         {engagementGroups.map((group) => (
           <div key={group.label} className="pb-11">
             <div className="mb-6 flex items-baseline gap-4 pb-3">
@@ -107,12 +107,15 @@ export default function CommunityPage() {
                     <div className="flex h-full flex-col">
                       {cover(engagement) && (
                         <div className="relative aspect-[4/3] overflow-hidden">
+                          {/* Greyscale is what makes a wall of mismatched event
+                              photos read as one set; colour returning on hover
+                              is then the clearest possible "this one". */}
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={cover(engagement)!}
                             alt=""
                             loading="lazy"
-                            className="size-full object-cover contrast-[1.05] grayscale"
+                            className="size-full object-cover contrast-[1.05] grayscale transition-[filter] duration-[420ms] ease-out group-hover:contrast-100 group-hover:grayscale-0"
                           />
                         </div>
                       )}
@@ -124,7 +127,7 @@ export default function CommunityPage() {
                           </MetaItem>
                         </MetaRow>
                         <div>
-                          <h3 className="headline m-0 text-2xl text-pretty">
+                          <h3 className="card-title m-0 text-pretty transition-colors duration-200 group-hover:text-primary">
                             {engagement.talk}
                           </h3>
                           <p className="mt-3 text-sm leading-[1.6] text-pretty text-muted-foreground">
@@ -155,7 +158,7 @@ export default function CommunityPage() {
         <div className="mt-5 flex flex-wrap items-center justify-between gap-5 bg-card p-7">
           <div>
             <p className="eyebrow-sm mb-2 text-primary">Organiser</p>
-            <h3 className="headline m-0 text-[26px]">JavaScript Colombo</h3>
+            <h3 className="card-title m-0">JavaScript Colombo</h3>
             <p className="mt-2 text-[15px] leading-[1.6] text-muted-foreground">
               Running the community meetup for JavaScript engineers in Colombo.
             </p>

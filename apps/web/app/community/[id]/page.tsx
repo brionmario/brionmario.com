@@ -44,7 +44,7 @@ export default async function CommunityDetailPage({ params }: Props) {
 
   return (
     <>
-      <section className="mx-auto max-w-[1240px] px-6 pt-14 sm:px-7">
+      <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-block)]">
         <Link
           href="/community"
           className="eyebrow inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-primary"
@@ -60,13 +60,13 @@ export default async function CommunityDetailPage({ params }: Props) {
           <MetaItem icon={MapPin}>{engagement.location}</MetaItem>
         </MetaRow>
 
-        <h1 className="headline mt-5 max-w-[1000px] text-[clamp(2rem,5.2vw,4rem)] text-pretty">
+        <h1 className="section-title mt-6 max-w-[1000px] text-[clamp(2rem,4.6vw,3.25rem)] text-pretty">
           {engagement.talk}
         </h1>
       </section>
 
       {engagement.videoId && (
-        <section className="mx-auto max-w-[1240px] px-6 pt-10 sm:px-7">
+        <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-section)]">
           <div className="relative aspect-video bg-black">
             <TalkPlayer engagement={engagement} />
           </div>
@@ -74,7 +74,7 @@ export default async function CommunityDetailPage({ params }: Props) {
       )}
 
       {engagement.gallery && engagement.gallery.length > 0 && (
-        <section className="mx-auto max-w-[1240px] px-6 pt-10 sm:px-7">
+        <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-section)]">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {engagement.gallery.map((photo, i) => {
               // A photo that declares its own aspect is one that cannot be
@@ -108,7 +108,7 @@ export default async function CommunityDetailPage({ params }: Props) {
         </section>
       )}
 
-      <section className="mx-auto grid max-w-[1240px] grid-cols-1 items-start gap-12 px-6 pt-14 sm:px-7 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <section className="mx-auto grid max-w-[1800px] grid-cols-1 items-start gap-12 px-[var(--gutter)] pt-[var(--space-block)] lg:grid-cols-[minmax(0,1fr)_300px]">
         <div>
           <p className="m-0 text-[clamp(1.1rem,2.2vw,1.4rem)] leading-[1.6] text-pretty">
             {engagement.description}

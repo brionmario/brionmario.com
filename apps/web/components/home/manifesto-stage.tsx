@@ -56,7 +56,7 @@ export function ManifestoStage() {
   return (
     <section
       ref={stageRef}
-      className="relative flex min-h-screen items-center justify-center overflow-clip px-8 py-32"
+      className="relative flex min-h-screen items-center justify-center overflow-clip px-[var(--gutter)] py-[var(--space-section)]"
     >
       {/*
         The ember reads much hotter on the paper canvas than on ink, so the
