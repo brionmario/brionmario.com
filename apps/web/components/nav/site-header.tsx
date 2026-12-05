@@ -95,10 +95,6 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center justify-self-end">
-          <span
-            aria-hidden="true"
-            className="mr-4 hidden h-[18px] w-px bg-border md:block"
-          />
           <ThemeToggle />
           <MenuButton
             open={mobileOpen}

@@ -3,15 +3,18 @@
 import { useTheme } from "next-themes"
 
 /**
- * Sunrise, sunset.
+ * Eclipse.
  *
- * A slot of sky cut off at the horizon. The sun and the moon hang off a single
- * element at opposite ends of one diameter, so rotating it 180deg sets one
- * exactly as it raises the other — one transform, not two animations to keep
- * in sync. Whichever body is below the horizon is simply clipped away.
+ * One disc, and a second disc in the page colour that slides across it. Clear
+ * of the first, the mark is a full orange sun; driven home, it carves a
+ * crescent moon out of it, and the disc beneath cools from orange to bone on
+ * the way. Two circles and one translate: no frame, nothing to clip, and the
+ * whole idea carried by the silhouette, so it still reads at 26px.
  *
- * The orientation is driven entirely by the `dark` class rather than React
- * state, so there is nothing to hydrate and no flash of the wrong sky on load.
+ * Stars fade in around it, staggered, once night has arrived.
+ *
+ * The state is driven entirely by the `dark` class rather than React state, so
+ * there is nothing to hydrate and no flash of the wrong mark on load.
  *
  * The timings live in globals.css as `.sky-*`, because next-themes kills every
  * transition for a frame while it swaps that class and only an important rule
@@ -27,81 +30,40 @@ export function ThemeToggle() {
       aria-label="Toggle light and dark theme"
       className="sky-toggle inline-flex size-10 items-center justify-center"
     >
-      {/* A round porthole rather than a slot: the sky is cut by the circle, and
-          the horizon is the chord across it. */}
-      <span className="sky-slot relative block size-[34px] overflow-hidden rounded-full border border-border">
-        {/* Stars arrive late and staggered, so night settles rather than snaps. */}
+      <span className="sky-slot relative block size-10 rounded-full">
+        {/* Square stars, not round ones — the site has no radius anywhere
+            else, and at two pixels the difference still registers. */}
         <span
           aria-hidden
           className="sky-star sky-star-1 absolute size-[2px] bg-foreground"
-          style={{ left: 9, top: 9 }}
+          style={{ left: 5, top: 9 }}
         />
         <span
           aria-hidden
           className="sky-star sky-star-2 absolute size-[2px] bg-foreground"
-          style={{ left: 24, top: 6 }}
+          style={{ left: 33, top: 7 }}
         />
-
-        {/* The orbit: origin sits on the horizon, bodies at ±11px. */}
         <span
           aria-hidden
-          className="sky-orbit absolute h-0 w-0"
-          style={{ left: "50%", top: 24 }}
+          className="sky-star sky-star-3 absolute size-[1.5px] bg-foreground"
+          style={{ left: 32, top: 32 }}
+        />
+
+        <svg
+          aria-hidden
+          viewBox="-24 -24 48 48"
+          width="26"
+          height="26"
+          className="sky-mark absolute block"
+          style={{ left: 7, top: 7 }}
         >
-          <span
-            className="absolute"
-            style={{ left: 0, top: -11, transform: "translate(-50%, -50%)" }}
-          >
-            {/* Counter-rotated so the body never arrives upside down. */}
-            <span className="sky-anti block">
-              <svg
-                viewBox="-40 -40 80 80"
-                width="26"
-                height="26"
-                className="block overflow-visible"
-              >
-                <g
-                  className="sky-rays"
-                  stroke="var(--bm-accent)"
-                  strokeWidth="5"
-                  strokeLinecap="round"
-                >
-                  <line x1="0" y1="-26" x2="0" y2="-36" />
-                  <line x1="18" y1="-18" x2="25" y2="-25" />
-                  <line x1="26" y1="0" x2="36" y2="0" />
-                  <line x1="18" y1="18" x2="25" y2="25" />
-                  <line x1="0" y1="26" x2="0" y2="36" />
-                  <line x1="-18" y1="18" x2="-25" y2="25" />
-                  <line x1="-26" y1="0" x2="-36" y2="0" />
-                  <line x1="-18" y1="-18" x2="-25" y2="-25" />
-                </g>
-                <circle cx="0" cy="0" r="18" fill="var(--bm-accent)" />
-              </svg>
-            </span>
-          </span>
-
-          <span
-            className="absolute"
-            style={{ left: 0, top: 11, transform: "translate(-50%, -50%)" }}
-          >
-            <span className="sky-anti block">
-              {/* The bite is cut in the page colour, so the crescent reads on
-                  whatever the header is sitting over. */}
-              <svg viewBox="-24 -24 48 48" width="18" height="18" className="block">
-                <circle cx="0" cy="0" r="17" fill="currentColor" />
-                <circle cx="-9" cy="-7" r="14" fill="var(--background)" />
-              </svg>
-            </span>
-          </span>
-        </span>
-
-        {/* The horizon, drawn as the chord of the circle rather than the
-            bottom edge, so there is ground below it as well as sky above. */}
-        <span
-          aria-hidden
-          className="sky-horizon absolute inset-x-0 h-px"
-          style={{ top: 24 }}
-        />
+          <g className="sky-turn">
+            <circle className="sky-disc" cx="0" cy="0" r="18" />
+            {/* The bite is cut in the page colour, so the crescent reads on
+                whatever the header is sitting over. */}
+            <circle className="sky-bite" cx="-9" cy="-8" r="15" />
+          </g>
+        </svg>
       </span>
     </button>
   )

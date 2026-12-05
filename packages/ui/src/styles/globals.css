@@ -222,10 +222,10 @@
   initial-value: 0deg;
 }
 
-@property --sky-scale {
-  syntax: "<number>";
+@property --sky-shift {
+  syntax: "<length>";
   inherits: false;
-  initial-value: 1;
+  initial-value: 0px;
 }
 
 @property --sky-body {
@@ -261,63 +261,63 @@
    * rather than into the `transform` shorthand, so the transitions name those
    * properties directly.
    */
-  .sky-orbit,
-  .sky-anti {
-    rotate: var(--sky-angle);
-    transition: --sky-angle 1100ms cubic-bezier(0.65, 0, 0.35, 1) !important;
-    }
   /*
-   * Hover swells whichever body is up and brightens the horizon under it —
-   * the sky reacting to the pointer rather than a button lighting up. Scale is
-   * rotation-invariant, so it reads the same whether the sun or the moon is
-   * the one above the line.
+   * The eclipse: one disc, and a second disc in the page colour that slides
+   * across it. Out of the way the mark is a full orange sun; driven home it
+   * carves a crescent moon, and the disc under it cools from orange to bone
+   * at the same time. Two circles and one translate — the whole idea is the
+   * silhouette, which is why it still reads at 26px.
    */
-  .sky-anti {
-    scale: var(--sky-body);
+  .sky-disc {
+    fill: var(--bm-accent);
+    transition: fill 900ms ease !important;
+    }
+  .dark .sky-disc {
+    fill: var(--foreground);
+    }
+  .sky-bite {
+    fill: var(--background);
+    translate: var(--sky-shift);
+    --sky-shift: -30px;
     transition:
-      --sky-angle 1100ms cubic-bezier(0.65, 0, 0.35, 1),
-      --sky-body 260ms cubic-bezier(0.34, 1.4, 0.64, 1) !important;
+      --sky-shift 820ms cubic-bezier(0.65, 0, 0.35, 1),
+      fill 900ms ease !important;
     }
-  .sky-toggle:hover .sky-anti,
-  .sky-toggle:focus-visible .sky-anti {
-    --sky-body: 1.15;
+  .dark .sky-bite {
+    --sky-shift: 0px;
     }
-  .sky-horizon {
-    background-color: var(--border);
-    transition: background-color 260ms ease !important;
+  /* A slight turn as it goes, so the crescent arrives tipped rather than
+     perfectly upright — a drawn moon, not a diagram of one. */
+  .sky-turn {
+    rotate: var(--sky-angle);
+    transform-origin: center;
+    transition: --sky-angle 820ms cubic-bezier(0.65, 0, 0.35, 1) !important;
+    --sky-angle: 0deg;
     }
-  .sky-toggle:hover .sky-horizon,
-  .sky-toggle:focus-visible .sky-horizon {
-    background-color: var(--border-strong);
+  .dark .sky-turn {
+    --sky-angle: -22deg;
     }
-  /* The slot is the hit target, so the focus ring belongs on it, not on the
-     36px box around it. */
+  /* Hover swells the mark a little. Scale is rotation-invariant, so it reads
+     the same whether the sun or the crescent is showing. */
+  .sky-mark {
+    scale: var(--sky-body);
+    transform-origin: center;
+    transition: --sky-body 260ms cubic-bezier(0.34, 1.4, 0.64, 1) !important;
+    }
+  .sky-toggle:hover .sky-mark,
+  .sky-toggle:focus-visible .sky-mark {
+    --sky-body: 1.12;
+    }
+  /* The focus ring belongs on the disc, not on the 40px box around it. */
   .sky-toggle:focus-visible {
     outline: none;
     }
   .sky-toggle:focus-visible .sky-slot {
     outline: 2px solid var(--ring);
-    outline-offset: 3px;
-    }
-  .sky-orbit { --sky-angle: 0deg; }
-  .sky-anti { --sky-angle: 0deg; }
-  .dark .sky-orbit { --sky-angle: 180deg; }
-  .dark .sky-anti { --sky-angle: -180deg; }
-
-  .sky-rays {
-    opacity: 1;
-    scale: var(--sky-scale);
-    --sky-scale: 1;
-    transform-origin: center;
-    transition:
-      opacity 600ms ease 200ms,
-      --sky-scale 900ms cubic-bezier(0.34, 1.3, 0.64, 1) 150ms !important;
-    }
-  .dark .sky-rays {
-    opacity: 0;
-    --sky-scale: 0.5;
+    outline-offset: -3px;
     }
 
+  /* Stars arrive late and staggered, so night settles rather than snaps. */
   .sky-star {
     opacity: 0;
     transition: opacity 700ms ease !important;
@@ -325,11 +325,12 @@
   .dark .sky-star {
     opacity: 1;
     }
-  .sky-star-1 { transition-delay: 500ms !important; }
-  .sky-star-2 { transition-delay: 720ms !important; }
+  .sky-star-1 { transition-delay: 420ms !important; }
+  .sky-star-2 { transition-delay: 620ms !important; }
+  .sky-star-3 { transition-delay: 820ms !important; }
 
   @media (prefers-reduced-motion: reduce) {
-    .sky-orbit, .sky-anti, .sky-rays, .sky-star {
+    .sky-disc, .sky-bite, .sky-turn, .sky-mark, .sky-star {
       transition-duration: 1ms !important;
       transition-delay: 0ms !important;
       }
