@@ -14,6 +14,9 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
   const posts = getAllBlogPosts().map(withTopic)
+  // Posts arrive newest first, so the span of the archive is its two ends.
+  const newest = posts[0]?.year ?? ""
+  const oldest = posts[posts.length - 1]?.year ?? ""
 
   return (
     <>
@@ -22,8 +25,13 @@ export default function BlogPage() {
           <h1 className="brush m-0 text-[clamp(3.5rem,9vw,8.25rem)]">
             Writing
           </h1>
-          <p className="meta text-muted-foreground">{posts.length} posts</p>
+          <p className="meta pb-3 text-muted-foreground">
+            {posts.length} posts · {oldest}–{newest}
+          </p>
         </div>
+        <p className="lede mt-8 max-w-[620px] text-muted-foreground">
+          Posts on identity, the front end, and the tools in between.
+        </p>
       </section>
 
       <BlogIndex posts={posts} />
