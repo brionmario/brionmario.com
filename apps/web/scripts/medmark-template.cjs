@@ -90,8 +90,14 @@ module.exports = {
       title: data.title,
       description: data.description,
       authors: data.authors,
-      readingTime: data.readingTime ?? "",
+      // Not defaulted to "": medmark leaves this empty for every post, and an
+      // empty string is a value that means nothing. Omitted, the site derives
+      // a real estimate from the body (lib/blog-reading.ts).
+      readingTime: data.readingTime || undefined,
       draft: Boolean(data.draft),
+      // medmark does not parse Medium's `<p class="p-tags">` footer, so this
+      // is empty on every import. scripts/extract-medium-tags.js recovers
+      // them from the export into content/blog-tags.json instead.
       tags: data.tags,
       bannerImage: images[0],
       ogImage: images[0],

@@ -1,17 +1,11 @@
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Calendar,
-  User,
-} from "lucide-react"
+import { ArrowLeft, ArrowUpRight, Calendar, Clock, User } from "lucide-react"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 
 import { getAllBlogPosts, getAllBlogSlugs, getBlogPost } from "@/lib/blog-local"
 import { withTopic } from "@/lib/blog-topics"
-import { CompactRow } from "@/components/cards/index-row"
+import { PostCard } from "@/components/cards/post-card"
 import { MarkdownBody } from "@/components/blog/markdown-body"
 import { MetaChip, MetaItem, MetaRow } from "@/components/ui/meta-row"
 
@@ -41,13 +35,34 @@ export default async function BlogPostPage({ params }: Props) {
   if (!raw) notFound()
 
   const post = withTopic(raw)
+
+  /*
+   * Nearest three, by tags first.
+   *
+   * Topic alone put eleven identity posts in one bucket and then took whatever
+   * three came out on top, which is barely better than picking at random. The
+   * Medium tags recovered into content/blog-tags.json are far narrower — a
+   * post tagged Gatsby and Cypress finds the other testing posts rather than
+   * every front-end post ever written — so shared tags lead, topic breaks the
+   * tie, and the more recent post wins when neither separates them.
+   */
   const related = getAllBlogPosts()
     .map(withTopic)
-    .filter(
-      (candidate) =>
-        candidate.slug !== post.slug && candidate.topic === post.topic
+    .filter((candidate) => candidate.slug !== post.slug)
+    .map((candidate) => ({
+      candidate,
+      score:
+        candidate.tags.filter((tag) => post.tags.includes(tag)).length * 10 +
+        (candidate.topic === post.topic ? 1 : 0),
+    }))
+    .sort(
+      (a, b) =>
+        b.score - a.score ||
+        new Date(b.candidate.date).getTime() -
+          new Date(a.candidate.date).getTime()
     )
     .slice(0, 3)
+    .map((entry) => entry.candidate)
 
   return (
     <article>
@@ -73,6 +88,9 @@ export default async function BlogPostPage({ params }: Props) {
             {post.day}, {post.year}
           </MetaItem>
           <MetaItem icon={User}>Brion Mario</MetaItem>
+          {post.readingTime && (
+            <MetaItem icon={Clock}>{post.readingTime}</MetaItem>
+          )}
         </MetaRow>
 
         <h1 className="mt-6 text-[clamp(2.125rem,4.6vw,3.375rem)] leading-[1.15] font-medium tracking-[-0.015em] text-pretty">
@@ -106,16 +124,25 @@ export default async function BlogPostPage({ params }: Props) {
       </section>
 
       {related.length > 0 && (
-        <section className="mx-auto max-w-[1040px] px-6 pt-[var(--space-section)] pb-[var(--space-section)]">
-          <h2 className="section-title mt-0 mb-12">Keep reading</h2>
-          <div className="border-t border-border">
+        /* The same frames as the index this post came from, in the index's
+           own container rather than the article measure — the footer should
+           look like going back to the contact sheet, not like a list bolted
+           to the end of the prose. */
+        <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-section)] pb-[var(--space-section)]">
+          <div className="mb-12 flex items-baseline gap-5">
+            <h2 className="section-title m-0 shrink-0">Keep reading</h2>
+            <span aria-hidden className="h-px flex-1 bg-border" />
+          </div>
+          <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => (
-              <CompactRow
+              <PostCard
                 key={item.slug}
-                lead={item.day}
                 title={item.title}
-                trail={<ArrowRight className="size-4 shrink-0" aria-hidden />}
                 href={`/blog/${item.slug}`}
+                image={item.bannerImage}
+                date={item.day}
+                topic={item.topic}
+                fallback={item.topic}
               />
             ))}
           </div>
