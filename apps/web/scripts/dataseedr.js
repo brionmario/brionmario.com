@@ -21,9 +21,18 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 // ─── Config ──────────────────────────────────────────────────────────────────
 
 const DEFAULT_TOPIC = "featured-project"
+// Carried by the repo the home page should lead with. Same idea as
+// featured-project: tag it on GitHub rather than keeping a list in the code.
+// Several may carry it — the most recently pushed one wins.
+const HIGHLIGHT_TOPIC = "home-highlight"
 // Topics that say something about the site rather than the project, so they are
 // never shown as tags even on a repo that carries them.
-const SYSTEM_TOPICS = new Set([DEFAULT_TOPIC, "portfolio", "hacktoberfest"])
+const SYSTEM_TOPICS = new Set([
+  DEFAULT_TOPIC,
+  HIGHLIGHT_TOPIC,
+  "portfolio",
+  "hacktoberfest",
+])
 const DEFAULTS = { owner: "brionmario", perPage: 100 }
 const OUTPUT_PATH = join(__dirname, "..", "lib", "data", "autogen", "gh-projects.ts")
 
@@ -123,7 +132,12 @@ async function mapRepo(repo) {
     stars: repo.stargazers_count,
     forks: repo.forks_count,
     language: repo.language ?? null,
+    // When the repo last received a commit. The home page leads with whatever
+    // was pushed to most recently, so "currently building" stays true on its
+    // own rather than naming a repo by hand.
+    pushedAt: repo.pushed_at ?? null,
     featured: true,
+    ...(repo.topics?.includes(HIGHLIGHT_TOPIC) ? { highlight: true } : {}),
     ...(repo.fork ? { fork: true } : {}),
     ...(upstream ? { upstream } : {}),
   }

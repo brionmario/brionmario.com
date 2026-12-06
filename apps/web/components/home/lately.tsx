@@ -6,7 +6,7 @@ import { cn } from "@workspace/ui/lib/utils"
 
 import { getAllBlogPosts } from "@/lib/blog-local"
 import { communityEngagements } from "@/lib/data/community"
-import { projects } from "@/lib/data/projects"
+import { projects, type Project } from "@/lib/data/projects"
 import { publications } from "@/lib/data/publications"
 import { Reveal } from "@/components/motion/reveal"
 
@@ -29,7 +29,7 @@ const GRID = "grid grid-cols-1 items-center gap-y-10 md:gap-y-0"
 interface BandProps {
   kind: string
   title: string
-  blurb: string
+  blurb?: string
   meta: string
   action: string
   href: string
@@ -69,12 +69,14 @@ function Band({
       >
         <span aria-hidden className="block h-0.5 w-12 bg-primary" />
         <p className="meta mt-5 font-medium text-primary">{kind}</p>
-        <h3 className="mt-4 m-0 text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.15] font-medium tracking-[-0.01em] text-pretty transition-colors duration-200 group-hover:text-primary">
+        <h3 className="m-0 mt-4 text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.15] font-medium tracking-[-0.01em] text-pretty transition-colors duration-200 group-hover:text-primary">
           {title}
         </h3>
-        <p className="lede mt-5 max-w-[440px] text-pretty text-muted-foreground">
-          {blurb}
-        </p>
+        {blurb && (
+          <p className="lede mt-5 max-w-[440px] text-pretty text-muted-foreground">
+            {blurb}
+          </p>
+        )}
         <span className="meta mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 text-faint">
           <span>{meta}</span>
           <span className="inline-flex items-center gap-2 text-primary">
@@ -119,8 +121,8 @@ function Photo({ src, alt }: { src: string; alt: string }) {
 export function Lately() {
   const posts = getAllBlogPosts()
   const post = posts[0]
-  const talk = communityEngagements.find((engagement) => engagement.image)
-  const repo = projects.find((project) => project.name.endsWith("/thunderid"))
+  const talk = newestTalk()
+  const repo = leadRepo()
 
   return (
     <section className="pt-[var(--space-section)]">
@@ -161,19 +163,15 @@ export function Lately() {
           <Band
             flip
             kind="Building"
-            title="An identity stack for agents, not just people"
-            blurb={repo.description}
-            meta="Open source"
+            /* The repo's own GitHub description is the headline. There is no
+               hand-written line per project, because the lead rotates. */
+            title={repo.description}
+            meta={`Last pushed ${formatMonth(repo.pushedAt ?? "")}`}
             action="See the repositories"
             href="/projects"
             /* No photograph, because code has not got one. A typeset cover at
                the same weight is honest where a stock laptop picture is not. */
-            cover={
-              <TypeCover
-                name="thunderid"
-                facts={[repo.language ?? "Go", "Apache-2.0", "Six runtimes"]}
-              />
-            }
+            cover={<TypeCover name={repo.id} facts={repo.tags.slice(0, 3)} />}
           />
         </Reveal>
       )}
@@ -228,9 +226,6 @@ function IndexLink({ href, label }: { href: string; label: string }) {
  * the two that have one.
  */
 function TypeCover({ name, facts }: { name: string; facts: string[] }) {
-  const head = name.slice(0, -2)
-  const tail = name.slice(-2)
-
   return (
     <div className="absolute inset-0 flex flex-col justify-end overflow-hidden p-10 sm:p-16">
       <div
@@ -242,8 +237,8 @@ function TypeCover({ name, facts }: { name: string; facts: string[] }) {
         }}
       />
       <p className="relative m-0 text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.95] font-black tracking-[-0.03em]">
-        {head}
-        <span className="text-primary">{tail}</span>
+        {name}
+        <span className="text-primary">.</span>
       </p>
       <p className="meta relative mt-7 flex flex-wrap gap-x-7 gap-y-2 text-muted-foreground">
         {facts.map((fact) => (
@@ -252,6 +247,50 @@ function TypeCover({ name, facts }: { name: string; facts: string[] }) {
       </p>
     </div>
   )
+}
+
+/**
+ * The talk band: the most recent engagement photographed on the day.
+ *
+ * A gallery is what separates a talk someone took pictures of from one that
+ * only has a promotional poster — and a poster makes a poor band, because it
+ * sets the talk's own title inside the image next to the title beside it.
+ * Every entry carrying a gallery has a real photograph for its cover.
+ *
+ * `monthYear` is a display string and usually just a year, so equal years fall
+ * back to the order of the source array, which groups by kind. Sorting a copy
+ * keeps `communityEngagements` itself in the order the Community page needs.
+ */
+function newestTalk() {
+  return [...communityEngagements]
+    .filter((engagement) => engagement.image && engagement.gallery?.length)
+    .sort(
+      (a, b) =>
+        Number.parseInt(b.monthYear, 10) - Number.parseInt(a.monthYear, 10)
+    )[0]
+}
+
+/**
+ * The code band: whatever is genuinely being worked on.
+ *
+ * Tag a repo `home-highlight` on GitHub and it leads here — the same bargain
+ * as `featured-project`, so there is no list in this file to keep in sync.
+ * Several may carry it; the most recently pushed wins, so a highlighted set
+ * rotates on its own as work moves between them.
+ *
+ * Untagged, it falls back to the most recently pushed featured repo that is
+ * not this website: a site whose lead project is itself says nothing.
+ */
+function leadRepo() {
+  const byPush = (a: Project, b: Project) =>
+    (b.pushedAt ?? "").localeCompare(a.pushedAt ?? "")
+
+  const highlighted = projects.filter((project) => project.highlight)
+  if (highlighted.length > 0) return [...highlighted].sort(byPush)[0]
+
+  return [...projects]
+    .filter((project) => project.featured && project.id !== "brionmario.com")
+    .sort(byPush)[0]
 }
 
 /**

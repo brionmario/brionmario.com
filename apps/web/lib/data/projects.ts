@@ -11,7 +11,11 @@ export interface Project {
   stars?: number
   forks?: number
   language?: string | null
+  /** ISO timestamp of the repo's last push, from the seeder. */
+  pushedAt?: string | null
   featured?: boolean
+  /** Carries the `home-highlight` GitHub topic — the home page leads with it. */
+  highlight?: boolean
   /** True when the repo is a fork of someone else's work. */
   fork?: boolean
   /** Where a fork came from — the root of the chain, not the immediate parent. */
