@@ -15,6 +15,25 @@ export interface LocalBlogPost {
 
 const BLOG_DIR = path.join(process.cwd(), "content/blog")
 
+/**
+ * medmark re-states the post title as a top-level heading at the start of the
+ * body, which the Medium export needs but this template does not: the page
+ * already renders the title in its header. Drop that leading `# ...` when it
+ * matches the frontmatter title, so the post does not open by saying its own
+ * name twice. Anything else at the top is left alone.
+ */
+function stripLeadingTitleHeading(content: string, title: string): string {
+  if (!title) return content
+
+  const normalise = (value: string) =>
+    value.replace(/\s+/g, " ").trim().toLowerCase()
+
+  const match = content.match(/^\s*#\s+(.+?)\s*(?:\r?\n|$)/)
+  if (!match || normalise(match[1]) !== normalise(title)) return content
+
+  return content.slice(match[0].length).replace(/^\s*\r?\n/, "")
+}
+
 function getBlogDir(): string[] {
   try {
     return fs.readdirSync(BLOG_DIR).filter((name) =>
@@ -31,16 +50,17 @@ export function getBlogPost(slug: string): LocalBlogPost | null {
 
   const raw = fs.readFileSync(filePath, "utf-8")
   const { data, content } = matter(raw)
+  const title: string = data.title ?? ""
 
   return {
     slug,
-    title: data.title ?? "",
+    title,
     date: data.date ?? "",
     description: data.description ?? "",
     bannerImage: data.bannerImage ?? data.ogImage ?? undefined,
     tags: Array.isArray(data.tags) ? data.tags : [],
     readingTime: data.readingTime ?? undefined,
-    content,
+    content: stripLeadingTitleHeading(content, title),
   }
 }
 
