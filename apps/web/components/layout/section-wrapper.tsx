@@ -5,7 +5,7 @@ import { cn } from "@workspace/ui/lib/utils"
 interface SectionWrapperProps {
   children: ReactNode
   className?: string
-  /** Inverts the canvas — paper on dark, ink on light. */
+  /** Inverts the canvas: paper on dark, ink on light. */
   invert?: boolean
   /** Constrains the inner column. Prose keeps a readable measure. */
   width?: "default" | "prose"
@@ -35,13 +35,17 @@ export function SectionWrapper({
 
   if (invert) {
     return (
-      <section className={cn("surface-invert py-[var(--space-section)]", className)}>
+      <section
+        className={cn("surface-invert py-[var(--space-section)]", className)}
+      >
         {inner}
       </section>
     )
   }
 
   return (
-    <section className={cn("py-[var(--space-block)]", className)}>{inner}</section>
+    <section className={cn("py-[var(--space-block)]", className)}>
+      {inner}
+    </section>
   )
 }

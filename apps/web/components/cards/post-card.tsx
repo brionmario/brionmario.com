@@ -5,7 +5,7 @@ import Link from "next/link"
  * One cell of the writing contact sheet.
  *
  * Every post carried its artwork across from Medium and almost none carried a
- * summary, so the picture is the row — there is deliberately no description
+ * summary, so the picture is the row, and there is deliberately no description
  * line here to leave blank. Greyscale at raised contrast pulls a decade of
  * uneven banner art into one family; colour returns on hover.
  */
@@ -13,7 +13,7 @@ interface PostCardProps {
   title: string
   href: string
   image?: string
-  /** "Jul 2024" — the short date shown under the title. */
+  /** "Jul 2024": the short date shown under the title. */
   date: string
   topic: string
   /** Fallback word for the brush panel when a post has no artwork. */

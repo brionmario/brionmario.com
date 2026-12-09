@@ -14,7 +14,7 @@ const goodBrush = localFont({
   variable: "--font-brush",
 })
 
-// Archivo carries both body and headline weights — one family for the whole UI,
+// Archivo carries both body and headline weights: one family for the whole UI,
 // as before, but a grotesque with a Franklin lineage rather than a geometric
 // one. It is variable across 100–900, so `.headline` finally gets the 900 it
 // asks for instead of falling back to 700.

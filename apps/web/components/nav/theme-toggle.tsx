@@ -103,7 +103,7 @@ export function ThemeToggle() {
       className="sky-toggle inline-flex size-10 items-center justify-center"
     >
       <span className="sky-slot relative block size-10 rounded-full">
-        {/* Square stars, not round ones — the site carries no radius anywhere
+        {/* Square stars, not round ones, because the site carries no radius anywhere
             else, and at two pixels the difference still registers. */}
         <span
           aria-hidden

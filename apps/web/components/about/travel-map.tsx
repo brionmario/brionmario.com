@@ -29,7 +29,7 @@ interface Place {
   /** Alpha-2 code, used to pull the photos off `visitedCountries`. */
   alpha2: string
   name: string
-  /** Text printed beside the dot — a city, or the country where that reads better. */
+  /** Text printed beside the dot: a city, or the country where that reads better. */
   label: string
   lat: number
   lng: number
@@ -270,7 +270,7 @@ export function TravelMap() {
             })
             .style("cursor", "crosshair")
 
-          // Generous invisible hit area — the visible dot is only 4.5px.
+          // Generous invisible hit area: the visible dot is only 4.5px.
           nodes
             .append("circle")
             .attr("class", "hit")

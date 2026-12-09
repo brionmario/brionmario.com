@@ -17,7 +17,7 @@ interface TalkPlayerProps {
 
 /**
  * Click-to-play YouTube facade. Nothing from youtube.com loads until the
- * visitor asks for it — only the still frame.
+ * visitor asks for it, only the still frame.
  */
 export function TalkPlayer({ engagement, className }: TalkPlayerProps) {
   const [playing, setPlaying] = useState(false)

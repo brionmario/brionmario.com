@@ -14,7 +14,7 @@ interface DisclosureProps {
 }
 
 /**
- * A paragraph that ends in an inline link revealing a detail table below it —
+ * A paragraph that ends in an inline link revealing a detail table below it,
  * the pattern the About page uses for the timeline and the awards list.
  */
 export function Disclosure({

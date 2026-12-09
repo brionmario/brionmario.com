@@ -80,9 +80,12 @@ export function LegalDocument({
                         key={bullet}
                         className="grid grid-cols-[14px_minmax(0,1fr)] gap-3 text-[15px] leading-[1.75] text-pretty text-muted-foreground"
                       >
-                        <span aria-hidden className="text-primary">
-                          —
-                        </span>
+                        {/* A short accent rule for the marker, the same
+                            motif the bands and section openers use. */}
+                        <span
+                          aria-hidden
+                          className="mt-[0.75em] block h-0.5 w-3.5 bg-primary"
+                        />
                         <span>{bullet}</span>
                       </li>
                     ))}

@@ -9,7 +9,7 @@ const base =
   "inline-flex min-w-[172px] items-center justify-center px-7 py-4 text-[16px] font-semibold tracking-[-0.01em] transition-[opacity,background-color,border-color,color] duration-200"
 
 /*
- * Buttons keep the resting accent shadow — it is part of the printed look —
+ * Buttons keep the resting accent shadow, which is part of the printed look,
  * but nothing lifts on hover. One hover language across the site: surfaces
  * hold still and only colour changes.
  */
@@ -18,7 +18,7 @@ const variants: Record<Variant, string> = {
     "bg-foreground text-background shadow-[6px_6px_0_var(--bm-accent)] hover:opacity-85 hover:text-background",
   outline:
     "border border-border-strong text-foreground hover:border-foreground hover:text-foreground",
-  // Accent outline that fills on hover — the design's primary CTA on inner pages.
+  // Accent outline that fills on hover: the design's primary CTA on inner pages.
   accent:
     "border border-primary text-primary hover:bg-primary hover:text-primary-foreground",
 }

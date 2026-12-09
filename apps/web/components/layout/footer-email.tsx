@@ -10,7 +10,7 @@ interface FooterEmailProps {
  * The footer address, split out as a client component only so the click can be
  * counted. With no contact form anywhere on the site, this is the one place a
  * visitor can act on wanting to get in touch, and GA4's enhanced measurement
- * ignores `mailto:` links — it counts outbound clicks to other sites only.
+ * ignores `mailto:` links: it counts outbound clicks to other sites only.
  *
  * A `mailto:` hand-off does not unload the page, so the event is pushed before
  * the mail client opens and no beacon transport is needed.

@@ -9,7 +9,7 @@ import type { ComponentType, SVGProps } from "react"
 /**
  * LinkedIn was dropped from Simple Icons over the company's brand policy, so
  * its mark is inlined here rather than reaching for a stroke icon from another
- * set — the row reads as one family only if every glyph is filled.
+ * set: the row reads as one family only if every glyph is filled.
  */
 function LinkedInIcon(props: SVGProps<SVGSVGElement>) {
   return (

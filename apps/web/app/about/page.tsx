@@ -30,7 +30,7 @@ export default function AboutPage() {
         <p className="relative z-10 m-0 max-w-[600px] pt-[clamp(8rem,20vw,14rem)] pb-6 text-[clamp(1.35rem,3vw,2.1rem)] leading-[1.45] text-pretty md:max-w-[660px] md:pb-8 xl:max-w-[720px]">
           I&rsquo;m a fullstack engineer with{" "}
           <strong className="font-semibold">6+ years</strong> building scalable,
-          high-performant and secure software — most of it in identity and
+          high-performant and secure software, most of it in identity and
           access management.
         </p>
       </section>
@@ -185,7 +185,7 @@ export default function AboutPage() {
                     </h3>
                   </div>
                   <p className="m-0 max-w-[320px] text-sm leading-[1.6] text-muted-foreground sm:text-right">
-                    Still counting — the map below is the honest version.
+                    Still counting. The map below is the honest version.
                   </p>
                 </div>
 

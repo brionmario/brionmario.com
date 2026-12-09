@@ -22,7 +22,7 @@ interface BlogIndexProps {
  * a row built for a summary would render an empty line under all but one of
  * the posts.
  *
- * Posts are laid out in year blocks, three to a row, with no featured slot —
+ * Posts are laid out in year blocks, three to a row, with no featured slot:
  * on a contact sheet every frame is the same size.
  */
 export function BlogIndex({ posts }: BlogIndexProps) {

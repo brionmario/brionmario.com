@@ -8,7 +8,7 @@ import { TechIcon } from "@/components/icons/tech-icon"
  * One entry on a shelf.
  *
  * The repo link is an overlay stretched across the row rather than a wrapper,
- * so the homepage link and the SDK chips can be links of their own — nesting
+ * so the homepage link and the SDK chips can be links of their own, since nesting
  * an anchor inside an anchor is invalid and the inner one never fires.
  *
  * There are no star counts. The real ones run 0–3 across the whole index, and

@@ -17,7 +17,7 @@ import { MetaChip, MetaItem, MetaRow } from "@/components/ui/meta-row"
 export const metadata: Metadata = {
   title: "Community",
   description:
-    "Talks, workshops and judging panels — mostly on identity, security and frontend engineering.",
+    "Talks, workshops and judging panels, mostly on identity, security and frontend engineering.",
 }
 
 /**

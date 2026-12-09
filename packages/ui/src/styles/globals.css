@@ -8,7 +8,7 @@
 @source "../**/*.{ts,tsx}";
 
 /*
- * Brand ramp — fixed across themes.
+ * Brand ramp: fixed across themes.
  * The two canvases (ink / paper) swap roles between light and dark, which is what
  * makes the inverted section treatment work identically in both.
  */
@@ -27,7 +27,7 @@
 
   --bm-accent: var(--bm-orange-500);
 
-  /* Headlines share Archivo with the body copy — only the weight changes. */
+  /* Headlines share Archivo with the body copy: only the weight changes. */
   --font-heading: var(--font-sans);
 
   /*
@@ -45,7 +45,7 @@
   --space-block: clamp(64px, 8vw, 144px);
 }
 
-/* Light theme — paper is the canvas, ink is the inverted surface. */
+/* Light theme: paper is the canvas, ink is the inverted surface. */
 :root {
   --background: var(--bm-paper-100);
   --foreground: var(--bm-ink-900);
@@ -77,7 +77,7 @@
   --sidebar-border: rgba(20, 22, 26, 0.18);
   --sidebar-ring: var(--bm-accent);
 
-  /* Inverted surface tokens — used by .surface-invert below. */
+  /* Inverted surface tokens, used by .surface-invert below. */
   --invert-background: var(--bm-ink-950);
   --invert-foreground: var(--bm-paper-100);
   --invert-card: var(--bm-ink-900);
@@ -87,7 +87,7 @@
   --invert-border-strong: rgba(239, 234, 224, 0.85);
 }
 
-/* Dark theme — ink is the canvas, paper is the inverted surface. */
+/* Dark theme: ink is the canvas, paper is the inverted surface. */
 .dark {
   --background: var(--bm-ink-950);
   --foreground: var(--bm-paper-100);
@@ -214,7 +214,7 @@
 /*
  * Registered so they interpolate. A plain custom property is a string to the
  * animation engine and would jump; `syntax` makes these a real angle and a
- * real number, which is what lets the theme control animate at all — writing
+ * real number, which is what lets the theme control animate at all. Writing
  * `rotate: 0deg` directly does not survive, since the CSS minifier folds a
  * zero rotation to `rotate: none`, and `none` cannot interpolate with an
  * angle.
@@ -247,15 +247,15 @@
    * The theme control's own motion.
    *
    * next-themes runs with `disableTransitionOnChange`, which injects
-   * `* { transition: none !important }` for one frame while it swaps the class
-   * — that is what stops the whole page muddily cross-fading, and we want to
+   * `* { transition: none !important }` for one frame while it swaps the class,
+   * which is what stops the whole page muddily cross-fading, and we want to
    * keep it. But it also freezes the one element that is supposed to animate
    * through the swap. These rules are marked important and carry a class
    * selector, so they outrank that `*` rule and the sun actually rises.
    */
   /*
    * The angles are declared here rather than with Tailwind's `rotate-*`
-   * utilities because `rotate-0` — and even `rotate-[0deg]` — compile to
+   * utilities because `rotate-0` (and even `rotate-[0deg]`) compile to
    * `rotate: none`, and `none` does not interpolate with an angle: the browser
    * holds the start value for the whole duration and then jumps. Writing
    * `0deg` explicitly is what makes the sun travel instead of teleport.
@@ -269,7 +269,7 @@
    *
    * An inked sun and an inked crescent, drawn in the same hand as the wordmark
    * and the display caps, swapped with a short turn. Whichever mark is leaving
-   * twists away and shrinks while the other twists in — so the control reads
+   * twists away and shrinks while the other twists in, so the control reads
    * as one stamp being struck a second time, not as two icons cross-fading.
    *
    * Rotation and scale go through registered custom properties rather than the
@@ -563,7 +563,7 @@
     text-transform: none;
     line-height: 1.45;
   }
-  /* Display headline — the brush script. Rationed to the page title and the
+  /* Display headline: the brush script. Rationed to the page title and the
      closing statement, so it stays a signature rather than a texture. */
   .brush {
     font-family: var(--font-brush);
@@ -582,7 +582,7 @@
     line-height: 1.25;
     text-transform: none;
   }
-  /* The title of a card, a post row, a project — one step down from a section. */
+  /* The title of a card, a post row, a project: one step down from a section. */
   .card-title {
     font-family: var(--font-heading);
     font-size: clamp(1.25rem, 2.2vw, 1.5625rem);
@@ -595,7 +595,7 @@
     font-size: clamp(1.0625rem, 2vw, 1.25rem);
     line-height: 1.6;
   }
-  /* Dates, counts, tags — anything that annotates rather than says. */
+  /* Dates, counts, tags: anything that annotates rather than says. */
   .meta {
     font-size: 0.9375rem;
     font-weight: 400;
@@ -615,7 +615,7 @@
  * The Lately bands on the home page.
  *
  * Each band arrives as its cover wipes open from the page edge it bleeds off,
- * while the picture inside settles from 1.06 to 1 — so nothing travels across
+ * while the picture inside settles from 1.06 to 1, so nothing travels across
  * the layout and the band never reads as pasted on. The text is dealt
  * underneath that wipe at roughly 80ms intervals, and is nearly home before
  * the frame finishes opening.

@@ -20,8 +20,8 @@ interface LiftCardProps {
  * A panel raised one step off the canvas by its own surface colour.
  *
  * On hover the border takes over: nothing moves and nothing is cast. The site
- * runs one hover language throughout — a rule strengthens, the title takes the
- * accent — so a card behaves like a row that happens to have a picture in it.
+ * runs one hover language throughout: a rule strengthens, the title takes the
+ * accent, so a card behaves like a row that happens to have a picture in it.
  */
 export function LiftCard({
   children,

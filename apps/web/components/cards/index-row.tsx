@@ -47,7 +47,7 @@ interface IndexRowProps {
  * The big numbered list row used for the Projects index.
  *
  * The row's link is an overlay stretched across the whole row rather than a
- * wrapper around it, so that `aside` can hold a link of its own — nesting one
+ * wrapper around it, so that `aside` can hold a link of its own, since nesting one
  * anchor inside another is invalid and the inner one would never fire.
  */
 export function IndexRow({
@@ -85,7 +85,7 @@ export function IndexRow({
               right edge of a 375px viewport. `anywhere` is the safety net; the
               <wbr> offers the slash first so it breaks owner-from-repo rather
               than mid-word. */}
-          <h3 className="card-title m-0 text-[clamp(1.375rem,3vw,2rem)] transition-colors duration-200 [overflow-wrap:anywhere] group-hover:text-primary">
+          <h3 className="card-title m-0 text-[clamp(1.375rem,3vw,2rem)] [overflow-wrap:anywhere] transition-colors duration-200 group-hover:text-primary">
             {breakOnSlash(title)}
           </h3>
           {description && (
@@ -108,7 +108,7 @@ export function IndexRow({
 }
 
 interface CompactRowProps {
-  /** Left gutter label — a date, month/year or publisher. */
+  /** Left gutter label: a date, month/year or publisher. */
   lead: string
   title: string
   /** One line under the title. */
@@ -164,7 +164,7 @@ export function CompactRow({
           </p>
         )}
       </span>
-      {/* The trail leans in the direction the row goes — a small nudge reads
+      {/* The trail leans in the direction the row goes, since a small nudge reads
           as "this is a link" without needing a background to light up. */}
       {trail && (
         <span className="meta text-muted-foreground transition-transform duration-200 group-hover:translate-x-1">

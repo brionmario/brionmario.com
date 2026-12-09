@@ -17,7 +17,7 @@ export function CitationBlock({ citation }: { citation: string }) {
       await navigator.clipboard.writeText(citation)
       setCopied(true)
     } catch {
-      // Clipboard blocked (insecure context or denied permission) — the BibTeX
+      // Clipboard blocked (insecure context or denied permission), and the BibTeX
       // is on screen and selectable, so leave the label alone.
       setCopied(false)
     }

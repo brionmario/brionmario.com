@@ -4,7 +4,7 @@ import { projects, type Project } from "@/lib/data/projects"
 import { LatelyBands, type BandItem } from "@/components/home/lately-bands"
 
 /**
- * Lately — one thing from each of the three things Brion actually does.
+ * Lately: one thing from each of the three things Brion actually does.
  *
  * Deliberately not an index. The blog, projects and community pages are the
  * indexes; reprinting the first rows of all three on the home page is what
@@ -13,12 +13,12 @@ import { LatelyBands, type BandItem } from "@/components/home/lately-bands"
  * sides alternating, so scrolling past them feels like three rooms rather
  * than three rows.
  *
- * The order is fixed — Wrote, Building, Spoke — and the contents are not. Each
+ * The order is fixed (Wrote, Building, Spoke) and the contents are not. Each
  * band is sent a handful of recent candidates and shows one of them, picked on
  * arrival, so a second visit finds a different post, a different repository
  * and a different talk in the same three places.
  *
- * Every candidate is a real item of its kind, gathered at build time — there
+ * Every candidate is a real item of its kind, gathered at build time. There
  * is no curated list to keep in sync with the pages it points at.
  */
 
@@ -34,7 +34,7 @@ const CANDIDATES = 6
 /**
  * Photographs take their colour as the band scrolls in, so a Medium banner and
  * a meetup photo still read as one set on the way up and arrive as themselves.
- * Colour is the resting state — the drained start lives in `.band-armed`, which
+ * Colour is the resting state: the drained start lives in `.band-armed`, which
  * only exists once script has armed the band.
  */
 function Photo({ src, alt }: { src: string; alt: string }) {
@@ -57,7 +57,7 @@ export function Lately() {
       title: plainTitle(post.title),
       blurb:
         post.description ||
-        "The newest thing on the blog — thirty-odd more behind it.",
+        "The newest thing on the blog, with thirty-odd more behind it.",
       meta: formatMonth(post.date),
       action: "Read it",
       href: `/blog/${post.slug}`,
@@ -139,7 +139,7 @@ function TypeCover({ name, facts }: { name: string; facts: string[] }) {
  * The talk band: the most recent engagements photographed on the day.
  *
  * A gallery is what separates a talk someone took pictures of from one that
- * only has a promotional poster — and a poster makes a poor band, because it
+ * only has a promotional poster, and a poster makes a poor band, because it
  * sets the talk's own title inside the image next to the title beside it.
  * Every entry carrying a gallery has a real photograph for its cover.
  *
@@ -165,7 +165,7 @@ function recentPosts() {
 /**
  * The code band: whatever is genuinely being worked on.
  *
- * Tag repos `home-highlight` on GitHub and they are what appears here — the
+ * Tag repos `home-highlight` on GitHub and they are what appears here: the
  * same bargain as `featured-project`, so there is no list in this file to keep
  * in sync. Tag several and the band rotates between them.
  *
@@ -189,7 +189,7 @@ function leadRepos() {
 
 /**
  * Post titles come from Medium front matter, where inline code keeps its
- * backticks — "Introducing `Medmark`". At 44px a stray backtick reads as a
+ * backticks, as in "Introducing `Medmark`". At 44px a stray backtick reads as a
  * rendering fault, so the fences come off. (The blog index still shows them;
  * that is older than this section.)
  */

@@ -46,7 +46,7 @@ export function PageHeader({
     >
       <div className="min-w-0">
         {eyebrow && <p className="meta mb-5 text-primary">{eyebrow}</p>}
-        {/* The page title is the brush, same voice as the hero — one display
+        {/* The page title is the brush, same voice as the hero: one display
             moment at the top, one at the close, and nothing in between. */}
         <h1 className="brush m-0 text-[clamp(3.5rem,9vw,8.25rem)]">{title}</h1>
         {lede && (

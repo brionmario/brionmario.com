@@ -26,8 +26,8 @@ const sections: LegalSection[] = [
     heading: "What the site stores on your device",
     body: [
       "The light/dark theme switch saves your choice in your browser's local storage so the site opens the way you left it. That value never leaves your device and is not readable by me. Clearing your browser's site data for brionmario.com removes it.",
-      "Google Analytics sets its own cookies on your device to tell one visit apart from the next — typically one named _ga and a second named after this property, which persist for up to two years unless you clear them. Clearing site data removes those too, and the next section covers how to block them outright.",
-      "Embedded third-party players may set their own storage once you choose to play them — see below.",
+      "Google Analytics sets its own cookies on your device to tell one visit apart from the next: typically one named _ga and a second named after this property, which persist for up to two years unless you clear them. Clearing site data removes those too, and the next section covers how to block them outright.",
+      "Embedded third-party players may set their own storage once you choose to play them. See below.",
     ],
   },
   {
@@ -47,7 +47,7 @@ const sections: LegalSection[] = [
       "The site loads Google Tag Manager, which in turn loads Google Analytics 4. It records a page view when you open a page and when you move between pages, and a handful of named interactions besides. What that adds up to is:",
     ],
     bullets: [
-      "Approximate location — country, and often region or city — worked out from your IP address",
+      "Approximate location (country, and often region or city) worked out from your IP address",
       "Device, browser, operating system and screen size",
       "The page viewed, how you arrived, and how long the visit lasted",
       "Three specific actions, if you take them: pressing play on an embedded talk, filtering the blog by topic, and clicking the email address in the footer. The first two record which talk and which topic. Nothing else on the site is counted, and nothing you type anywhere is",
@@ -57,9 +57,9 @@ const sections: LegalSection[] = [
   {
     heading: "What that means, plainly",
     body: [
-      "Google processes this on my behalf and I see only aggregate reports — visitor counts, popular pages, rough geography. I cannot see who you are from them, and I have not enabled Google Signals, advertising features or data sharing with other Google products.",
+      "Google processes this on my behalf and I see only aggregate reports: visitor counts, popular pages, rough geography. I cannot see who you are from them, and I have not enabled Google Signals, advertising features or data sharing with other Google products.",
       "I cannot promise Google does nothing else with it. Their handling is governed by their own privacy policy, and your IP address reaches their servers in order for any of this to work, even though GA4 does not store it in the reports I see.",
-      "If you would rather not be counted: any content blocker or privacy-focused browser will stop the script, Google publishes an official opt-out browser add-on, and declining or clearing cookies for this site removes the identifier. Nothing on the site breaks if you do — there is no wall, and I would rather you read the writing than appear in a chart.",
+      "If you would rather not be counted: any content blocker or privacy-focused browser will stop the script, Google publishes an official opt-out browser add-on, and declining or clearing cookies for this site removes the identifier. Nothing on the site breaks if you do. There is no wall, and I would rather you read the writing than appear in a chart.",
     ],
   },
   {
@@ -85,13 +85,13 @@ const sections: LegalSection[] = [
     heading: "Your rights",
     body: [
       "Depending on where you live, you may have the right to ask what personal data is held about you, to have it corrected or erased, or to object to its processing. I keep no database of visitors of my own: what exists is the aggregate analytics described above, which is not tied to a name, plus whatever you have sent to my inbox.",
-      "Because the analytics identifier is a random number in your own browser, the quickest way to exercise erasure over it is to clear this site's cookies, which orphans it immediately. For anything else, write to me and I will do what I can — and anything in my inbox I can delete on request.",
+      "Because the analytics identifier is a random number in your own browser, the quickest way to exercise erasure over it is to clear this site's cookies, which orphans it immediately. For anything else, write to me and I will do what I can, and anything in my inbox I can delete on request.",
     ],
   },
   {
     heading: "Changes",
     body: [
-      "If the site gains anything that changes this picture — analytics, a contact form, a comment system — this page will be updated before or at the same time, and the date above will change with it.",
+      "If the site gains anything that changes this picture (analytics, a contact form, a comment system), this page will be updated before or at the same time, and the date above will change with it.",
     ],
   },
 ]

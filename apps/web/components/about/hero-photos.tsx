@@ -61,14 +61,14 @@ const MASK: React.CSSProperties = {
  * weighted to the right so the image has already dissolved by the time it
  * reaches the text on the left.
  *
- * `className` MUST include a position utility — the frames are `fill` images
+ * `className` MUST include a position utility: the frames are `fill` images
  * and need a positioned ancestor. It is not set here because a base `relative`
  * would fight the caller's `absolute` (same CSS layer, so class order in the
  * attribute doesn't decide the winner) and collapse the box to zero height.
  *
  * All frames stay mounted and are stacked, so the fade is a plain opacity
  * transition with nothing loading mid-swap. The images carry empty alts and the
- * container does the describing — four alts narrating the same slot would just
+ * container does the describing, since four alts narrating the same slot would just
  * be noise to a screen reader.
  */
 export function HeroPhotos({ className = "" }: { className?: string }) {

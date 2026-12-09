@@ -47,7 +47,9 @@ export function HeroImmersive() {
             className="hidden h-6 w-auto dark:block"
           />
         </a>
-        <span>— building interfaces that matter.</span>
+        {/* No leading punctuation: the gap above is the lockup's clear-space
+            rule, so a comma here would float 14px off the wordmark. */}
+        <span>where I build interfaces that matter.</span>
       </p>
 
       {/* Grayscale portrait blended into the canvas and faded out at the bottom. */}

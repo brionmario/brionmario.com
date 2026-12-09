@@ -26,7 +26,7 @@ export function MetaRow({ children, className }: MetaRowProps) {
   )
 }
 
-/** The category chip — the only part of the row that reads as a label. */
+/** The category chip: the only part of the row that reads as a label. */
 export function MetaChip({ children }: { children: ReactNode }) {
   return (
     <span className="bg-primary/10 px-2.5 py-1 font-semibold text-primary">

@@ -25,7 +25,7 @@ function PdfLinkCard({ href }: { href: string }) {
     <div className="flex flex-col items-center justify-center gap-4 bg-background px-8 py-14 text-center">
       <p className="eyebrow m-0 text-faint">Full text</p>
       <p className="m-0 max-w-[420px] text-[15px] leading-[1.6] text-muted-foreground">
-        Open the paper as a PDF — it opens in your device&rsquo;s own reader.
+        Open the paper as a PDF. It opens in your device&rsquo;s own reader.
       </p>
       <a
         href={href}
@@ -121,7 +121,7 @@ export default async function PaperPage({ params }: Props) {
               <>
                 {/*
                  * Inline viewer, desktop only. An <object> only falls back when the
-                 * fetch fails — not when the browser lacks a PDF viewer — so mobile
+                 * fetch fails, not when the browser lacks a PDF viewer, so mobile
                  * would get a blank box. Below md we skip the embed entirely and
                  * offer the link, which is what those browsers do with a PDF anyway.
                  */}
@@ -138,7 +138,7 @@ export default async function PaperPage({ params }: Props) {
                 </div>
               </>
             ) : (
-              /* No hosted copy — frame the hand-off to the publisher instead. */
+              /* No hosted copy: frame the hand-off to the publisher instead. */
               <div className="flex flex-col items-center justify-center gap-4 bg-background px-10 py-16 text-center">
                 <p className="eyebrow m-0 text-faint">Full text off-site</p>
                 <p className="m-0 max-w-[420px] text-[15px] leading-[1.6] text-muted-foreground">

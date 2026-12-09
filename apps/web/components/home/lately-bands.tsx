@@ -18,7 +18,7 @@ export interface BandItem {
 }
 
 /**
- * The three bands — Wrote, Building, Spoke, always in that order.
+ * The three bands: Wrote, Building, Spoke, always in that order.
  *
  * What changes between visits is WHICH item each band shows: the server sends
  * the handful of recent candidates for every kind, and one of each is picked
@@ -71,7 +71,7 @@ function Band({ item, flip }: { item: BandItem; flip: boolean }) {
     const node = ref.current
     if (!node || typeof IntersectionObserver === "undefined") return
 
-    // Already on screen at mount — no point hiding it just to reveal it.
+    // Already on screen at mount, so no point hiding it just to reveal it.
     const rect = node.getBoundingClientRect()
     if (rect.top < window.innerHeight * 0.85) {
       setState("in")

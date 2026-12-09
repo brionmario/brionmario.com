@@ -25,7 +25,7 @@ const sections: LegalSection[] = [
   {
     heading: "What this site is",
     body: [
-      "A personal portfolio: writing, open-source projects, conference talks and peer-reviewed research. Everything on it is published in a personal capacity and reflects my own views — not those of my employer, any client, or any organisation I contribute to or have contributed to.",
+      "A personal portfolio: writing, open-source projects, conference talks and peer-reviewed research. Everything on it is published in a personal capacity and reflects my own views, not those of my employer, any client, or any organisation I contribute to or have contributed to.",
     ],
   },
   {
@@ -38,7 +38,7 @@ const sections: LegalSection[] = [
   {
     heading: "Research papers",
     body: [
-      "The papers listed under Research are published by third parties — IEEE and others — and their copyright belongs to those publishers. Copies hosted here are provided for personal, non-commercial reading under the publishers' author rights. Any reuse beyond that goes through the publisher.",
+      "The papers listed under Research are published by third parties (IEEE and others), and their copyright belongs to those publishers. Copies hosted here are provided for personal, non-commercial reading under the publishers' author rights. Any reuse beyond that goes through the publisher.",
     ],
   },
   {
@@ -56,7 +56,7 @@ const sections: LegalSection[] = [
   {
     heading: "Limitation of liability",
     body: [
-      "To the fullest extent the law allows, I am not liable for any loss or damage arising from your use of the site or of anything you found on it — including lost data, lost profits or broken builds.",
+      "To the fullest extent the law allows, I am not liable for any loss or damage arising from your use of the site or of anything you found on it, including lost data, lost profits or broken builds.",
     ],
   },
   {

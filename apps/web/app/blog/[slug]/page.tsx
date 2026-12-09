@@ -41,9 +41,9 @@ export default async function BlogPostPage({ params }: Props) {
    *
    * Topic alone put eleven identity posts in one bucket and then took whatever
    * three came out on top, which is barely better than picking at random. The
-   * Medium tags recovered into content/blog-tags.json are far narrower — a
+   * Medium tags recovered into content/blog-tags.json are far narrower: a
    * post tagged Gatsby and Cypress finds the other testing posts rather than
-   * every front-end post ever written — so shared tags lead, topic breaks the
+   * every front-end post ever written, so shared tags lead, topic breaks the
    * tie, and the more recent post wins when neither separates them.
    */
   const related = getAllBlogPosts()
@@ -70,7 +70,7 @@ export default async function BlogPostPage({ params }: Props) {
         The one page where the measure governs rather than the gutter: a
         centred column with the metadata stacked above it rather than beside,
         so the column never narrows to make room for a rail. 880px rather than
-        a tighter prose measure because these posts are mostly technical — code
+        a tighter prose measure because these posts are mostly technical: code
         blocks and terminal output need the room more than the prose does.
       */}
       <section className="mx-auto max-w-[880px] px-6 pt-[var(--space-block)]">
@@ -125,7 +125,7 @@ export default async function BlogPostPage({ params }: Props) {
 
       {related.length > 0 && (
         /* The same frames as the index this post came from, in the index's
-           own container rather than the article measure — the footer should
+           own container rather than the article measure, since the footer should
            look like going back to the contact sheet, not like a list bolted
            to the end of the prose. */
         <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-section)] pb-[var(--space-section)]">

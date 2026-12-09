@@ -14,7 +14,7 @@ interface RevealProps {
  *
  * The hidden state is applied imperatively after mount rather than rendered, so
  * content is never stranded invisible when JS, IntersectionObserver or CSS
- * transitions are unavailable — it simply renders in its final position.
+ * transitions are unavailable: it simply renders in its final position.
  */
 export function Reveal({ children, className, delay = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null)

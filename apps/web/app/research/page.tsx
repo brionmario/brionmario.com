@@ -25,8 +25,8 @@ export default function ResearchPage() {
 
       {/*
         A paper is a long abstract, not a card. Each entry runs as a
-        bibliographic record — publisher, year and place hold a left rail while
-        the title and abstract take the measure — so the page reads like a
+        bibliographic record: publisher, year and place hold a left rail while
+        the title and abstract take the measure, so the page reads like a
         bibliography rather than a feed.
       */}
       <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pb-[var(--space-section)]">

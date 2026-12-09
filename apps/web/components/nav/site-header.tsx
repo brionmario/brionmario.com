@@ -59,7 +59,7 @@ export function SiteHeader() {
         <Link
           href="/"
           className="justify-self-start transition-opacity hover:opacity-70"
-          aria-label="Brion Mario — home"
+          aria-label="Brion Mario, home"
         >
           <Wordmark
             className={cn(
