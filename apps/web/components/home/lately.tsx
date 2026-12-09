@@ -7,7 +7,6 @@ import { cn } from "@workspace/ui/lib/utils"
 import { getAllBlogPosts } from "@/lib/blog-local"
 import { communityEngagements } from "@/lib/data/community"
 import { projects, type Project } from "@/lib/data/projects"
-import { publications } from "@/lib/data/publications"
 import { Reveal } from "@/components/motion/reveal"
 
 /**
@@ -191,32 +190,7 @@ export function Lately() {
           />
         </Reveal>
       )}
-
-      <div className="mx-auto mt-[clamp(64px,8vw,96px)] flex max-w-[1800px] flex-wrap gap-x-10 gap-y-4 px-[var(--gutter)] text-[18px] font-medium">
-        <IndexLink href="/blog" label={`${posts.length} posts`} />
-        <IndexLink href="/projects" label={`${projects.length} repositories`} />
-        <IndexLink
-          href="/community"
-          label={`${communityEngagements.length} talks`}
-        />
-        <IndexLink href="/research" label={`${publications.length} papers`} />
-      </div>
     </section>
-  )
-}
-
-function IndexLink({ href, label }: { href: string; label: string }) {
-  return (
-    <Link
-      href={href}
-      className="group inline-flex items-center gap-2 text-muted-foreground transition-colors duration-200 hover:text-foreground"
-    >
-      {label}
-      <ArrowRight
-        aria-hidden
-        className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
-      />
-    </Link>
   )
 }
 
