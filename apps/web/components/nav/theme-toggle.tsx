@@ -45,6 +45,34 @@ function MoonStamp() {
 }
 
 /**
+ * A gull: two strokes meeting at the body, and nothing else.
+ *
+ * The only bird shape that survives at eight pixels, because the eye reads the
+ * silhouette rather than any detail. The stroke is left unscaled so it stays a
+ * true hairline whatever the slot is scaled to.
+ */
+function Gull() {
+  return (
+    <svg
+      aria-hidden
+      viewBox="-6 -3 12 6"
+      width="8"
+      height="4"
+      className="block overflow-visible"
+    >
+      <path
+        d="M-5,0.9 Q-2.5,-2.3 0,0.1 Q2.5,-2.3 5,0.9"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
+  )
+}
+
+/**
  * The theme control, as a brush stamp.
  *
  * An inked sun and an inked crescent in the same hand as the wordmark, swapped
@@ -52,6 +80,10 @@ function MoonStamp() {
  * other twists in, so it reads as one stamp struck a second time rather than
  * two icons cross-fading. Ink flecks scatter outward on every strike, and the
  * stars arrive late and staggered once night has settled.
+ *
+ * It is never quite still: the stars go on twinkling for as long as it stays
+ * night, and by day two gulls cross behind the mark. Both stop dead under
+ * prefers-reduced-motion.
  *
  * The state is driven entirely by the `dark` class rather than React state, so
  * there is nothing to hydrate and no flash of the wrong mark on load.
@@ -110,6 +142,19 @@ export function ThemeToggle() {
           className="sky-fleck sky-fleck-4 absolute size-[1.5px] bg-primary"
           style={{ left: 5, top: 26 }}
         />
+
+        {/* Two gulls crossing the day sky, behind the mark. Gone at night,
+            where the stars have the slot to themselves. */}
+        <span aria-hidden className="sky-bird sky-bird-1 text-foreground/70">
+          <span className="sky-flap">
+            <Gull />
+          </span>
+        </span>
+        <span aria-hidden className="sky-bird sky-bird-2 text-foreground/70">
+          <span className="sky-flap">
+            <Gull />
+          </span>
+        </span>
 
         <span
           className="sky-mark absolute block size-[28px] text-foreground"
