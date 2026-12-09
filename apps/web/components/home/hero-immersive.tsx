@@ -10,18 +10,44 @@ export function HeroImmersive() {
         Engineer
       </h1>
 
-      {/* leading-[normal] rather than text-lg's paired 28px, matching the design. */}
-      <p className="mt-[26px] text-center text-[18px] leading-[normal] text-muted-foreground">
-        Currently at{" "}
+      {/*
+        leading-[normal] rather than text-lg's paired 28px, matching the design.
+        The gap is the Choreo Labs clear-space rule: at least the height of the
+        wordmark's C on every side, which is ~14px at this lockup size.
+      */}
+      <p className="mt-[26px] flex flex-wrap items-center justify-center gap-x-[14px] text-center text-[18px] leading-[normal] text-muted-foreground">
+        <span>Currently at</span>
         <a
-          href="https://wso2.com"
+          href="https://choreolabs.com"
           target="_blank"
           rel="noopener noreferrer"
-          className="border-b-2 border-primary font-bold text-foreground"
+          aria-label="Choreo Labs"
+          className="inline-flex shrink-0"
         >
-          WSO2
-        </a>{" "}
-        — building interfaces that matter.
+          {/*
+            The supplied lockups, not one recoloured: the white version carries
+            thinner strokes to hold up on a dark ground. next/image would need
+            dangerouslyAllowSVG, and these are fixed-size local files.
+          */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/companies/choreo-labs-horizontal-navy.svg"
+            alt="Choreo Labs"
+            width={129}
+            height={24}
+            className="block h-6 w-auto dark:hidden"
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/companies/choreo-labs-horizontal-white.svg"
+            alt=""
+            aria-hidden="true"
+            width={130}
+            height={24}
+            className="hidden h-6 w-auto dark:block"
+          />
+        </a>
+        <span>— building interfaces that matter.</span>
       </p>
 
       {/* Grayscale portrait blended into the canvas and faded out at the bottom. */}
