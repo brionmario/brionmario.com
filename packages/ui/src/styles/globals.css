@@ -13,118 +13,118 @@
  * makes the inverted section treatment work identically in both.
  */
 :root {
-    --bm-ink-950: #0b0d10;
-    --bm-ink-900: #14161a;
-    --bm-ink-800: #1a1e25;
-    --bm-paper-100: #efeae0;
-    --bm-paper-200: #e3ddd0;
-    --bm-paper-dim: #b9b4aa;
-    --bm-gray-500: #8a9099;
-    --bm-gray-600: #5b626c;
-    --bm-gray-700: #4a4f57;
-    --bm-gray-750: #6b7079;
-    --bm-orange-500: #ff5c35;
+  --bm-ink-950: #0b0d10;
+  --bm-ink-900: #14161a;
+  --bm-ink-800: #1a1e25;
+  --bm-paper-100: #efeae0;
+  --bm-paper-200: #e3ddd0;
+  --bm-paper-dim: #b9b4aa;
+  --bm-gray-500: #8a9099;
+  --bm-gray-600: #5b626c;
+  --bm-gray-700: #4a4f57;
+  --bm-gray-750: #6b7079;
+  --bm-orange-500: #ff5c35;
 
-    --bm-accent: var(--bm-orange-500);
+  --bm-accent: var(--bm-orange-500);
 
-    /* Headlines share Archivo with the body copy — only the weight changes. */
-    --font-heading: var(--font-sans);
+  /* Headlines share Archivo with the body copy — only the weight changes. */
+  --font-heading: var(--font-sans);
 
-    /*
+  /*
      * Spatial system. The page is held off the window edge by a proportional
      * gutter rather than a fixed column cap, so it breathes as the viewport
      * grows; the clamp keeps it usable on a phone and stops it running away on
      * a very wide display. At 1440px this resolves to 144px, which is the
      * margin the reference site uses.
      */
-    --gutter: clamp(24px, 10vw, 200px);
+  --gutter: clamp(24px, 10vw, 200px);
 
-    /* Vertical rhythm. These are deliberately large: the air between sections
+  /* Vertical rhythm. These are deliberately large: the air between sections
      * is what separates a designed page from a cramped one. */
-    --space-section: clamp(96px, 14vw, 224px);
-    --space-block: clamp(64px, 8vw, 144px);
+  --space-section: clamp(96px, 14vw, 224px);
+  --space-block: clamp(64px, 8vw, 144px);
 }
 
 /* Light theme — paper is the canvas, ink is the inverted surface. */
 :root {
-    --background: var(--bm-paper-100);
-    --foreground: var(--bm-ink-900);
-    --card: var(--bm-paper-200);
-    --card-foreground: var(--bm-ink-900);
-    --popover: var(--bm-paper-200);
-    --popover-foreground: var(--bm-ink-900);
-    --primary: var(--bm-accent);
-    --primary-foreground: var(--bm-ink-950);
-    --secondary: var(--bm-paper-200);
-    --secondary-foreground: var(--bm-ink-900);
-    --muted: var(--bm-paper-200);
-    --muted-foreground: var(--bm-gray-700);
-    --faint: var(--bm-gray-750);
-    --accent: var(--bm-accent);
-    --accent-foreground: var(--bm-ink-950);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: rgba(20, 22, 26, 0.18);
-    --border-strong: rgba(20, 22, 26, 0.42);
-    --input: rgba(20, 22, 26, 0.22);
-    --ring: var(--bm-accent);
-    --radius: 0rem;
-    --sidebar: var(--bm-paper-200);
-    --sidebar-foreground: var(--bm-ink-900);
-    --sidebar-primary: var(--bm-accent);
-    --sidebar-primary-foreground: var(--bm-ink-950);
-    --sidebar-accent: var(--bm-paper-200);
-    --sidebar-accent-foreground: var(--bm-ink-900);
-    --sidebar-border: rgba(20, 22, 26, 0.18);
-    --sidebar-ring: var(--bm-accent);
+  --background: var(--bm-paper-100);
+  --foreground: var(--bm-ink-900);
+  --card: var(--bm-paper-200);
+  --card-foreground: var(--bm-ink-900);
+  --popover: var(--bm-paper-200);
+  --popover-foreground: var(--bm-ink-900);
+  --primary: var(--bm-accent);
+  --primary-foreground: var(--bm-ink-950);
+  --secondary: var(--bm-paper-200);
+  --secondary-foreground: var(--bm-ink-900);
+  --muted: var(--bm-paper-200);
+  --muted-foreground: var(--bm-gray-700);
+  --faint: var(--bm-gray-750);
+  --accent: var(--bm-accent);
+  --accent-foreground: var(--bm-ink-950);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: rgba(20, 22, 26, 0.18);
+  --border-strong: rgba(20, 22, 26, 0.42);
+  --input: rgba(20, 22, 26, 0.22);
+  --ring: var(--bm-accent);
+  --radius: 0rem;
+  --sidebar: var(--bm-paper-200);
+  --sidebar-foreground: var(--bm-ink-900);
+  --sidebar-primary: var(--bm-accent);
+  --sidebar-primary-foreground: var(--bm-ink-950);
+  --sidebar-accent: var(--bm-paper-200);
+  --sidebar-accent-foreground: var(--bm-ink-900);
+  --sidebar-border: rgba(20, 22, 26, 0.18);
+  --sidebar-ring: var(--bm-accent);
 
-    /* Inverted surface tokens — used by .surface-invert below. */
-    --invert-background: var(--bm-ink-950);
-    --invert-foreground: var(--bm-paper-100);
-    --invert-card: var(--bm-ink-900);
-    --invert-muted-foreground: var(--bm-gray-500);
-    --invert-faint: var(--bm-gray-600);
-    --invert-border: rgba(239, 234, 224, 0.14);
-    --invert-border-strong: rgba(239, 234, 224, 0.85);
+  /* Inverted surface tokens — used by .surface-invert below. */
+  --invert-background: var(--bm-ink-950);
+  --invert-foreground: var(--bm-paper-100);
+  --invert-card: var(--bm-ink-900);
+  --invert-muted-foreground: var(--bm-gray-500);
+  --invert-faint: var(--bm-gray-600);
+  --invert-border: rgba(239, 234, 224, 0.14);
+  --invert-border-strong: rgba(239, 234, 224, 0.85);
 }
 
 /* Dark theme — ink is the canvas, paper is the inverted surface. */
 .dark {
-    --background: var(--bm-ink-950);
-    --foreground: var(--bm-paper-100);
-    --card: var(--bm-ink-900);
-    --card-foreground: var(--bm-paper-100);
-    --popover: var(--bm-ink-900);
-    --popover-foreground: var(--bm-paper-100);
-    --primary: var(--bm-accent);
-    --primary-foreground: var(--bm-ink-950);
-    --secondary: var(--bm-ink-800);
-    --secondary-foreground: var(--bm-paper-100);
-    --muted: var(--bm-ink-900);
-    --muted-foreground: var(--bm-gray-500);
-    --faint: var(--bm-gray-600);
-    --accent: var(--bm-accent);
-    --accent-foreground: var(--bm-ink-950);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: rgba(239, 234, 224, 0.14);
-    --border-strong: rgba(239, 234, 224, 0.3);
-    --input: rgba(239, 234, 224, 0.22);
-    --ring: var(--bm-accent);
-    --sidebar: var(--bm-ink-900);
-    --sidebar-foreground: var(--bm-paper-100);
-    --sidebar-primary: var(--bm-accent);
-    --sidebar-primary-foreground: var(--bm-ink-950);
-    --sidebar-accent: var(--bm-ink-800);
-    --sidebar-accent-foreground: var(--bm-paper-100);
-    --sidebar-border: rgba(239, 234, 224, 0.14);
-    --sidebar-ring: var(--bm-accent);
+  --background: var(--bm-ink-950);
+  --foreground: var(--bm-paper-100);
+  --card: var(--bm-ink-900);
+  --card-foreground: var(--bm-paper-100);
+  --popover: var(--bm-ink-900);
+  --popover-foreground: var(--bm-paper-100);
+  --primary: var(--bm-accent);
+  --primary-foreground: var(--bm-ink-950);
+  --secondary: var(--bm-ink-800);
+  --secondary-foreground: var(--bm-paper-100);
+  --muted: var(--bm-ink-900);
+  --muted-foreground: var(--bm-gray-500);
+  --faint: var(--bm-gray-600);
+  --accent: var(--bm-accent);
+  --accent-foreground: var(--bm-ink-950);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: rgba(239, 234, 224, 0.14);
+  --border-strong: rgba(239, 234, 224, 0.3);
+  --input: rgba(239, 234, 224, 0.22);
+  --ring: var(--bm-accent);
+  --sidebar: var(--bm-ink-900);
+  --sidebar-foreground: var(--bm-paper-100);
+  --sidebar-primary: var(--bm-accent);
+  --sidebar-primary-foreground: var(--bm-ink-950);
+  --sidebar-accent: var(--bm-ink-800);
+  --sidebar-accent-foreground: var(--bm-paper-100);
+  --sidebar-border: rgba(239, 234, 224, 0.14);
+  --sidebar-ring: var(--bm-accent);
 
-    --invert-background: var(--bm-paper-100);
-    --invert-foreground: var(--bm-ink-900);
-    --invert-card: var(--bm-ink-900);
-    --invert-muted-foreground: var(--bm-gray-700);
-    --invert-faint: var(--bm-gray-750);
-    --invert-border: rgba(20, 22, 26, 0.2);
-    --invert-border-strong: rgba(20, 22, 26, 0.85);
+  --invert-background: var(--bm-paper-100);
+  --invert-foreground: var(--bm-ink-900);
+  --invert-card: var(--bm-ink-900);
+  --invert-muted-foreground: var(--bm-gray-700);
+  --invert-faint: var(--bm-gray-750);
+  --invert-border: rgba(20, 22, 26, 0.2);
+  --invert-border-strong: rgba(20, 22, 26, 0.85);
 }
 
 /*
@@ -132,80 +132,83 @@
  * text-foreground / border-border and simply lands on the opposite surface.
  */
 .surface-invert {
-    --background: var(--invert-background);
-    --foreground: var(--invert-foreground);
-    --card: var(--invert-card);
-    --card-foreground: var(--invert-foreground);
-    --muted-foreground: var(--invert-muted-foreground);
-    --faint: var(--invert-faint);
-    --border: var(--invert-border);
-    --border-strong: var(--invert-border-strong);
-    background-color: var(--background);
-    color: var(--foreground);
+  --background: var(--invert-background);
+  --foreground: var(--invert-foreground);
+  --card: var(--invert-card);
+  --card-foreground: var(--invert-foreground);
+  --muted-foreground: var(--invert-muted-foreground);
+  --faint: var(--invert-faint);
+  --border: var(--invert-border);
+  --border-strong: var(--invert-border-strong);
+  background-color: var(--background);
+  color: var(--foreground);
 }
 
 @theme inline {
-    --color-background: var(--background);
-    --color-foreground: var(--foreground);
-    --color-card: var(--card);
-    --color-card-foreground: var(--card-foreground);
-    --color-popover: var(--popover);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-primary: var(--primary);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-secondary: var(--secondary);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-muted: var(--muted);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-faint: var(--faint);
-    --color-accent: var(--accent);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-destructive: var(--destructive);
-    --color-border: var(--border);
-    --color-border-strong: var(--border-strong);
-    --color-input: var(--input);
-    --color-ring: var(--ring);
-    --radius-sm: 0rem;
-    --radius-md: 0rem;
-    --radius-lg: 0rem;
-    --radius-xl: 0rem;
-    --radius-2xl: 0rem;
-    --radius-3xl: 0rem;
-    --radius-4xl: 0rem;
-    --color-sidebar: var(--sidebar);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-ring: var(--sidebar-ring);
-    --font-sans: var(--font-sans);
-    --font-heading: var(--font-heading);
-    --font-mono: var(--font-mono);
-    --font-brush: var(--font-brush);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: 0rem;
+  --radius-md: 0rem;
+  --radius-lg: 0rem;
+  --radius-xl: 0rem;
+  --radius-2xl: 0rem;
+  --radius-3xl: 0rem;
+  --radius-4xl: 0rem;
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
+  --font-mono: var(--font-mono);
+  --font-brush: var(--font-brush);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
+  }
   body {
     @apply bg-background text-foreground;
-    }
-  button:not(:disabled), [role="button"]:not(:disabled) {
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
     cursor: pointer;
-    }
+  }
   ::selection {
     background: var(--bm-accent);
     color: var(--bm-ink-950);
-    }
+  }
   html {
     scroll-behavior: smooth;
-    }
+  }
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
+    html {
+      scroll-behavior: auto;
     }
+  }
 }
 
 /*
@@ -238,7 +241,7 @@
   /* The proportional gutter, as a class for the containers that use it. */
   .gutter {
     padding-inline: var(--gutter);
-    }
+  }
 
   /*
    * The theme control's own motion.
@@ -282,11 +285,27 @@
       opacity 380ms ease,
       --sky-angle 620ms cubic-bezier(0.34, 1.3, 0.64, 1),
       --sky-pop 620ms cubic-bezier(0.34, 1.3, 0.64, 1) !important;
-    }
-  .sky-sun  { opacity: 1; --sky-angle: 0deg;   --sky-pop: 1; }
-  .sky-moon { opacity: 0; --sky-angle: -34deg; --sky-pop: 0.7; }
-  .dark .sky-sun  { opacity: 0; --sky-angle: 34deg; --sky-pop: 0.7; }
-  .dark .sky-moon { opacity: 1; --sky-angle: 0deg;  --sky-pop: 1; }
+  }
+  .sky-sun {
+    opacity: 1;
+    --sky-angle: 0deg;
+    --sky-pop: 1;
+  }
+  .sky-moon {
+    opacity: 0;
+    --sky-angle: -34deg;
+    --sky-pop: 0.7;
+  }
+  .dark .sky-sun {
+    opacity: 0;
+    --sky-angle: 34deg;
+    --sky-pop: 0.7;
+  }
+  .dark .sky-moon {
+    opacity: 1;
+    --sky-angle: 0deg;
+    --sky-pop: 1;
+  }
 
   /* Hover swells the whole stamp. Scale is rotation-invariant, so it reads the
      same whichever mark is showing. */
@@ -294,19 +313,19 @@
     scale: var(--sky-body);
     transform-origin: center;
     transition: --sky-body 260ms cubic-bezier(0.34, 1.4, 0.64, 1) !important;
-    }
+  }
   .sky-toggle:hover .sky-mark,
   .sky-toggle:focus-visible .sky-mark {
     --sky-body: 1.1;
-    }
+  }
   /* The focus ring belongs around the mark, not on the 40px box. */
   .sky-toggle:focus-visible {
     outline: none;
-    }
+  }
   .sky-toggle:focus-visible .sky-slot {
     outline: 2px solid var(--ring);
     outline-offset: -3px;
-    }
+  }
 
   /*
    * Ink thrown off the stamp. Each fleck sits at a different distance in each
@@ -320,35 +339,208 @@
     transition:
       opacity 520ms ease,
       translate 620ms cubic-bezier(0.34, 1.35, 0.64, 1) !important;
-    }
-  .dark .sky-fleck { opacity: 0.8; }
-  .sky-fleck-1 { --sky-fx: -1.5px; --sky-fy: 1px;    transition-delay: 40ms !important; }
-  .sky-fleck-2 { --sky-fx: 1px;    --sky-fy: 1.5px;  transition-delay: 110ms !important; }
-  .sky-fleck-3 { --sky-fx: 1.5px;  --sky-fy: -1px;   transition-delay: 80ms !important; }
-  .sky-fleck-4 { --sky-fx: -1px;   --sky-fy: -1.5px; transition-delay: 150ms !important; }
-  .dark .sky-fleck-1 { --sky-fx: -4.5px; --sky-fy: 3px; }
-  .dark .sky-fleck-2 { --sky-fx: 3.5px;  --sky-fy: 4.5px; }
-  .dark .sky-fleck-3 { --sky-fx: 4.5px;  --sky-fy: -3px; }
-  .dark .sky-fleck-4 { --sky-fx: -3px;   --sky-fy: -4.5px; }
+  }
+  .dark .sky-fleck {
+    opacity: 0.8;
+  }
+  .sky-fleck-1 {
+    --sky-fx: -1.5px;
+    --sky-fy: 1px;
+    transition-delay: 40ms !important;
+  }
+  .sky-fleck-2 {
+    --sky-fx: 1px;
+    --sky-fy: 1.5px;
+    transition-delay: 110ms !important;
+  }
+  .sky-fleck-3 {
+    --sky-fx: 1.5px;
+    --sky-fy: -1px;
+    transition-delay: 80ms !important;
+  }
+  .sky-fleck-4 {
+    --sky-fx: -1px;
+    --sky-fy: -1.5px;
+    transition-delay: 150ms !important;
+  }
+  .dark .sky-fleck-1 {
+    --sky-fx: -4.5px;
+    --sky-fy: 3px;
+  }
+  .dark .sky-fleck-2 {
+    --sky-fx: 3.5px;
+    --sky-fy: 4.5px;
+  }
+  .dark .sky-fleck-3 {
+    --sky-fx: 4.5px;
+    --sky-fy: -3px;
+  }
+  .dark .sky-fleck-4 {
+    --sky-fx: -3px;
+    --sky-fy: -4.5px;
+  }
 
-  /* Stars arrive late and staggered, so night settles rather than snaps. */
+  /*
+   * Stars arrive late and staggered, so night settles rather than snaps, and
+   * then keep twinkling for as long as it stays night.
+   *
+   * Two animations per star: the arrival runs once with `both`, so it holds
+   * its end state, and the loop picks up the moment it finishes. The three
+   * loop durations share no common factor, so the stars drift out of phase
+   * within a few cycles and never blink together again.
+   *
+   * Animations rather than transitions, deliberately: next-themes blanks every
+   * transition for a frame while it swaps the class, and leaves animation be.
+   */
   .sky-star {
     opacity: 0;
-    transition: opacity 700ms ease !important;
-    }
-  .dark .sky-star {
-    opacity: 1;
-    }
-  .sky-star-1 { transition-delay: 420ms !important; }
-  .sky-star-2 { transition-delay: 620ms !important; }
-  .sky-star-3 { transition-delay: 820ms !important; }
+    transform-origin: center;
+  }
+  .dark .sky-star-1 {
+    animation:
+      sky-star-in 600ms ease 420ms both,
+      sky-twinkle 4.3s ease-in-out 1020ms infinite;
+  }
+  .dark .sky-star-2 {
+    animation:
+      sky-star-in 600ms ease 620ms both,
+      sky-twinkle 5.9s ease-in-out 1220ms infinite;
+  }
+  .dark .sky-star-3 {
+    animation:
+      sky-star-in 600ms ease 820ms both,
+      sky-twinkle 7.1s ease-in-out 1420ms infinite;
+  }
 
+  @keyframes sky-star-in {
+    from {
+      opacity: 0;
+      scale: 0.4;
+    }
+    to {
+      opacity: 0.95;
+      scale: 1;
+    }
+  }
+  @keyframes sky-twinkle {
+    0%,
+    100% {
+      opacity: 0.95;
+      scale: 1;
+    }
+    50% {
+      opacity: 0.22;
+      scale: 0.55;
+    }
+  }
+
+  /*
+   * Two gulls crossing the day sky. They sit before the mark in the DOM so
+   * they pass behind it, which is what makes the sun read as being in a sky
+   * rather than stamped on top of one. At night they are gone entirely: that
+   * slot belongs to the stars, and `display: none` stops the work as well as
+   * the paint.
+   *
+   * The wings foreshorten rather than flap. At eight pixels that is what a
+   * distant bird actually looks like, and it costs one property instead of a
+   * redrawn path. The two lanes run on 9s and 13s with the second offset, so
+   * the pair is rarely in the slot together and the loop never looks staged.
+   */
+  .sky-bird {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+  }
+  .dark .sky-bird {
+    display: none;
+  }
+  .sky-bird-1 {
+    animation: sky-fly-1 9s linear infinite;
+  }
+  .sky-bird-2 {
+    animation: sky-fly-2 13s linear infinite;
+    animation-delay: -5.5s;
+  }
+  .sky-flap {
+    display: block;
+    transform-origin: center;
+  }
+  .sky-bird-1 .sky-flap {
+    animation: sky-flap 780ms ease-in-out infinite;
+  }
+  .sky-bird-2 .sky-flap {
+    animation: sky-flap 950ms ease-in-out infinite;
+  }
+
+  @keyframes sky-fly-1 {
+    0% {
+      translate: -14px 27px;
+      opacity: 0;
+    }
+    12% {
+      opacity: 0.85;
+    }
+    82% {
+      opacity: 0.85;
+    }
+    100% {
+      translate: 46px 9px;
+      opacity: 0;
+    }
+  }
+  @keyframes sky-fly-2 {
+    0% {
+      translate: -14px 15px;
+      opacity: 0;
+    }
+    14% {
+      opacity: 0.55;
+    }
+    78% {
+      opacity: 0.55;
+    }
+    100% {
+      translate: 46px 3px;
+      opacity: 0;
+    }
+  }
+  @keyframes sky-flap {
+    0%,
+    100% {
+      scale: 1 1;
+    }
+    50% {
+      scale: 1 0.45;
+    }
+  }
+
+  /*
+   * Reduced motion stops all of it. The stars have to be put back by hand:
+   * their visibility now comes from the arrival animation rather than from a
+   * plain opacity rule, so killing the animation would leave night starless.
+   */
   @media (prefers-reduced-motion: reduce) {
-    .sky-sun, .sky-moon, .sky-mark, .sky-fleck, .sky-star {
+    .sky-sun,
+    .sky-moon,
+    .sky-mark,
+    .sky-fleck,
+    .sky-star {
       transition-duration: 1ms !important;
       transition-delay: 0ms !important;
-      }
     }
+    .sky-star,
+    .sky-bird,
+    .sky-flap {
+      animation: none !important;
+    }
+    .dark .sky-star {
+      opacity: 0.95;
+    }
+    .sky-bird {
+      display: none;
+    }
+  }
   /*
    * The small label that sits above or beside section content. Archivo in
    * sentence case: uppercase mono at wide tracking is the one thing that read
@@ -362,7 +554,7 @@
     letter-spacing: 0;
     text-transform: none;
     line-height: 1.4;
-    }
+  }
   .eyebrow-sm {
     font-family: var(--font-sans);
     font-size: 13px;
@@ -370,13 +562,13 @@
     letter-spacing: 0;
     text-transform: none;
     line-height: 1.45;
-    }
+  }
   /* Display headline — the brush script. Rationed to the page title and the
      closing statement, so it stays a signature rather than a texture. */
   .brush {
     font-family: var(--font-brush);
     line-height: 0.92;
-    }
+  }
   /*
    * Section heading. Large and light rather than small and bold: the weight
    * inversion is what keeps a dense page calm, and it lets the brush display
@@ -389,7 +581,7 @@
     letter-spacing: -0.01em;
     line-height: 1.25;
     text-transform: none;
-    }
+  }
   /* The title of a card, a post row, a project — one step down from a section. */
   .card-title {
     font-family: var(--font-heading);
@@ -397,18 +589,18 @@
     font-weight: 500;
     letter-spacing: -0.005em;
     line-height: 1.3;
-    }
+  }
   /* The paragraph directly under a title. */
   .lede {
     font-size: clamp(1.0625rem, 2vw, 1.25rem);
     line-height: 1.6;
-    }
+  }
   /* Dates, counts, tags — anything that annotates rather than says. */
   .meta {
     font-size: 0.9375rem;
     font-weight: 400;
     line-height: 1.4;
-    }
+  }
   /* Heavy condensed-feeling uppercase headline. */
   .headline {
     font-family: var(--font-heading);
@@ -416,14 +608,163 @@
     letter-spacing: -0.04em;
     line-height: 1.02;
     text-transform: uppercase;
-    }
+  }
+}
+
+/*
+ * The Lately bands on the home page.
+ *
+ * Each band arrives as its cover wipes open from the page edge it bleeds off,
+ * while the picture inside settles from 1.06 to 1 — so nothing travels across
+ * the layout and the band never reads as pasted on. The text is dealt
+ * underneath that wipe at roughly 80ms intervals, and is nearly home before
+ * the frame finishes opening.
+ *
+ * `data-armed` is set by script after mount, never rendered: with no JS, or
+ * before hydration, every part sits in its final position and the section is
+ * simply there. `data-in` is set once the band reaches the viewport.
+ */
+.band-armed .band-cover {
+  clip-path: inset(0 0 0 100%);
+}
+.band-armed.band-flip .band-cover {
+  clip-path: inset(0 100% 0 0);
+}
+.band-armed .band-rule {
+  width: 0;
+}
+/* Photographs arrive drained and take their colour as the band settles, so
+   scrolling the page is what brings them to life. Colour is therefore the
+   resting state: with no JS the pictures are simply in colour. */
+.band-armed .band-photo {
+  filter: grayscale(1) contrast(1.05);
+}
+.band-armed .band-kind,
+.band-armed .band-title,
+.band-armed .band-blurb,
+.band-armed .band-foot {
+  opacity: 0;
+}
+
+.band-in .band-cover {
+  animation: bm-band-wipe-r 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.band-in.band-flip .band-cover {
+  animation-name: bm-band-wipe-l;
+}
+.band-in .band-cover > * {
+  animation: bm-band-settle 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+/* The shorthand replaces rather than adds, so the photo restates settle. The
+   colour comes in slower and a beat later than the wipe, so the picture is
+   fully open before it stops being grey. */
+.band-in .band-cover > .band-photo {
+  animation:
+    bm-band-settle 1100ms cubic-bezier(0.16, 1, 0.3, 1) both,
+    bm-band-colour 1200ms ease-out 260ms both;
+}
+.band-in .band-rule {
+  animation: bm-band-draw 420ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+.band-in .band-kind {
+  animation: bm-band-rise 380ms cubic-bezier(0.16, 1, 0.3, 1) 220ms both;
+}
+.band-in .band-title {
+  animation: bm-band-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) 300ms both;
+}
+.band-in .band-blurb {
+  animation: bm-band-rise 480ms cubic-bezier(0.16, 1, 0.3, 1) 400ms both;
+}
+.band-in .band-foot {
+  animation: bm-band-rise 420ms cubic-bezier(0.16, 1, 0.3, 1) 500ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band-in .band-cover,
+  .band-in .band-cover > *,
+  .band-in .band-cover > .band-photo,
+  .band-in .band-rule,
+  .band-in .band-kind,
+  .band-in .band-title,
+  .band-in .band-blurb,
+  .band-in .band-foot {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+  }
+}
+
+@keyframes bm-band-colour {
+  from {
+    filter: grayscale(1) contrast(1.05);
+  }
+  to {
+    filter: grayscale(0) contrast(1);
+  }
+}
+
+@keyframes bm-band-wipe-r {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes bm-band-wipe-l {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Scale, not transform: Tailwind v4 writes the individual property, and the
+   cover's children carry nothing else that would clash. */
+@keyframes bm-band-settle {
+  from {
+    scale: 1.06;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes bm-band-draw {
+  from {
+    width: 0;
+  }
+  to {
+    width: 3rem;
+  }
+}
+
+@keyframes bm-band-rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 @keyframes bm-scrollhint {
-  0%, 100% { transform: translateY(0); opacity: 0.5; }
-  50% { transform: translateY(7px); opacity: 1; }
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 1;
+  }
 }
 
 @keyframes bm-dash {
-  to { stroke-dashoffset: -1000; }
+  to {
+    stroke-dashoffset: -1000;
+  }
 }

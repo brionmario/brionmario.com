@@ -1,13 +1,7 @@
-import { ArrowRight } from "lucide-react"
-import Link from "next/link"
-import type { ReactNode } from "react"
-
-import { cn } from "@workspace/ui/lib/utils"
-
 import { getAllBlogPosts } from "@/lib/blog-local"
 import { communityEngagements } from "@/lib/data/community"
 import { projects, type Project } from "@/lib/data/projects"
-import { Reveal } from "@/components/motion/reveal"
+import { LatelyBands, type BandItem } from "@/components/home/lately-bands"
 
 /**
  * Lately — one thing from each of the three things Brion actually does.
@@ -23,88 +17,12 @@ import { Reveal } from "@/components/motion/reveal"
  * there is no curated list to keep in sync with the pages it points at.
  */
 
-const GRID = "grid grid-cols-1 items-center gap-y-10 md:gap-y-0"
-
-interface BandProps {
-  kind: string
-  title: string
-  blurb?: string
-  meta: string
-  action: string
-  href: string
-  /** Cover on the left rather than the right. */
-  flip?: boolean
-  cover: ReactNode
-}
-
-function Band({
-  kind,
-  title,
-  blurb,
-  meta,
-  action,
-  href,
-  flip = false,
-  cover,
-}: BandProps) {
-  return (
-    <Link
-      href={href}
-      className={cn(
-        GRID,
-        // The narrow column is whichever side holds the words: the
-        // photograph is the thing worth the extra width.
-        flip ? "md:grid-cols-[1.1fr_0.9fr]" : "md:grid-cols-[0.9fr_1.1fr]",
-        "group"
-      )}
-    >
-      {/* Text first in the DOM so it is read before the picture, then moved
-          to the far side on wide screens when the band is flipped. */}
-      <div
-        className={cn(
-          "px-[var(--gutter)]",
-          flip ? "md:order-2 md:pl-[7vw]" : "md:pr-[7vw]"
-        )}
-      >
-        <span aria-hidden className="block h-0.5 w-12 bg-primary" />
-        <p className="meta mt-5 font-medium text-primary">{kind}</p>
-        <h3 className="m-0 mt-4 text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.15] font-medium tracking-[-0.01em] text-pretty transition-colors duration-200 group-hover:text-primary">
-          {title}
-        </h3>
-        {blurb && (
-          <p className="lede mt-5 max-w-[440px] text-pretty text-muted-foreground">
-            {blurb}
-          </p>
-        )}
-        <span className="meta mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 text-faint">
-          <span>{meta}</span>
-          <span className="inline-flex items-center gap-2 text-primary">
-            {action}
-            <ArrowRight
-              aria-hidden
-              className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
-            />
-          </span>
-        </span>
-      </div>
-
-      <div
-        className={cn(
-          // Stacked, the cover keeps a wide aspect rather than a tall minimum:
-          // object-cover on a 375px-wide portrait box crops a landscape
-          // banner down to an empty sliver of its middle.
-          "relative aspect-[16/10] overflow-hidden bg-card md:aspect-auto md:min-h-[620px]",
-          flip && "md:order-1"
-        )}
-      >
-        {cover}
-      </div>
-    </Link>
-  )
-}
-
-/** Photographs carry the site's treatment, so a Medium banner and a meetup
- *  photo read as one set rather than two stock sources. */
+/**
+ * Photographs take their colour as the band scrolls in, so a Medium banner and
+ * a meetup photo still read as one set on the way up and arrive as themselves.
+ * Colour is the resting state — the drained start lives in `.band-armed`, which
+ * only exists once script has armed the band.
+ */
 function Photo({ src, alt }: { src: string; alt: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
@@ -112,84 +30,74 @@ function Photo({ src, alt }: { src: string; alt: string }) {
       src={src}
       alt={alt}
       loading="lazy"
-      className="absolute inset-0 size-full object-cover contrast-[1.05] grayscale transition-[filter] duration-[420ms] ease-out group-hover:contrast-100 group-hover:grayscale-0"
+      className="band-photo absolute inset-0 size-full object-cover"
     />
   )
 }
 
 export function Lately() {
-  const posts = getAllBlogPosts()
-  const post = posts[0]
+  const post = getAllBlogPosts()[0]
   const talk = newestTalk()
   const repo = leadRepo()
 
+  const items: BandItem[] = []
+
+  if (post) {
+    items.push({
+      key: "wrote",
+      kind: "Wrote",
+      title: plainTitle(post.title),
+      blurb:
+        post.description ||
+        "The newest thing on the blog — thirty-odd more behind it.",
+      meta: formatMonth(post.date),
+      action: "Read it",
+      href: `/blog/${post.slug}`,
+      cover: post.bannerImage ? (
+        <Photo src={post.bannerImage} alt="" />
+      ) : (
+        <TypeCover name={post.title} facts={["Writing"]} />
+      ),
+    })
+  }
+
+  if (repo) {
+    items.push({
+      key: "building",
+      kind: "Building",
+      // The repo's own GitHub description is the headline. There is no
+      // hand-written line per project, because the lead rotates.
+      title: repo.description,
+      meta: `Last pushed ${formatMonth(repo.pushedAt ?? "")}`,
+      action: "See the repositories",
+      href: "/projects",
+      // No photograph, because code has not got one. A typeset cover at the
+      // same weight is honest where a stock laptop picture is not.
+      cover: <TypeCover name={repo.id} facts={repo.tags.slice(0, 3)} />,
+    })
+  }
+
+  if (talk) {
+    items.push({
+      key: "spoke",
+      kind: "Spoke",
+      title: talk.talk,
+      blurb: talk.description,
+      meta: `${talk.event} · ${talk.location}`,
+      action: "Watch it",
+      href: `/community/${talk.id}`,
+      cover: <Photo src={talk.image!} alt="" />,
+    })
+  }
+
+  /*
+   * No heading and no standfirst. The manifesto above ends on a full screen of
+   * air, which separates the two far better than a 40px word did; the section
+   * now opens on the first accent rule.
+   */
   return (
     <section className="pt-[var(--space-section)]">
-      <div className="mx-auto mb-[clamp(56px,7vw,88px)] flex max-w-[1800px] flex-wrap items-baseline justify-between gap-6 px-[var(--gutter)]">
-        <h2 className="section-title m-0">Lately</h2>
-        <p className="lede m-0 text-faint">
-          Three things, one from each thing I do
-        </p>
-      </div>
-
-      {post && (
-        <Reveal>
-          <Band
-            kind="Wrote"
-            title={plainTitle(post.title)}
-            blurb={
-              post.description ||
-              "The newest thing on the blog — thirty-odd more behind it."
-            }
-            meta={formatMonth(post.date)}
-            action="Read it"
-            href={`/blog/${post.slug}`}
-            cover={
-              post.bannerImage ? (
-                <Photo src={post.bannerImage} alt="" />
-              ) : (
-                <TypeCover name={post.title} facts={["Writing"]} />
-              )
-            }
-          />
-        </Reveal>
-      )}
-
-      <div className="h-[clamp(72px,9vw,120px)]" />
-
-      {repo && (
-        <Reveal>
-          <Band
-            flip
-            kind="Building"
-            /* The repo's own GitHub description is the headline. There is no
-               hand-written line per project, because the lead rotates. */
-            title={repo.description}
-            meta={`Last pushed ${formatMonth(repo.pushedAt ?? "")}`}
-            action="See the repositories"
-            href="/projects"
-            /* No photograph, because code has not got one. A typeset cover at
-               the same weight is honest where a stock laptop picture is not. */
-            cover={<TypeCover name={repo.id} facts={repo.tags.slice(0, 3)} />}
-          />
-        </Reveal>
-      )}
-
-      <div className="h-[clamp(72px,9vw,120px)]" />
-
-      {talk && (
-        <Reveal>
-          <Band
-            kind="Spoke"
-            title={talk.talk}
-            blurb={talk.description}
-            meta={`${talk.event} · ${talk.location}`}
-            action="Watch it"
-            href={`/community/${talk.id}`}
-            cover={<Photo src={talk.image!} alt="" />}
-          />
-        </Reveal>
-      )}
+      <LatelyBands items={items} />
     </section>
   )
 }
