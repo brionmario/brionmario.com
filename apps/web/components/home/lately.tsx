@@ -13,9 +13,23 @@ import { LatelyBands, type BandItem } from "@/components/home/lately-bands"
  * sides alternating, so scrolling past them feels like three rooms rather
  * than three rows.
  *
- * Everything here is the newest real item of its kind, picked at build time —
- * there is no curated list to keep in sync with the pages it points at.
+ * The order is fixed — Wrote, Building, Spoke — and the contents are not. Each
+ * band is sent a handful of recent candidates and shows one of them, picked on
+ * arrival, so a second visit finds a different post, a different repository
+ * and a different talk in the same three places.
+ *
+ * Every candidate is a real item of its kind, gathered at build time — there
+ * is no curated list to keep in sync with the pages it points at.
  */
+
+/**
+ * How many of each kind are offered to the picker.
+ *
+ * The section is called Lately, so the window has to stay short: deep enough
+ * that a reload is unlikely to repeat itself, shallow enough that nothing
+ * five years old surfaces as news.
+ */
+const CANDIDATES = 6
 
 /**
  * Photographs take their colour as the band scrolls in, so a Medium banner and
@@ -36,15 +50,9 @@ function Photo({ src, alt }: { src: string; alt: string }) {
 }
 
 export function Lately() {
-  const post = getAllBlogPosts()[0]
-  const talk = newestTalk()
-  const repo = leadRepo()
-
-  const items: BandItem[] = []
-
-  if (post) {
-    items.push({
-      key: "wrote",
+  const groups = [
+    recentPosts().map<BandItem>((post) => ({
+      key: `wrote-${post.slug}`,
       kind: "Wrote",
       title: plainTitle(post.title),
       blurb:
@@ -56,14 +64,12 @@ export function Lately() {
       cover: post.bannerImage ? (
         <Photo src={post.bannerImage} alt="" />
       ) : (
-        <TypeCover name={post.title} facts={["Writing"]} />
+        <TypeCover name={plainTitle(post.title)} facts={["Writing"]} />
       ),
-    })
-  }
+    })),
 
-  if (repo) {
-    items.push({
-      key: "building",
+    leadRepos().map<BandItem>((repo) => ({
+      key: `building-${repo.id}`,
       kind: "Building",
       // The repo's own GitHub description is the headline. There is no
       // hand-written line per project, because the lead rotates.
@@ -74,12 +80,10 @@ export function Lately() {
       // No photograph, because code has not got one. A typeset cover at the
       // same weight is honest where a stock laptop picture is not.
       cover: <TypeCover name={repo.id} facts={repo.tags.slice(0, 3)} />,
-    })
-  }
+    })),
 
-  if (talk) {
-    items.push({
-      key: "spoke",
+    recentTalks().map<BandItem>((talk) => ({
+      key: `spoke-${talk.id}`,
       kind: "Spoke",
       title: talk.talk,
       blurb: talk.description,
@@ -87,8 +91,8 @@ export function Lately() {
       action: "Watch it",
       href: `/community/${talk.id}`,
       cover: <Photo src={talk.image!} alt="" />,
-    })
-  }
+    })),
+  ].filter((group) => group.length > 0)
 
   /*
    * No heading and no standfirst. The manifesto above ends on a full screen of
@@ -97,7 +101,7 @@ export function Lately() {
    */
   return (
     <section className="pt-[var(--space-section)]">
-      <LatelyBands items={items} />
+      <LatelyBands groups={groups} />
     </section>
   )
 }
@@ -132,7 +136,7 @@ function TypeCover({ name, facts }: { name: string; facts: string[] }) {
 }
 
 /**
- * The talk band: the most recent engagement photographed on the day.
+ * The talk band: the most recent engagements photographed on the day.
  *
  * A gallery is what separates a talk someone took pictures of from one that
  * only has a promotional poster — and a poster makes a poor band, because it
@@ -143,36 +147,44 @@ function TypeCover({ name, facts }: { name: string; facts: string[] }) {
  * back to the order of the source array, which groups by kind. Sorting a copy
  * keeps `communityEngagements` itself in the order the Community page needs.
  */
-function newestTalk() {
+function recentTalks() {
   return [...communityEngagements]
     .filter((engagement) => engagement.image && engagement.gallery?.length)
     .sort(
       (a, b) =>
         Number.parseInt(b.monthYear, 10) - Number.parseInt(a.monthYear, 10)
-    )[0]
+    )
+    .slice(0, CANDIDATES)
+}
+
+/** The writing band: the most recent posts, newest first. */
+function recentPosts() {
+  return getAllBlogPosts().slice(0, CANDIDATES)
 }
 
 /**
  * The code band: whatever is genuinely being worked on.
  *
- * Tag a repo `home-highlight` on GitHub and it leads here — the same bargain
- * as `featured-project`, so there is no list in this file to keep in sync.
- * Several may carry it; the most recently pushed wins, so a highlighted set
- * rotates on its own as work moves between them.
+ * Tag repos `home-highlight` on GitHub and they are what appears here — the
+ * same bargain as `featured-project`, so there is no list in this file to keep
+ * in sync. Tag several and the band rotates between them.
  *
- * Untagged, it falls back to the most recently pushed featured repo that is
+ * Untagged, it falls back to the most recently pushed featured repos that are
  * not this website: a site whose lead project is itself says nothing.
  */
-function leadRepo() {
+function leadRepos() {
   const byPush = (a: Project, b: Project) =>
     (b.pushedAt ?? "").localeCompare(a.pushedAt ?? "")
 
   const highlighted = projects.filter((project) => project.highlight)
-  if (highlighted.length > 0) return [...highlighted].sort(byPush)[0]
+  if (highlighted.length > 0) {
+    return [...highlighted].sort(byPush).slice(0, CANDIDATES)
+  }
 
   return [...projects]
     .filter((project) => project.featured && project.id !== "brionmario.com")
-    .sort(byPush)[0]
+    .sort(byPush)
+    .slice(0, CANDIDATES)
 }
 
 /**

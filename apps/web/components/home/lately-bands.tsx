@@ -18,50 +18,44 @@ export interface BandItem {
 }
 
 /**
- * The three bands, dealt.
+ * The three bands — Wrote, Building, Spoke, always in that order.
  *
- * Order is shuffled on every visit, so the page does not always lead with the
- * same kind of work. It cannot happen during render: the home page is
- * prerendered, and a random order on the server would not match the client.
- * So the server's order ships in the HTML and the deal is made once, after
- * mount — long before the section is scrolled to, since it sits below a full
- * screen of hero and another of manifesto.
+ * What changes between visits is WHICH item each band shows: the server sends
+ * the handful of recent candidates for every kind, and one of each is picked
+ * on arrival. So the shape of the page is constant and the contents are not,
+ * which is the opposite bargain from shuffling the order.
  *
- * The side a cover sits on belongs to the SLOT, not the item: second band
- * flipped, first and third not. That way the zig-zag survives every deal, and
- * the typeset cover lands on either side without the layout noticing.
+ * It cannot happen during render: the home page is prerendered, and a random
+ * pick on the server would not match the client. So the newest of each kind
+ * ships in the HTML and the pick is made once after mount, long before the
+ * section is scrolled to.
  */
-export function LatelyBands({ items }: { items: BandItem[] }) {
-  const [order, setOrder] = useState<number[] | null>(null)
+export function LatelyBands({ groups }: { groups: BandItem[][] }) {
+  const [picks, setPicks] = useState<number[] | null>(null)
 
   useEffect(() => {
-    setOrder(shuffle(items.map((_, index) => index)))
-  }, [items])
-
-  const dealt = order ? order.map((index) => items[index]!) : items
+    setPicks(groups.map((group) => Math.floor(Math.random() * group.length)))
+  }, [groups])
 
   return (
     <>
-      {dealt.map((item, slot) => (
-        <div key={item.key}>
-          {slot > 0 && <div className="h-[clamp(72px,9vw,120px)]" />}
-          <Band item={item} flip={slot === 1} />
-        </div>
-      ))}
+      {groups.map((group, slot) => {
+        const item = group[picks?.[slot] ?? 0]
+        if (!item) return null
+
+        return (
+          // Keyed by slot, not by item: when the pick lands, the band updates
+          // in place rather than unmounting and starting its entry again.
+          <div key={slot}>
+            {slot > 0 && <div className="h-[clamp(72px,9vw,120px)]" />}
+            {/* The side a cover sits on belongs to the slot, so the zig-zag
+                holds whichever item is showing. */}
+            <Band item={item} flip={slot === 1} />
+          </div>
+        )
+      })}
     </>
   )
-}
-
-/** Fisher–Yates on a copy. */
-function shuffle<T>(values: T[]): T[] {
-  const out = [...values]
-
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[out[i], out[j]] = [out[j]!, out[i]!]
-  }
-
-  return out
 }
 
 function Band({ item, flip }: { item: BandItem; flip: boolean }) {
