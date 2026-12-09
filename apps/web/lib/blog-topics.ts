@@ -16,7 +16,7 @@ const RULES: Array<{ topic: Topic; match: RegExp }> = [
   {
     topic: "Identity",
     match:
-      /asgardeo|idaas|ciam|identity|oauth|oidc|saml|auth|login|security|cors|user-portal|wso2|dapp|blockchain/,
+      /asgardeo|idaas|ciam|identity|oauth|oidc|saml|auth|login|security|cors|user-portal|wso2|choreo|dapp|blockchain/,
   },
   {
     topic: "Tooling",

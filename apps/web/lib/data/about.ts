@@ -1,6 +1,6 @@
 export const bio = `I'm a Fullstack Engineer with 6+ years of experience building scalable, high-performant, and secure software solutions. I'm deeply passionate about open source, identity & access management, and creating developer-friendly tools that make security accessible.
 
-Currently, I contribute to projects like Asgardeo and WSO2 Identity Server, working at the intersection of security engineering and developer experience. When I'm not writing code, I share what I learn through writing, speaking at meetups, and publishing research.`
+Currently, I contribute to projects like Asgardeo and Choreo Identity Server, working at the intersection of security engineering and developer experience. When I'm not writing code, I share what I learn through writing, speaking at meetups, and publishing research.`
 
 export interface ExperienceRole {
   title: string
@@ -18,9 +18,9 @@ export interface ExperienceEntry {
 
 export const experience: ExperienceEntry[] = [
   {
-    id: "wso2",
-    company: "WSO2",
-    logoUrl: "/images/companies/wso2.png",
+    id: "choreo-labs",
+    company: "Choreo Labs",
+    logoUrl: "/images/companies/choreo-labs-mark-navy.svg",
     location: "Sri Lanka",
     roles: [
       { title: "Technical Lead", period: "Feb 2025 – Present", isCurrent: true },

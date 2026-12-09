@@ -44,7 +44,7 @@ const RULES: Array<{ shelf: Shelf; match: RegExp }> = [
   },
   {
     shelf: "Identity & access",
-    match: /thunder|identity|oxygen|oauth|oidc|saml|\bauth\b|asgardeo|wso2/,
+    match: /thunder|identity|oxygen|oauth|oidc|saml|\bauth\b|asgardeo|wso2|choreo/,
   },
 ]
 

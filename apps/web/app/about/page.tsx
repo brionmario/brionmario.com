@@ -42,8 +42,9 @@ export default function AboutPage() {
             closedLabel="See the timeline"
             lead={
               <>
-                Today I lead frontend work at WSO2 on Asgardeo and WSO2 Identity
-                Server, where security engineering meets developer experience.
+                Today I lead frontend work at Choreo Labs (formerly WSO2) on
+                Asgardeo and Choreo Identity Server, where security engineering
+                meets developer experience.
                 Before that it was Zone24x7, and before that a couple of very
                 different jobs in London.
               </>
