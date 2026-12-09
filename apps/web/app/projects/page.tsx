@@ -1,11 +1,13 @@
-import { GitFork } from "lucide-react"
 import type { Metadata } from "next"
 
-import { projects } from "@/lib/data/projects"
-import { IndexRow } from "@/components/cards/index-row"
+import {
+  SHELF_BLURBS,
+  shelvedProjects,
+  type Shelf,
+} from "@/lib/project-shelves"
 import { PageHeader } from "@/components/layout/section-heading"
 import { Reveal } from "@/components/motion/reveal"
-import { ProjectMeta } from "@/components/projects/project-meta"
+import { ShelfRow } from "@/components/projects/shelf-row"
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -14,44 +16,42 @@ export const metadata: Metadata = {
 }
 
 export default function ProjectsPage() {
+  const shelves = shelvedProjects()
+  const total = shelves.reduce((sum, group) => sum + group.entries.length, 0)
+
   return (
     <>
       <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-block)] pb-[var(--space-block)]">
         <PageHeader
           eyebrow="Index / Open source"
           title="Projects"
-          lede="Identity, security and developer tooling. Mostly the unglamorous plumbing that other people's logins depend on."
+          lede="Identity, security and developer tooling, filed by what the thing is for rather than by the order GitHub returns it in."
+          aside={`${total} projects across ${shelves.length} shelves`}
         />
       </section>
 
       <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pb-[var(--space-section)]">
-        <div>
-          {projects.map((project, index) => (
-            <Reveal key={project.id} delay={Math.min(index, 6) * 55}>
-              <IndexRow
-                num={String(index + 1).padStart(2, "0")}
-                title={project.name}
-                description={project.description}
-                meta={<ProjectMeta project={project} />}
-                href={project.githubUrl}
-                external
-                aside={
-                  project.upstream && (
-                    <a
-                      href={project.upstream.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="eyebrow-sm inline-flex items-center gap-1.5 text-faint no-underline transition-colors hover:text-primary"
-                    >
-                      <GitFork className="size-3.5 shrink-0" aria-hidden />
-                      Forked from {project.upstream.repo}
-                    </a>
-                  )
-                }
-              />
-            </Reveal>
-          ))}
-        </div>
+        {shelves.map((group) => (
+          <div key={group.shelf} className="pt-[var(--space-block)] first:pt-0">
+            {/* The shelf head says what the shelf is in one line, so the
+                grouping never needs explaining further down. */}
+            <div className="mb-8 flex flex-wrap items-baseline gap-x-5 gap-y-2 border-b border-border pb-6">
+              <h2 className="section-title m-0">{group.shelf}</h2>
+              <span className="meta text-muted-foreground">
+                {group.entries.length}
+              </span>
+              <span className="meta ml-auto text-muted-foreground">
+                {SHELF_BLURBS[group.shelf as Shelf]}
+              </span>
+            </div>
+
+            {group.entries.map((entry, index) => (
+              <Reveal key={entry.lead.id} delay={Math.min(index, 5) * 55}>
+                <ShelfRow entry={entry} />
+              </Reveal>
+            ))}
+          </div>
+        ))}
       </section>
     </>
   )

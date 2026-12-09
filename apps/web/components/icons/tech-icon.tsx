@@ -1,12 +1,15 @@
 import {
   SiCss,
+  SiDart,
   SiGo,
   SiHtml5,
   SiJavascript,
+  SiKotlin,
   SiNextdotjs,
   SiPhp,
   SiReact,
   SiSass,
+  SiSwift,
   SiTypescript,
 } from "@icons-pack/react-simple-icons"
 import type { ComponentType, CSSProperties, SVGProps } from "react"
@@ -45,6 +48,11 @@ const tech: Record<string, Tech> = {
   scss: { icon: SiSass, color: "#CC6699" },
   html: { icon: SiHtml5, color: "#E34F26" },
   php: { icon: SiPhp, color: "#777BB4" },
+  // The ThunderID SDKs span five languages; without these three, two of the
+  // five chips carried a mark and three did not.
+  swift: { icon: SiSwift, color: "#F05138" },
+  kotlin: { icon: SiKotlin, color: "#7F52FF" },
+  dart: { icon: SiDart, color: "#0175C2" },
 }
 
 interface TechIconProps {
