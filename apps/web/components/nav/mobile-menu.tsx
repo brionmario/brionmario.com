@@ -6,7 +6,7 @@ import { useEffect } from "react"
 
 import { cn } from "@workspace/ui/lib/utils"
 
-import { navLinks } from "./site-header"
+import { navLinks } from "@/lib/data/nav"
 
 interface MobileMenuProps {
   isOpen: boolean

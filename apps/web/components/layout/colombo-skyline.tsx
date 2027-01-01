@@ -1,6 +1,8 @@
-/** Mixed into the card rather than see-through, so overlaps stay clean. */
+import type { ReactNode } from "react"
+
+/** Mixed into the page rather than see-through, so overlaps stay clean. */
 const tone = (percent: number) =>
-  `color-mix(in oklab, var(--foreground) ${percent}%, var(--card))`
+  `color-mix(in oklab, var(--foreground) ${percent}%, var(--background))`
 
 const SEA = 236
 
@@ -52,6 +54,10 @@ const WINDOWS = [
   [1126, 186],
 ] as const
 
+/** Steps through the windows out of order, so lights come on all over town. */
+const isLit = (index: number, share: number) =>
+  ((index * 7) % WINDOWS.length) / WINDOWS.length < share
+
 /** [x, height, lean] */
 const PALMS = [
   [24, 42, 6],
@@ -67,8 +73,20 @@ const PALMS = [
  * Colombo from the sea, drawn rather than photographed so it takes the theme's
  * colours. Left to right: the Bank of Ceylon tower, the World Trade Center
  * twins, the Lotus Tower and Altair, with the Galle Face palms in front.
+ *
+ * `sky` goes behind the buildings, `street` goes in front of them, and `lit` is the share of the windows with a light on.
  */
-export function ColomboSkyline({ className }: { className?: string }) {
+export function ColomboSkyline({
+  className,
+  sky,
+  street,
+  lit = 1,
+}: {
+  className?: string
+  sky?: ReactNode
+  street?: ReactNode
+  lit?: number
+}) {
   return (
     <svg
       viewBox="0 0 1200 250"
@@ -76,15 +94,7 @@ export function ColomboSkyline({ className }: { className?: string }) {
       focusable="false"
       className={className}
     >
-      <defs>
-        <radialGradient id="colombo-dusk">
-          <stop offset="0" stopColor="var(--primary)" stopOpacity="0.42" />
-          <stop offset="0.45" stopColor="var(--primary)" stopOpacity="0.14" />
-          <stop offset="1" stopColor="var(--primary)" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-
-      <ellipse cx="800" cy={SEA} rx="470" ry="215" fill="url(#colombo-dusk)" />
+      {sky}
 
       <g fill={tone(7)}>
         {BACKDROP.map(([x, width, height]) => (
@@ -120,8 +130,17 @@ export function ColomboSkyline({ className }: { className?: string }) {
       </g>
 
       <g fill="var(--primary)" opacity="0.75">
-        {WINDOWS.map(([x, y]) => (
-          <rect key={`${x}-${y}`} x={x} y={y} width="4" height="6" rx="0.5" />
+        {WINDOWS.map(([x, y], index) => (
+          <rect
+            key={`${x}-${y}`}
+            x={x}
+            y={y}
+            width="4"
+            height="6"
+            rx="0.5"
+            className="transition-opacity duration-1000"
+            opacity={isLit(index, lit) ? 1 : 0}
+          />
         ))}
         <circle cx="800" cy="15" r="2.5" />
       </g>
@@ -154,6 +173,7 @@ export function ColomboSkyline({ className }: { className?: string }) {
         strokeWidth="1.5"
         strokeLinecap="round"
       />
+      {street}
     </svg>
   )
 }

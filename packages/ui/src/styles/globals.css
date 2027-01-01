@@ -513,6 +513,77 @@
     }
   }
 
+  /*
+   * The JavaScript Colombo card wears the meetup logo's own colours, the same
+   * in both themes. The bright corners stay clear of the white text.
+   */
+  .meetup-card {
+    --ring: #fff;
+    color: #fff;
+    background:
+      radial-gradient(circle at 0 0, #ff8f50, transparent min(24%, 190px)),
+      radial-gradient(circle at 100% 0, #00c8ff, transparent min(42%, 420px)),
+      linear-gradient(100deg, #c9214a, #c2186b 38%, #8f2bd0 70%, #5a3df0);
+  }
+
+  /*
+   * The footer's Colombo.
+   *
+   * Narrow screens show a crop of the drawing, from the World Trade Center to
+   * Altair, so the sun's arc and the tuk-tuk's road are both shortened to the
+   * part that can be seen. Pixels here are units of the drawing.
+   */
+  .footer-sky {
+    --sky-from: 600px;
+    --sky-span: 380px;
+    --road-from: 520px;
+    --road-to: 1060px;
+    --road-time: 20s;
+  }
+  @media (min-width: 480px) {
+    .footer-sky {
+      --road-from: -60px;
+      --road-to: 1240px;
+      --road-time: 40s;
+    }
+  }
+  @media (min-width: 768px) {
+    .footer-sky {
+      --sky-from: 290px;
+      --sky-span: 790px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .footer-sky {
+      --sky-from: 90px;
+      --sky-span: 1020px;
+    }
+  }
+  .footer-sky-glow,
+  .footer-sky-body {
+    transform: translate(
+      calc(var(--sky-from) + var(--sky-span) * var(--sky-progress)),
+      var(--sky-height, 0px)
+    );
+  }
+  .footer-tuk {
+    animation: footer-drive var(--road-time) linear infinite;
+  }
+  @keyframes footer-drive {
+    from {
+      transform: translateX(var(--road-from));
+    }
+    to {
+      transform: translateX(var(--road-to));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .footer-tuk {
+      animation: none;
+      transform: translateX(700px);
+    }
+  }
+
   /* A small label. Sentence case, never uppercase mono. */
   .eyebrow-sm {
     font-family: var(--font-sans);

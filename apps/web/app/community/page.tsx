@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 
-import { ColomboSkyline } from "@/components/community/colombo-skyline"
 import { PageHeader } from "@/components/layout/section-heading"
 import { ActionLink } from "@/components/ui/action-link"
 import {
@@ -80,21 +79,31 @@ export default function CommunityPage() {
       ))}
 
       <section className="shell pt-[clamp(72px,8vw,112px)] pb-[var(--space-section)]">
-        <div className="relative isolate flex flex-wrap items-center justify-between gap-8 overflow-hidden rounded-lg bg-card p-[clamp(32px,4vw,56px)] pb-[210px] lg:pb-[clamp(150px,13vw,210px)]">
-          {/* On a narrow card the drawing keeps its size and shows the middle. */}
-          <ColomboSkyline className="absolute -right-[250px] bottom-0 -z-10 h-auto w-[912px] max-w-none md:right-0 md:w-full" />
-          <div className="flex-[1_1_min(100%,400px)]">
+        <div className="meetup-card flex flex-col justify-between gap-10 rounded-lg p-[clamp(32px,4vw,56px)] md:flex-row md:items-center lg:gap-16">
+          <div>
             <h2 className="section-title m-0">
               I also help run JavaScript Colombo.
             </h2>
-            <p className="mt-4 mb-0 text-[21px] leading-[1.55] text-muted-foreground">
+            <p className="mt-4 mb-9 text-[21px] leading-[1.55]">
               It&rsquo;s the community meetup for JavaScript engineers in
               Colombo.
             </p>
+            <ActionLink
+              href="https://www.javascriptcolombo.com/"
+              variant="solid"
+              className="bg-white text-[#1b1c20] hover:text-[#1b1c20]"
+            >
+              Visit JavaScript Colombo
+            </ActionLink>
           </div>
-          <ActionLink href="https://www.javascriptcolombo.com/" variant="solid">
-            Visit JavaScript Colombo
-          </ActionLink>
+          <Image
+            src="/images/community/javascript-colombo.svg"
+            alt=""
+            width={398}
+            height={501}
+            unoptimized
+            className="h-auto w-[clamp(170px,24vw,300px)] shrink-0 max-md:order-first"
+          />
         </div>
       </section>
     </>

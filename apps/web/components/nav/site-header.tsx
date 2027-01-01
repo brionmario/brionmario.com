@@ -7,16 +7,9 @@ import { useEffect, useState } from "react"
 import { cn } from "@workspace/ui/lib/utils"
 
 import { Wordmark } from "@/components/icons/wordmark"
+import { navLinks } from "@/lib/data/nav"
 import { MobileMenu } from "./mobile-menu"
 import { ThemeToggle } from "./theme-toggle"
-
-export const navLinks = [
-  { href: "/blog", label: "Blog" },
-  { href: "/projects", label: "Projects" },
-  { href: "/community", label: "Community" },
-  { href: "/research", label: "Research" },
-  { href: "/about", label: "About" },
-]
 
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false)
