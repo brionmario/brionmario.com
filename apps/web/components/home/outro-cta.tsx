@@ -1,5 +1,4 @@
-import { EmailLink } from "@/components/layout/email-link"
-import { ActionLink, actionClass } from "@/components/ui/action-link"
+import { ActionLink } from "@/components/ui/action-link"
 
 export function OutroCta() {
   return (
@@ -10,12 +9,14 @@ export function OutroCta() {
         something great
       </h2>
       <p className="mx-auto mt-8 mb-0 max-w-[520px] text-[clamp(1.25rem,1.6vw,1.375rem)] leading-[1.55] text-muted-foreground">
-        Have an event, a project or a login screen you&rsquo;d like to talk
-        about? Email is the best way to reach me.
+        Start with something I&rsquo;ve written, or pick up one of the projects
+        and make it your own.
       </p>
       <div className="mt-10 flex flex-wrap justify-center gap-4">
-        <EmailLink className={actionClass("solid")}>Send me an email</EmailLink>
-        <ActionLink href="/blog">Read the blog</ActionLink>
+        <ActionLink href="/blog" variant="solid">
+          Read the blog
+        </ActionLink>
+        <ActionLink href="/projects">See the projects</ActionLink>
       </div>
     </section>
   )

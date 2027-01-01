@@ -13,11 +13,6 @@ const variants: Record<Variant, string> = {
     "border-[1.5px] border-border-strong hover:border-primary hover:text-foreground",
 }
 
-/** The class on its own, for the odd button that cannot be a `SmartLink`. */
-export function actionClass(variant: Variant, className?: string) {
-  return cn(base, variants[variant], className)
-}
-
 interface ActionLinkProps extends SmartLinkProps {
   variant?: Variant
 }
@@ -28,5 +23,7 @@ export function ActionLink({
   className,
   ...props
 }: ActionLinkProps) {
-  return <SmartLink className={actionClass(variant, className)} {...props} />
+  return (
+    <SmartLink className={cn(base, variants[variant], className)} {...props} />
+  )
 }

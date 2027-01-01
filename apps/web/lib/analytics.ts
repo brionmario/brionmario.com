@@ -42,12 +42,6 @@ export const ANALYTICS_EVENTS = {
    * state and changes no URL, so no page view follows it.
    */
   blogFilter: "blog_filter",
-  /**
-   * The footer address was clicked. GA4 does not treat `mailto:` as an
-   * outbound link, and the site has no contact form, so nothing else records
-   * the intent to get in touch.
-   */
-  emailClick: "email_click",
 } as const
 
 /** One of the event names the container knows how to handle. */

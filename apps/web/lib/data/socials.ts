@@ -1,6 +1,3 @@
-/** The one address on the site, shown in the footer and at the end of home. */
-export const EMAIL = "brionbmp@gmail.com"
-
 export interface SocialLink {
   key: string
   label: string

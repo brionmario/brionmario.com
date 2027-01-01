@@ -13,8 +13,6 @@ export const metadata: Metadata = {
     "The terms that apply to browsing brionmario.com, and how the writing, code and research on it may be used.",
 }
 
-const EMAIL = "brionbmp@gmail.com"
-
 const sections: LegalSection[] = [
   {
     heading: "Agreement",
@@ -98,7 +96,7 @@ const sections: LegalSection[] = [
   {
     heading: "Security reports",
     body: [
-      "If you find a vulnerability in this site or in one of my projects, please report it privately by email rather than filing it publicly, and give me a reasonable window to fix it. Good-faith reports are always welcome.",
+      "If you find a vulnerability in this site or in one of my projects, please report it privately through the Security tab of its GitHub repository rather than filing it publicly, and give me a reasonable window to fix it. Good-faith reports are always welcome.",
     ],
   },
   {
@@ -118,10 +116,13 @@ export default function TermsPage() {
       sections={sections}
       footnote={
         <>
-          Anything unclear, or a permission to ask for? Write to{" "}
-          <a href={`mailto:${EMAIL}`} className="text-link">
-            {EMAIL}
-          </a>
+          If something here is unclear,{" "}
+          <SmartLink
+            href="https://github.com/brionmario/brionmario.com/issues"
+            className="text-link"
+          >
+            open an issue on GitHub
+          </SmartLink>
           . The companion document is the{" "}
           <Link href="/privacy" className="text-link">
             Privacy Policy

@@ -5,14 +5,13 @@ import {
   LegalDocument,
   type LegalSection,
 } from "@/components/layout/legal-document"
+import { SmartLink } from "@/components/ui/smart-link"
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "What brionmario.com collects, what it doesn't, and the third parties involved in serving the site.",
 }
-
-const EMAIL = "brionbmp@gmail.com"
 
 const sections: LegalSection[] = [
   {
@@ -50,7 +49,7 @@ const sections: LegalSection[] = [
       "Approximate location (country, and often region or city) worked out from your IP address",
       "Device, browser, operating system and screen size",
       "The page viewed, how you arrived, and how long the visit lasted",
-      "Three specific actions, if you take them: pressing play on an embedded talk, filtering the blog by topic, and clicking an email link. The first two record which talk and which topic. Nothing else on the site is counted, and nothing you type anywhere is",
+      "Two specific actions, if you take them: pressing play on an embedded talk and filtering the blog by topic. They record which talk and which topic. Nothing else on the site is counted, and nothing you type anywhere is",
       "A randomly generated identifier, stored in the cookies above, that links your page views into one visit",
     ],
   },
@@ -70,12 +69,6 @@ const sections: LegalSection[] = [
     ],
   },
   {
-    heading: "Email",
-    body: [
-      "If you email me using the address in the footer, I receive your message and whatever you put in it, held in my mail provider's inbox. I use it to reply to you and nothing else. I don't add you to any list, because there isn't one.",
-    ],
-  },
-  {
     heading: "Children",
     body: [
       "The site is not directed at children. The analytics above make no attempt to determine anyone's age and I ask for no personal details from visitors of any age, so nothing here is knowingly collected from a child.",
@@ -84,8 +77,8 @@ const sections: LegalSection[] = [
   {
     heading: "Your rights",
     body: [
-      "Depending on where you live, you may have the right to ask what personal data is held about you, to have it corrected or erased, or to object to its processing. I keep no database of visitors of my own: what exists is the aggregate analytics described above, which is not tied to a name, plus whatever you have sent to my inbox.",
-      "Because the analytics identifier is a random number in your own browser, the quickest way to exercise erasure over it is to clear this site's cookies, which orphans it immediately. For anything else, write to me and I will do what I can, and anything in my inbox I can delete on request.",
+      "Depending on where you live, you may have the right to ask what personal data is held about you, to have it corrected or erased, or to object to its processing. I keep no database of visitors of my own: what exists is the aggregate analytics described above, which is not tied to a name.",
+      "Because the analytics identifier is a random number in your own browser, the quickest way to exercise erasure over it is to clear this site's cookies, which orphans it immediately.",
     ],
   },
   {
@@ -101,14 +94,17 @@ export default function PrivacyPage() {
     <LegalDocument
       title="Privacy"
       lede="A personal site with no accounts and no advertising, and one analytics script that counts page views. Here is the full account of what that leaves."
-      updated="29 November 2026"
+      updated="1 January 2027"
       sections={sections}
       footnote={
         <>
-          Questions about any of this? Write to{" "}
-          <a href={`mailto:${EMAIL}`} className="text-link">
-            {EMAIL}
-          </a>
+          If something here is wrong or out of date,{" "}
+          <SmartLink
+            href="https://github.com/brionmario/brionmario.com/issues"
+            className="text-link"
+          >
+            open an issue on GitHub
+          </SmartLink>
           . The companion document is the{" "}
           <Link href="/terms" className="text-link">
             Terms of Service

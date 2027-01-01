@@ -1,5 +1,4 @@
 import { ColomboClock, ColomboNow } from "@/components/layout/footer-colombo"
-import { EmailLink } from "@/components/layout/email-link"
 import { SmartLink } from "@/components/ui/smart-link"
 import { navLinks } from "@/lib/data/nav"
 import { socialLinks } from "@/lib/data/socials"
@@ -22,9 +21,8 @@ export function SiteFooter() {
   return (
     <footer className="overflow-hidden border-t border-border">
       <div className="shell relative z-10 flex flex-wrap justify-between gap-x-16 gap-y-12 pt-16 md:pt-[88px]">
-        <div className="flex max-w-[620px] flex-col items-start gap-5 md:gap-7">
+        <div className="max-w-[620px]">
           <ColomboClock />
-          <EmailLink className="text-link py-1.5 text-[clamp(1.25rem,1.7vw,1.5rem)] leading-normal font-medium" />
         </div>
         <div className="flex gap-[72px] md:gap-[88px]">
           <LinkColumn label="This site" links={navLinks} />
