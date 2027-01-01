@@ -25,6 +25,7 @@ export function colomboScene(minutes: number) {
   const isDay = hour >= SUNRISE && hour < SUNSET
 
   return {
+    minutes,
     time: `${whole % 12 || 12}:${String(minutes % 60).padStart(2, "0")} ${whole < 12 ? "am" : "pm"}`,
     line: describe(hour),
     isDay,

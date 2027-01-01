@@ -561,10 +561,70 @@
   }
   .footer-sky-glow,
   .footer-sky-body {
-    transform: translate(
-      calc(var(--sky-from) + var(--sky-span) * var(--sky-progress)),
-      var(--sky-height, 0px)
+    transform: translateX(
+      calc(var(--sky-from) + var(--sky-span) * var(--sky-progress))
     );
+  }
+  .footer-sky-climb {
+    transform: translateY(var(--sky-height));
+  }
+  .footer-sky-halo {
+    transition: scale 1.5s ease-out;
+  }
+  .footer-sky-body:hover .footer-sky-halo {
+    scale: 1.4;
+  }
+  /*
+   * The sun sits where the clock puts it, but the moon makes its own crossing:
+   * up from the left, over the city, and down on the right.
+   */
+  .footer-sky-moon {
+    --crossing: 1200s;
+  }
+  .footer-sky-moon .footer-sky-glow,
+  .footer-sky-moon .footer-sky-body {
+    animation: footer-cross var(--crossing) linear infinite;
+  }
+  .footer-sky-moon .footer-sky-climb {
+    animation: footer-climb var(--crossing) infinite;
+  }
+  @keyframes footer-cross {
+    from {
+      transform: translateX(var(--sky-from));
+      opacity: 0;
+    }
+    0.3%,
+    99.7% {
+      opacity: 1;
+    }
+    to {
+      transform: translateX(calc(var(--sky-from) + var(--sky-span)));
+      opacity: 0;
+    }
+  }
+  @keyframes footer-climb {
+    from {
+      transform: translateY(150px);
+      animation-timing-function: cubic-bezier(0.33, 0.5, 0.66, 1);
+    }
+    50% {
+      transform: translateY(50px);
+      animation-timing-function: cubic-bezier(0.33, 0, 0.66, 0.5);
+    }
+    to {
+      transform: translateY(150px);
+    }
+  }
+  .footer-palm {
+    animation: footer-sway 4s ease-in-out infinite alternate;
+  }
+  @keyframes footer-sway {
+    from {
+      transform: skewX(-3.5deg);
+    }
+    to {
+      transform: skewX(4.5deg);
+    }
   }
   .footer-tuk {
     animation: footer-drive var(--road-time) linear infinite;
@@ -578,6 +638,16 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
+    .footer-sky-moon,
+    .footer-sky-moon * {
+      animation: none;
+    }
+    .footer-sky-moon .footer-sky-climb {
+      transform: translateY(var(--sky-height));
+    }
+    .footer-palm {
+      animation: none;
+    }
     .footer-tuk {
       animation: none;
       transform: translateX(700px);

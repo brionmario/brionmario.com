@@ -28,8 +28,31 @@ const BACKDROP = [
   [1152, 48, 54],
 ] as const
 
-/** A few lights left on: [x, y]. */
+/** The windows that can have a light on: [x, y]. */
 const WINDOWS = [
+  [12, 208],
+  [28, 218],
+  [54, 186],
+  [54, 204],
+  [98, 200],
+  [116, 214],
+  [184, 192],
+  [200, 208],
+  [278, 188],
+  [300, 204],
+  [334, 176],
+  [376, 198],
+  [482, 158],
+  [482, 180],
+  [496, 168],
+  [530, 184],
+  [550, 200],
+  [704, 172],
+  [718, 190],
+  [750, 192],
+  [1066, 180],
+  [1164, 196],
+  [1182, 212],
   [138, 172],
   [146, 190],
   [236, 164],
@@ -58,6 +81,15 @@ const WINDOWS = [
 const isLit = (index: number, share: number) =>
   ((index * 7) % WINDOWS.length) / WINDOWS.length < share
 
+/**
+ * A few windows are dark at any time. Each minute either one more goes out or
+ * the longest dark comes back, so the whole town makes one change a minute.
+ */
+const isResting = (index: number, minute: number) => {
+  const turn = (index * 11 - Math.floor(minute / 2)) % WINDOWS.length
+  return (turn + WINDOWS.length) % WINDOWS.length < 6 + (minute % 2)
+}
+
 /** [x, height, lean] */
 const PALMS = [
   [24, 42, 6],
@@ -74,18 +106,22 @@ const PALMS = [
  * colours. Left to right: the Bank of Ceylon tower, the World Trade Center
  * twins, the Lotus Tower and Altair, with the Galle Face palms in front.
  *
- * `sky` goes behind the buildings, `street` goes in front of them, and `lit` is the share of the windows with a light on.
+ * `sky` goes behind the buildings and `street` in front of them. `lit` is the
+ * share of the windows with a light on, and `minute` picks which of those are
+ * dark for now.
  */
 export function ColomboSkyline({
   className,
   sky,
   street,
   lit = 1,
+  minute = 0,
 }: {
   className?: string
   sky?: ReactNode
   street?: ReactNode
   lit?: number
+  minute?: number
 }) {
   return (
     <svg
@@ -138,8 +174,9 @@ export function ColomboSkyline({
             width="4"
             height="6"
             rx="0.5"
-            className="transition-opacity duration-1000"
-            opacity={isLit(index, lit) ? 1 : 0}
+            data-window
+            className="transition-opacity duration-[3000ms]"
+            opacity={isLit(index, lit) && !isResting(index, minute) ? 1 : 0}
           />
         ))}
         <circle cx="800" cy="15" r="2.5" />
@@ -147,7 +184,7 @@ export function ColomboSkyline({
 
       {/* Galle Face Green, its palms, and the sea. */}
       <path d={`M0 ${SEA - 4}H1200V250H0z`} fill={tone(20)} />
-      {PALMS.map(([x, height, lean]) => (
+      {PALMS.map(([x, height, lean], index) => (
         <g
           key={x}
           transform={`translate(${x} ${SEA - 3})`}
@@ -155,15 +192,24 @@ export function ColomboSkyline({
           stroke={tone(26)}
           strokeLinecap="round"
         >
-          <path
-            d={`M0 0Q0 ${-height * 0.6} ${lean} ${-height}`}
-            strokeWidth="2.2"
-          />
-          <path
-            transform={`translate(${lean} ${-height})`}
-            strokeWidth="2.6"
-            d="M0 0q-8-7-16 1M0 0q-9-1-13 9M0 0q-4-9-11-10M0 0q8-7 16 1M0 0q9-1 13 9M0 0q4-9 11-10"
-          />
+          <g
+            data-palm
+            className="footer-palm"
+            style={{
+              animationDuration: `${4 + (index % 3) * 0.7}s`,
+              animationDelay: `${-index * 0.9}s`,
+            }}
+          >
+            <path
+              d={`M0 0Q0 ${-height * 0.6} ${lean} ${-height}`}
+              strokeWidth="2.2"
+            />
+            <path
+              transform={`translate(${lean} ${-height})`}
+              strokeWidth="2.6"
+              d="M0 0q-8-7-16 1M0 0q-9-1-13 9M0 0q-4-9-11-10M0 0q8-7 16 1M0 0q9-1 13 9M0 0q4-9 11-10"
+            />
+          </g>
         </g>
       ))}
       <path
