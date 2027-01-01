@@ -19,6 +19,7 @@ const NAMES: Record<string, string> = {
   kotlin: "Kotlin",
   nextjs: "Next.js",
   php: "PHP",
+  python: "Python",
   sass: "Sass",
   scss: "Sass",
   swift: "Swift",

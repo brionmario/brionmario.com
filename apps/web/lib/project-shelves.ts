@@ -14,6 +14,7 @@ import { projects, type Project } from "./data/projects"
  */
 export const SHELVES = [
   "Identity & access",
+  "Apps",
   "Developer tools",
   "Starters & boilerplates",
   "This site",
@@ -25,6 +26,7 @@ export type Shelf = (typeof SHELVES)[number]
 export const SHELF_BLURBS: Record<Shelf, string> = {
   "This site": "The one you are reading.",
   "Identity & access": "The day job, in public.",
+  Apps: "Things I made to use at home.",
   "Starters & boilerplates":
     "Earlier work, and still the most-forked things here.",
   "Developer tools": "Small things built to scratch an itch.",
@@ -36,6 +38,8 @@ export const SHELF_BLURBS: Record<Shelf, string> = {
  */
 const RULES: Array<{ shelf: Shelf; match: RegExp }> = [
   { shelf: "This site", match: /^brionmario\.com$/ },
+  // By name, since nothing else a repo says tells an app from a tool.
+  { shelf: "Apps", match: /^(den|mike-eka)$/ },
   // `-starter` as a suffix, plus the topics GitHub carries for this kind of
   // repo. jquery-mobile-starter has none of those topics, so the name matters.
   {

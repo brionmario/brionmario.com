@@ -19,6 +19,7 @@ export const metadata: Metadata = {
 
 /** The order on the page. ThunderID leads above it, in its own card. */
 const ORDER: Array<{ shelf: Shelf; title: string }> = [
+  { shelf: "Apps", title: "Apps" },
   { shelf: "Developer tools", title: "Developer tools" },
   { shelf: "Identity & access", title: "More identity work" },
   { shelf: "Starters & boilerplates", title: "Starters" },
