@@ -1,13 +1,12 @@
-import { ArrowLeft, ArrowUpRight, Calendar, Clock, User } from "lucide-react"
 import type { Metadata } from "next"
-import Link from "next/link"
 import { notFound } from "next/navigation"
 
+import { MarkdownBody } from "@/components/blog/markdown-body"
+import { PostRow } from "@/components/blog/post-row"
+import { BackLink } from "@/components/layout/section-heading"
 import { getAllBlogPosts, getAllBlogSlugs, getBlogPost } from "@/lib/blog-local"
 import { withTopic } from "@/lib/blog-topics"
-import { PostCard } from "@/components/cards/post-card"
-import { MarkdownBody } from "@/components/blog/markdown-body"
-import { MetaChip, MetaItem, MetaRow } from "@/components/ui/meta-row"
+import { formatDate, plainTitle } from "@/lib/format"
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -23,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {}
 
   return {
-    title: post.title,
+    title: plainTitle(post.title),
     description: post.description,
     openGraph: post.bannerImage ? { images: [post.bannerImage] } : undefined,
   }
@@ -64,90 +63,62 @@ export default async function BlogPostPage({ params }: Props) {
     .slice(0, 3)
     .map((entry) => entry.candidate)
 
+  /*
+   * The one page where the measure governs rather than the gutter: a single
+   * centred column, narrow enough that the eye never loses its line.
+   */
   return (
-    <article>
-      {/*
-        The one page where the measure governs rather than the gutter: a
-        centred column with the metadata stacked above it rather than beside,
-        so the column never narrows to make room for a rail. 880px rather than
-        a tighter prose measure because these posts are mostly technical: code
-        blocks and terminal output need the room more than the prose does.
-      */}
-      <section className="mx-auto max-w-[880px] px-6 pt-[var(--space-block)]">
-        <Link
-          href="/blog"
-          className="meta inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-primary"
-        >
-          <ArrowLeft className="size-4 shrink-0" aria-hidden />
-          All writing
-        </Link>
-
-        <MetaRow className="mt-10">
-          <MetaChip>{post.topic}</MetaChip>
-          <MetaItem icon={Calendar}>
-            {post.day}, {post.year}
-          </MetaItem>
-          <MetaItem icon={User}>Brion Mario</MetaItem>
-          {post.readingTime && (
-            <MetaItem icon={Clock}>{post.readingTime}</MetaItem>
+    <>
+      <article className="mx-auto max-w-[808px] px-6 pt-[var(--space-top)]">
+        <header className="border-b border-border pb-8">
+          <BackLink href="/blog">All writing</BackLink>
+          <h1 className="mt-10 mb-0 text-[clamp(2.25rem,4vw,3.25rem)] leading-[1.15] font-medium tracking-[-0.018em] text-balance [overflow-wrap:anywhere]">
+            {plainTitle(post.title)}
+          </h1>
+          {post.description && (
+            <p className="lede mt-6 mb-0">{post.description}</p>
           )}
-        </MetaRow>
-
-        <h1 className="mt-6 text-[clamp(2.125rem,4.6vw,3.375rem)] leading-[1.15] font-medium tracking-[-0.015em] text-pretty">
-          {post.title}
-        </h1>
-
-        {post.description && (
-          <p className="lede mt-7 text-pretty text-muted-foreground">
-            {post.description}
+          <p className="mt-7 mb-0 text-muted-foreground">
+            {formatDate(post.date, {
+              month: "long",
+              day: "numeric",
+              year: "numeric",
+            })}
+            , by Brion Mario
           </p>
-        )}
-      </section>
+        </header>
 
-      <section className="mx-auto max-w-[880px] px-6 pt-[var(--space-block)]">
-        <MarkdownBody>{post.content}</MarkdownBody>
+        <div className="pt-14">
+          <MarkdownBody>{post.content}</MarkdownBody>
+        </div>
 
-        <div className="meta mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-7 text-muted-foreground">
-          <span>
-            {post.topic} · {post.year}
-          </span>
+        <footer className="pt-6">
           <a
             href="https://medium.com/@brionmario"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-foreground transition-colors hover:text-primary"
+            className="text-link font-medium"
           >
             Read on Medium
-            <ArrowUpRight className="size-3.5 shrink-0" aria-hidden />
           </a>
-        </div>
-      </section>
+        </footer>
+      </article>
 
       {related.length > 0 && (
-        /* The same frames as the index this post came from, in the index's
-           own container rather than the article measure, since the footer should
-           look like going back to the contact sheet, not like a list bolted
-           to the end of the prose. */
-        <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-section)] pb-[var(--space-section)]">
-          <div className="mb-12 flex items-baseline gap-5">
-            <h2 className="section-title m-0 shrink-0">Keep reading</h2>
-            <span aria-hidden className="h-px flex-1 bg-border" />
-          </div>
-          <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="mx-auto max-w-[808px] px-6 pt-24 pb-[var(--space-section)]">
+          <h2 className="item-title mt-0 mb-6">Keep reading</h2>
+          <div className="border-b border-border">
             {related.map((item) => (
-              <PostCard
+              <PostRow
                 key={item.slug}
-                title={item.title}
+                title={plainTitle(item.title)}
+                note={`${item.day}, ${item.year}`}
                 href={`/blog/${item.slug}`}
-                image={item.bannerImage}
-                date={item.day}
-                topic={item.topic}
-                fallback={item.topic}
               />
             ))}
           </div>
         </section>
       )}
-    </article>
+    </>
   )
 }

@@ -32,8 +32,14 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   // The sheet is a list of destinations, not a shrunk copy of the bar, so the
   // type steps up to match.
   return (
-    <div className="bg-background/95 backdrop-blur-[14px] md:hidden">
-      <nav className="flex flex-col px-[var(--gutter)] pt-2 pb-8">
+    <div
+      id="mobile-menu"
+      className="border-b border-border bg-background/95 backdrop-blur-[14px] lg:hidden"
+    >
+      <nav
+        aria-label="Mobile"
+        className="flex flex-col px-[var(--gutter)] pt-2 pb-7"
+      >
         {navLinks.map((link) => {
           const active =
             pathname === link.href || pathname.startsWith(`${link.href}/`)
@@ -45,10 +51,8 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               onClick={onClose}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "py-3 text-2xl font-medium tracking-tight transition-colors duration-200",
-                active
-                  ? "text-primary"
-                  : "text-muted-foreground hover:text-foreground"
+                "py-3 text-2xl transition-colors duration-200",
+                active ? "text-primary" : "text-foreground hover:text-primary"
               )}
             >
               {link.label}

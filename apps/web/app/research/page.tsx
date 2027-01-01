@@ -1,11 +1,11 @@
-import { ArrowRight } from "lucide-react"
 import type { Metadata } from "next"
 import Link from "next/link"
 
-import { publications } from "@/lib/data/publications"
 import { PageHeader } from "@/components/layout/section-heading"
-import { Reveal } from "@/components/motion/reveal"
-import { MetaChip } from "@/components/ui/meta-row"
+import { ArrowLink } from "@/components/ui/arrow-link"
+import { SmartLink } from "@/components/ui/smart-link"
+import { publications } from "@/lib/data/publications"
+import { fullLocation } from "@/lib/format"
 
 export const metadata: Metadata = {
   title: "Research",
@@ -15,97 +15,58 @@ export const metadata: Metadata = {
 export default function ResearchPage() {
   return (
     <>
-      <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-block)] pb-[var(--space-block)]">
-        <PageHeader
-          eyebrow="Index / Peer reviewed"
-          title="Research"
-          lede="Two published papers, from before identity took over. Both full texts are hosted here."
-        />
-      </section>
+      <PageHeader
+        title="Research"
+        lede="Two published papers, from before identity took over. Both full texts are hosted here."
+      />
 
-      {/*
-        A paper is a long abstract, not a card. Each entry runs as a
-        bibliographic record: publisher, year and place hold a left rail while
-        the title and abstract take the measure, so the page reads like a
-        bibliography rather than a feed.
-      */}
-      <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pb-[var(--space-section)]">
-        <div className="border-t border-border">
-          {publications.map((publication, index) => (
-            <Reveal key={publication.id} delay={index * 55}>
-              <article className="group grid grid-cols-1 gap-x-14 gap-y-6 border-b border-border py-14 md:grid-cols-[220px_minmax(0,1fr)]">
-                <div>
-                  <MetaChip>{publication.publisher}</MetaChip>
-                  <p className="meta mt-4 text-muted-foreground">
-                    {publication.year}
-                  </p>
-                  {publication.location && (
-                    <p className="meta mt-1 text-muted-foreground">
-                      {publication.location}
-                    </p>
+      <div className="pt-[clamp(56px,6vw,88px)] pb-8">
+        {publications.map((publication) => (
+          <article key={publication.id} className="shell">
+            <div className="flex flex-wrap gap-x-[clamp(40px,6vw,96px)] gap-y-5 border-t border-border py-[clamp(56px,6vw,88px)]">
+              <p className="m-0 flex-[1_1_220px] text-muted-foreground">
+                {publication.publisher}, {publication.year}
+                {publication.location && (
+                  <>
+                    <br />
+                    {fullLocation(publication.location)}
+                  </>
+                )}
+              </p>
+
+              <div className="min-w-0 flex-[3_1_min(100%,460px)]">
+                <h2 className="section-title m-0 max-w-[800px]">
+                  <Link href={`/research/${publication.id}`}>
+                    {publication.title}
+                  </Link>
+                </h2>
+                <p className="mt-6 mb-9 max-w-[700px] text-[21px] leading-[1.65] text-pretty text-muted-foreground">
+                  {publication.summary}
+                </p>
+                <div className="flex flex-wrap items-center gap-x-9 gap-y-6">
+                  <ArrowLink href={`/research/${publication.id}`}>
+                    Read the paper
+                  </ArrowLink>
+                  {publication.pdf && (
+                    <SmartLink
+                      href={publication.pdf}
+                      className="text-link font-medium"
+                    >
+                      Full text (PDF)
+                    </SmartLink>
                   )}
+                  <SmartLink
+                    href={publication.url}
+                    className="text-link font-medium"
+                  >
+                    View on {publication.publisher}
+                  </SmartLink>
                 </div>
-
-                <div className="min-w-0">
-                  <h2 className="m-0 max-w-[820px] text-[clamp(1.5rem,2.8vw,2.125rem)] leading-[1.25] font-medium tracking-[-0.005em] text-pretty">
-                    <Link
-                      href={`/research/${publication.id}`}
-                      className="transition-colors group-hover:text-primary"
-                    >
-                      {publication.title}
-                    </Link>
-                  </h2>
-                  <p className="meta mt-4 text-muted-foreground">
-                    {publication.conference}
-                  </p>
-                  <p className="mt-6 max-w-[760px] text-[17px] leading-[1.65] text-pretty text-muted-foreground">
-                    {publication.abstract}
-                  </p>
-
-                  <div className="mt-7 flex flex-wrap gap-2.5">
-                    {publication.keywords.map((keyword) => (
-                      <span
-                        key={keyword}
-                        className="meta border border-border px-3.5 py-1.5 text-muted-foreground"
-                      >
-                        {keyword}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-[17px] font-medium">
-                    <Link
-                      href={`/research/${publication.id}`}
-                      className="inline-flex items-center gap-2 border-b-2 border-primary pb-0.5"
-                    >
-                      Read the paper
-                      <ArrowRight className="size-4 shrink-0" aria-hidden />
-                    </Link>
-                    {publication.pdf && (
-                      <a
-                        href={publication.pdf}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-muted-foreground transition-colors hover:text-foreground"
-                      >
-                        Full text (PDF)
-                      </a>
-                    )}
-                    <a
-                      href={publication.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-muted-foreground transition-colors hover:text-foreground"
-                    >
-                      View on {publication.publisher}
-                    </a>
-                  </div>
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
     </>
   )
 }

@@ -52,13 +52,13 @@ export function SiteHeader() {
       */}
       <div
         className={cn(
-          "grid grid-cols-[1fr_auto_1fr] items-center gap-6 px-[var(--gutter)] transition-[height] duration-300 ease-out",
+          "shell grid grid-cols-[1fr_auto_1fr] items-center gap-6 transition-[height] duration-300 ease-out",
           scrolled ? "h-[62px]" : "h-[84px]"
         )}
       >
         <Link
           href="/"
-          className="justify-self-start transition-opacity hover:opacity-70"
+          className="justify-self-start transition-opacity hover:text-foreground hover:opacity-70"
           aria-label="Brion Mario, home"
         >
           <Wordmark
@@ -71,7 +71,7 @@ export function SiteHeader() {
 
         {/* 18px at 40px apart: the nav reads as a considered set of
             destinations rather than a row of small buttons. */}
-        <nav className="hidden items-center gap-10 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-10 lg:flex">
           {navLinks.map((link) => {
             const active =
               pathname === link.href || pathname.startsWith(`${link.href}/`)
@@ -82,10 +82,10 @@ export function SiteHeader() {
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "py-2 text-[18px] leading-[1.4] font-medium transition-colors duration-200",
+                  "border-b-2 py-2 text-[18px] leading-[1.4] font-medium transition-colors duration-200",
                   active
-                    ? "text-primary"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "border-primary text-foreground"
+                    : "border-transparent text-muted-foreground hover:text-primary"
                 )}
               >
                 {link.label}
@@ -94,45 +94,21 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="flex items-center justify-self-end">
-          <ThemeToggle />
-          <MenuButton
-            open={mobileOpen}
+        <div className="col-start-3 flex items-center gap-2 justify-self-end">
+          <button
+            type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-          />
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
+            className="min-h-11 rounded-full border-[1.5px] border-border-strong px-3.5 text-[17px] font-medium lg:hidden"
+          >
+            {mobileOpen ? "Close" : "Menu"}
+          </button>
+          <ThemeToggle />
         </div>
       </div>
 
       <MobileMenu isOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
     </header>
-  )
-}
-
-/**
- * Two rules that fold into a cross. Drawn here rather than pulled from an icon
- * set so it keeps the hard, square-cut edges the rest of the site is built on.
- */
-function MenuButton({ open, onClick }: { open: boolean; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={open ? "Close menu" : "Open menu"}
-      aria-expanded={open}
-      className="relative ml-1 inline-flex size-9 items-center justify-center text-muted-foreground transition-colors hover:text-foreground md:hidden"
-    >
-      <span
-        className={cn(
-          "absolute h-px w-[18px] bg-current transition-transform duration-300 ease-out",
-          open ? "rotate-45" : "-translate-y-[3px]"
-        )}
-      />
-      <span
-        className={cn(
-          "absolute h-px w-[18px] bg-current transition-transform duration-300 ease-out",
-          open ? "-rotate-45" : "translate-y-[3px]"
-        )}
-      />
-    </button>
   )
 }

@@ -1,83 +1,72 @@
 import { ArrowUpRight } from "lucide-react"
 
-import { projectTech } from "@/lib/data/projects"
-import { siblingLabel, type ShelfEntry } from "@/lib/project-shelves"
 import { TechIcon } from "@/components/icons/tech-icon"
+import type { Project } from "@/lib/data/projects"
+import { repoName } from "@/lib/project-shelves"
+import { technologiesOf } from "@/lib/project-tech"
+
+/** Repo descriptions are GitHub's own, minus the emoji some of them open on. */
+function plainDescription(project: Project): string {
+  return project.description
+    .replace(/^[^\p{L}\p{N}[]+/u, "")
+    .replace(/\s+,/g, ",")
+    .trim()
+}
 
 /**
- * One entry on a shelf.
+ * One repository, in three columns: what it is, its site, what it is built
+ * with. The columns are fixed so they line up from row to row, and they stack
+ * when the list itself gets narrow.
  *
- * The repo link is an overlay stretched across the row rather than a wrapper,
- * so the homepage link and the SDK chips can be links of their own, since nesting
- * an anchor inside an anchor is invalid and the inner one never fires.
- *
- * There are no star counts. The real ones run 0–3 across the whole index, and
- * a row that prints "0" says less than a row that prints nothing.
+ * The repo link is an overlay stretched across the row rather
+ * than a wrapper, so the live site can be a link of its own: nesting an anchor
+ * inside an anchor is invalid and the inner one never fires.
  */
-export function ShelfRow({ entry }: { entry: ShelfEntry }) {
-  const { lead, name, siblings } = entry
-  const tech = projectTech(lead)
+export function ShelfRow({ project }: { project: Project }) {
+  const name = repoName(project)
 
   return (
-    <div className="group relative grid grid-cols-1 gap-x-10 gap-y-5 border-b border-border py-8 transition-colors duration-200 hover:border-border-strong md:grid-cols-[minmax(0,1fr)_210px]">
-      <a
-        href={lead.githubUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="absolute inset-0"
-        aria-label={name}
-      />
-
-      <div className="pointer-events-none min-w-0">
-        <h3 className="card-title m-0 text-[clamp(1.25rem,2.2vw,1.5rem)] [overflow-wrap:anywhere] transition-colors duration-200 group-hover:text-primary">
-          {name}
-        </h3>
-        <p className="mt-2 max-w-[640px] text-[16px] leading-[1.6] text-pretty text-muted-foreground">
-          {lead.description}
-        </p>
-
-        {siblings.length > 0 && (
-          /* The family, as its own row of links: this is the reason the entry
-             exists, so it gets to be clickable rather than decorative. */
-          <div className="pointer-events-auto relative mt-4 flex flex-wrap gap-2.5">
-            {siblings.map((sibling) => (
-              <a
-                key={sibling.id}
-                href={sibling.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="eyebrow-sm inline-flex items-center gap-2 border border-border px-3 py-1.5 text-muted-foreground transition-colors duration-200 hover:border-foreground hover:text-foreground"
-              >
-                <TechIcon
-                  name={projectTech(sibling)}
-                  className="size-3.5 shrink-0"
-                />
-                {siblingLabel(sibling)}
-              </a>
-            ))}
-          </div>
-        )}
-      </div>
-
-      <div className="meta flex shrink-0 flex-col gap-2.5 text-muted-foreground md:items-end">
-        <span className="pointer-events-none inline-flex items-center gap-2 whitespace-nowrap">
-          <TechIcon name={tech} className="size-4 shrink-0" />
-          {tech}
-        </span>
-
-        {lead.homepage && (
-          /* Eight of the eighteen repos have something running. The index
-             never linked to any of them. */
+    <div className="@container border-t border-border py-7 first:border-t-0 first:pt-0 last:pb-0">
+      <div className="group relative grid gap-x-8 gap-y-4 @xl:grid-cols-[minmax(0,1fr)_104px_148px]">
+        <a
+          href={project.upstream?.url ?? project.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute inset-0"
+          aria-label={`${name} on GitHub`}
+        />
+        <div>
+          <h3 className="m-0 text-[25px] leading-[1.3] font-medium [overflow-wrap:anywhere] transition-colors duration-200 group-hover:text-primary">
+            {name}
+          </h3>
+          <p className="mt-2 mb-0 text-muted-foreground">
+            {plainDescription(project)}
+          </p>
+        </div>
+        {/* Placed by number, so the logos keep their column with no site. */}
+        {project.homepage && (
           <a
-            href={lead.homepage}
+            href={project.homepage}
             target="_blank"
             rel="noopener noreferrer"
-            className="pointer-events-auto relative inline-flex items-center gap-1.5 text-primary transition-opacity duration-200 hover:opacity-70"
+            aria-label={`${name}, live site`}
+            className="relative inline-flex items-center gap-1 self-start justify-self-start text-muted-foreground hover:text-foreground @xl:col-start-2 @xl:pt-1"
           >
-            Live
-            <ArrowUpRight className="size-3.5 shrink-0" aria-hidden />
+            <span className="text-link">Live site</span>
+            <ArrowUpRight aria-hidden className="size-4" />
           </a>
         )}
+        <ul
+          aria-label="Built with"
+          className="m-0 flex list-none flex-wrap gap-x-5 gap-y-1.5 self-start p-0 text-muted-foreground @xl:col-start-3 @xl:flex-col @xl:pt-1"
+        >
+          {technologiesOf(project).map((tech) => (
+            <li key={tech} className="m-0 flex items-center gap-2.5">
+              <TechIcon name={tech} className="size-[18px] shrink-0" />
+              {tech}
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   )

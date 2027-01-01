@@ -26,7 +26,7 @@ export const SHELF_BLURBS: Record<Shelf, string> = {
   "This site": "The one you are reading.",
   "Identity & access": "The day job, in public.",
   "Starters & boilerplates":
-    "Earlier work — and still the most-forked things here.",
+    "Earlier work, and still the most-forked things here.",
   "Developer tools": "Small things built to scratch an itch.",
 }
 
@@ -44,7 +44,8 @@ const RULES: Array<{ shelf: Shelf; match: RegExp }> = [
   },
   {
     shelf: "Identity & access",
-    match: /thunder|identity|oxygen|oauth|oidc|saml|\bauth\b|asgardeo|wso2|choreo/,
+    match:
+      /thunder|identity|oxygen|oauth|oidc|saml|\bauth\b|asgardeo|wso2|choreo/,
   },
 ]
 

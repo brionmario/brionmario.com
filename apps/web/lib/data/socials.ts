@@ -1,3 +1,6 @@
+/** The one address on the site, shown in the footer and at the end of home. */
+export const EMAIL = "brionbmp@gmail.com"
+
 export interface SocialLink {
   key: string
   label: string
@@ -8,7 +11,7 @@ export interface SocialLink {
 export const socialLinks: SocialLink[] = [
   { key: "github",      label: "GitHub",      url: "https://github.com/brionmario",                       show: true },
   { key: "linkedin",    label: "LinkedIn",     url: "https://www.linkedin.com/in/brionmario",              show: true },
-  { key: "x",          label: "X / Twitter",  url: "https://x.com/brion_mario",                          show: true },
+  { key: "x",          label: "X",            url: "https://x.com/brion_mario",                          show: true },
   { key: "medium",     label: "Medium",       url: "https://medium.com/@brionmario",                      show: true },
   { key: "researchgate", label: "ResearchGate", url: "https://www.researchgate.net/profile/Brion-Mario", show: true },
 ]

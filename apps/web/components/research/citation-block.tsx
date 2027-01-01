@@ -25,13 +25,17 @@ export function CitationBlock({ citation }: { citation: string }) {
 
   return (
     <div>
-      <pre className="m-0 overflow-x-auto bg-card p-4 font-mono text-[11px] leading-relaxed text-muted-foreground">
+      <pre
+        tabIndex={0}
+        aria-label="BibTeX citation"
+        className="m-0 overflow-x-auto rounded-md bg-card px-7 py-6 font-mono text-[16px] leading-[1.7]"
+      >
         {citation}
       </pre>
       <button
         type="button"
         onClick={copy}
-        className="eyebrow mt-2.5 inline-flex items-center gap-2 border border-border-strong px-4 py-2.5 text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
+        className="mt-4 inline-flex min-h-12 items-center gap-2.5 rounded-full border-[1.5px] border-border-strong px-[22px] text-[17px] font-medium transition-colors duration-200 hover:border-primary"
       >
         {copied ? (
           <>

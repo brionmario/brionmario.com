@@ -1,60 +1,52 @@
-import Link from "next/link"
-
-import { SocialIcon } from "@/components/icons/social-icon"
-import { FooterEmail } from "@/components/layout/footer-email"
+import { EmailLink } from "@/components/layout/email-link"
+import { SmartLink } from "@/components/ui/smart-link"
 import { socialLinks } from "@/lib/data/socials"
 
-const EMAIL = "brionbmp@gmail.com"
 const SOURCE_URL = "https://github.com/brionmario/brionmario.com"
 
-export function SiteFooter() {
-  return (
-    <footer className="mt-20 px-[var(--gutter)] pt-9 pb-7">
-      <div className="mx-auto flex max-w-[1800px] flex-wrap items-center justify-between gap-x-8 gap-y-5">
-        <FooterEmail email={EMAIL} />
-        {/* Icon-only links: the label moves to aria-label, and the 44px box
-            keeps the tap target honest even though the glyph is 20px. */}
-        <div className="-mr-2.5 flex flex-wrap items-center text-muted-foreground">
-          {socialLinks
-            .filter((social) => social.show)
-            .map((social) => (
-              <a
-                key={social.key}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                className="inline-flex size-11 items-center justify-center transition-colors hover:text-primary"
-              >
-                <SocialIcon name={social.key} className="size-5" />
-              </a>
-            ))}
-        </div>
-      </div>
+const smallPrint = [
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
+  { label: "Source", href: SOURCE_URL },
+]
 
-      <div className="eyebrow mx-auto mt-9 flex max-w-[1800px] flex-wrap items-center justify-between gap-x-6 gap-y-2 text-faint">
-        <span>© {new Date().getFullYear()} Brion Mario</span>
-        <div className="flex flex-wrap items-center gap-x-[18px] gap-y-2">
-          <Link
-            href="/privacy"
-            className="transition-colors hover:text-primary"
-          >
-            Privacy
-          </Link>
-          <Link href="/terms" className="transition-colors hover:text-primary">
-            Terms
-          </Link>
-          <a
-            href={SOURCE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-primary"
-          >
-            Source
-          </a>
+export function SiteFooter() {
+  const elsewhere = socialLinks
+    .filter((social) => social.show)
+    .map((social) => ({ label: social.label, href: social.url }))
+
+  return (
+    <footer className="border-t border-border text-[17px] text-muted-foreground">
+      <div className="shell flex flex-col gap-4 py-10">
+        <div className="flex flex-wrap justify-between gap-x-10 gap-y-4">
+          <EmailLink className="font-medium text-foreground hover:text-primary" />
+          <LinkRow label="Elsewhere" links={elsewhere} />
         </div>
-        <span>Colombo, Sri Lanka</span>
+        <div className="flex flex-wrap justify-between gap-x-10 gap-y-4">
+          <span>
+            © {new Date().getFullYear()} Brion Mario, Colombo, Sri Lanka
+          </span>
+          <LinkRow label="About this site" links={smallPrint} />
+        </div>
       </div>
     </footer>
+  )
+}
+
+function LinkRow({
+  label,
+  links,
+}: {
+  label: string
+  links: Array<{ label: string; href: string }>
+}) {
+  return (
+    <nav aria-label={label} className="flex flex-wrap gap-x-6 gap-y-2">
+      {links.map((link) => (
+        <SmartLink key={link.href} href={link.href}>
+          {link.label}
+        </SmartLink>
+      ))}
+    </nav>
   )
 }

@@ -1,12 +1,17 @@
-import { ArrowLeft, ArrowUpRight, Calendar, MapPin, Users } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
-import Link from "next/link"
 import { notFound } from "next/navigation"
+import type { ReactNode } from "react"
 
-import { communityEngagements } from "@/lib/data/community"
 import { TalkPlayer } from "@/components/community/talk-player"
-import { MetaChip, MetaItem, MetaRow } from "@/components/ui/meta-row"
+import { BackLink } from "@/components/layout/section-heading"
+import { ActionLink } from "@/components/ui/action-link"
+import { SmartLink } from "@/components/ui/smart-link"
+import {
+  communityEngagements,
+  type EngagementPhoto,
+} from "@/lib/data/community"
+import { fullLocation } from "@/lib/format"
 
 interface Props {
   params: Promise<{ id: string }>
@@ -34,131 +39,147 @@ export default async function CommunityDetailPage({ params }: Props) {
   if (!engagement) notFound()
 
   const facts = [
-    { key: "Format", value: engagement.type },
-    { key: "Community", value: engagement.event },
-    { key: "Where", value: engagement.location },
+    { key: "Event", value: engagement.event },
+    { key: "Type", value: engagement.type },
+    { key: "Where", value: fullLocation(engagement.location) },
     { key: "When", value: engagement.monthYear },
   ]
-  // Only worth a second button when it points somewhere the primary link doesn't.
-  const showSlides = engagement.slides && engagement.slides !== engagement.url
+  const action = engagement.slides
+    ? { href: engagement.slides, label: "Grab the slides" }
+    : { href: engagement.url, label: engagement.linkLabel }
+  // Only worth a second link when it points somewhere the button doesn't.
+  const elsewhere = engagement.url !== action.href
+
+  // The recording leads if there is one, otherwise the first photo does.
+  const gallery = engagement.gallery ?? []
+  const lead = engagement.videoId ? undefined : gallery[0]
+  const photos = lead ? gallery.slice(1) : gallery
 
   return (
-    <>
-      <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-block)]">
-        <Link
-          href="/community"
-          className="eyebrow inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-primary"
-        >
-          <ArrowLeft className="size-4 shrink-0" aria-hidden />
-          All appearances
-        </Link>
+    <div className="pb-[var(--space-section)]">
+      <section className="shell pt-[var(--space-top)]">
+        <BackLink href="/community">All talks</BackLink>
+        <h1 className="detail-title mt-8 mb-0">{engagement.talk}</h1>
+        <p className="lede mt-5 mb-0">
+          {engagement.event.endsWith(engagement.monthYear)
+            ? engagement.event
+            : `${engagement.event}, ${engagement.monthYear}`}
+        </p>
 
-        <MetaRow className="mt-9">
-          <MetaChip>{engagement.type}</MetaChip>
-          <MetaItem icon={Calendar}>{engagement.monthYear}</MetaItem>
-          <MetaItem icon={Users}>{engagement.event}</MetaItem>
-          <MetaItem icon={MapPin}>{engagement.location}</MetaItem>
-        </MetaRow>
-
-        <h1 className="section-title mt-6 max-w-[1000px] text-[clamp(2rem,4.6vw,3.25rem)] text-pretty">
-          {engagement.talk}
-        </h1>
-      </section>
-
-      {engagement.videoId && (
-        <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-section)]">
-          <div className="relative aspect-video bg-black">
+        {engagement.videoId && (
+          <div className="relative mt-12 aspect-video overflow-hidden rounded-lg bg-black">
             <TalkPlayer engagement={engagement} />
           </div>
-        </section>
-      )}
-
-      {engagement.gallery && engagement.gallery.length > 0 && (
-        <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-section)]">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {engagement.gallery.map((photo, i) => {
-              // A photo that declares its own aspect is one that cannot be
-              // cropped without losing the content, so it gets a full row at
-              // exactly that ratio. Everything else falls into the default
-              // slots: a 2:1 lead, then 4:3 cells.
-              const fullWidth = i === 0 || photo.aspect !== undefined
-              return (
-                <figure
-                  key={photo.url}
-                  className={`relative m-0 overflow-hidden ${
-                    fullWidth ? "sm:col-span-2" : ""
-                  }`}
-                  style={{ aspectRatio: photo.aspect ?? (i === 0 ? 2 : 4 / 3) }}
-                >
-                  <Image
-                    src={photo.url}
-                    alt={photo.alt}
-                    fill
-                    sizes={
-                      fullWidth
-                        ? "(max-width: 640px) 100vw, 1180px"
-                        : "(max-width: 640px) 100vw, 580px"
-                    }
-                    className="object-cover contrast-[1.05] grayscale transition-[filter,transform] duration-500 hover:scale-[1.02] hover:grayscale-0"
-                  />
-                </figure>
-              )
-            })}
+        )}
+        {lead && (
+          <div className="mt-12">
+            <Photo photo={lead} fallbackAspect={2} wide priority />
           </div>
-        </section>
-      )}
+        )}
+      </section>
 
-      <section className="mx-auto grid max-w-[1800px] grid-cols-1 items-start gap-12 px-[var(--gutter)] pt-[var(--space-block)] lg:grid-cols-[minmax(0,1fr)_300px]">
-        <div>
-          <p className="m-0 text-[clamp(1.1rem,2.2vw,1.4rem)] leading-[1.6] text-pretty">
+      <section className="shell flex flex-wrap gap-x-[clamp(48px,7vw,112px)] gap-y-12 pt-[clamp(56px,6vw,88px)]">
+        <div className="min-w-0 flex-[2_1_min(100%,440px)]">
+          <p className="m-0 text-[clamp(1.4375rem,1.9vw,1.6875rem)] leading-[1.5] text-pretty">
             {engagement.description}
           </p>
           {engagement.body.map((paragraph) => (
             <p
               key={paragraph}
-              className="mt-6 text-base leading-[1.8] text-pretty text-muted-foreground"
+              className="mt-6 mb-0 text-[21px] leading-[1.7] text-pretty text-muted-foreground"
             >
               {paragraph}
             </p>
           ))}
+          <ActionLink href={action.href} variant="solid" className="mt-10">
+            {action.label}
+          </ActionLink>
         </div>
 
-        <aside className="flex flex-col gap-6">
-          <dl className="m-0 flex flex-col gap-3">
-            {facts.map((fact) => (
-              <div
-                key={fact.key}
-                className="eyebrow flex items-baseline justify-between gap-3.5 py-1"
+        <dl className="m-0 flex-[1_1_min(100%,280px)] self-start border-b border-border">
+          {facts.map((fact) => (
+            <Fact key={fact.key} name={fact.key}>
+              {fact.value}
+            </Fact>
+          ))}
+          {elsewhere && (
+            <Fact name="Elsewhere">
+              <SmartLink
+                href={engagement.url}
+                className="text-link font-medium"
               >
-                <dt className="text-faint">{fact.key}</dt>
-                <dd className="m-0 text-right text-foreground">{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-
-          <a
-            href={engagement.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="eyebrow flex items-center justify-center gap-2 border border-border-strong px-5 py-3.5 text-center transition-colors hover:border-primary hover:text-foreground"
-          >
-            {engagement.linkLabel}
-            <ArrowUpRight className="size-4 shrink-0" aria-hidden />
-          </a>
-
-          {showSlides && (
-            <a
-              href={engagement.slides}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="eyebrow flex items-center justify-center gap-2 border border-primary px-5 py-3.5 text-center text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
-            >
-              Grab the slides
-              <ArrowUpRight className="size-4 shrink-0" aria-hidden />
-            </a>
+                {engagement.linkLabel}
+              </SmartLink>
+            </Fact>
           )}
-        </aside>
+        </dl>
       </section>
-    </>
+
+      {photos.length > 0 && (
+        <section className="shell grid grid-cols-1 gap-7 pt-[clamp(56px,6vw,88px)] md:grid-cols-2">
+          {photos.map((photo, index) => {
+            // A photo that declares its own aspect cannot be cropped without
+            // losing the content, so it gets a full row. So does the last one
+            // when it would otherwise sit beside a gap.
+            const wide =
+              photo.aspect !== undefined ||
+              (index === photos.length - 1 &&
+                photos.filter((item) => item.aspect === undefined).length %
+                  2 ===
+                  1)
+            return (
+              <div key={photo.url} className={wide ? "md:col-span-2" : ""}>
+                <Photo
+                  photo={photo}
+                  fallbackAspect={wide ? 3 / 2 : 4 / 3}
+                  wide={wide}
+                />
+              </div>
+            )
+          })}
+        </section>
+      )}
+    </div>
+  )
+}
+
+function Fact({ name, children }: { name: string; children: ReactNode }) {
+  return (
+    <div className="border-t border-border py-[18px]">
+      <dt className="text-[17px] text-muted-foreground">{name}</dt>
+      <dd className="mt-0.5 mb-0 ml-0 text-[20px]">{children}</dd>
+    </div>
+  )
+}
+
+function Photo({
+  photo,
+  fallbackAspect,
+  wide,
+  priority,
+}: {
+  photo: EngagementPhoto
+  fallbackAspect: number
+  wide?: boolean
+  priority?: boolean
+}) {
+  return (
+    <div
+      className="relative overflow-hidden rounded-lg bg-card"
+      style={{ aspectRatio: photo.aspect ?? fallbackAspect }}
+    >
+      <Image
+        src={photo.url}
+        alt={photo.alt}
+        fill
+        priority={priority}
+        sizes={
+          wide
+            ? "(min-width: 1800px) 1512px, 90vw"
+            : "(min-width: 768px) 40vw, 90vw"
+        }
+        className="object-cover"
+      />
+    </div>
   )
 }

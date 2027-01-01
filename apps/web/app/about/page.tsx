@@ -1,222 +1,275 @@
-import { ArrowUpRight } from "lucide-react"
 import type { Metadata } from "next"
+import type { ReactNode } from "react"
 
-import { experience, honors, visitedCountries } from "@/lib/data/about"
+import { cn } from "@workspace/ui/lib/utils"
+
+import { FlipProvider, PauseButton } from "@/components/about/flip-photo"
+import { PhotoGrid } from "@/components/about/photo-grid"
+import { Portrait } from "@/components/about/portrait"
+import { Travels } from "@/components/about/travels"
+import { PairHeading, SplitSection } from "@/components/layout/section-heading"
+import { SmartLink } from "@/components/ui/smart-link"
+import {
+  education,
+  experience,
+  honors,
+  visitedCountries,
+  type ExperienceRole,
+} from "@/lib/data/about"
+import { yearsOfExperience } from "@/lib/experience"
 import { instagramAccounts } from "@/lib/data/instagram"
-import { Disclosure } from "@/components/about/disclosure"
-import { HeroPhotos } from "@/components/about/hero-photos"
-import { InstagramGrid } from "@/components/about/instagram-grid"
-import { TravelMap } from "@/components/about/travel-map"
-import { SectionHeading } from "@/components/layout/section-heading"
-import { Reveal } from "@/components/motion/reveal"
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Fullstack engineer, 6+ years, most of it in identity and access management. Based in Colombo, Sri Lanka.",
+/** Rebuilt once a day, so the years of experience tick over without a deploy. */
+export const revalidate = 86400
+
+export function generateMetadata(): Metadata {
+  return {
+    title: "About",
+    description: `Fullstack engineer, ${yearsOfExperience()}+ years, most of it in identity and access management. Based in Colombo, Sri Lanka.`,
+  }
 }
 
 export default function AboutPage() {
-  const regions = new Set(visitedCountries.map((country) => country.region))
+  // Most recent trip first.
+  const countries = [...visitedCountries].sort((a, b) =>
+    lastVisit(b.visits).localeCompare(lastVisit(a.visits))
+  )
 
   return (
-    <>
-      <section className="relative mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-block)]">
-        {/* The photo is the backdrop: it runs off the right edge and the text
-            sits on top of its dissolved left side. pointer-events-none so the
-            paragraph stays selectable through it. */}
-        <HeroPhotos className="pointer-events-none absolute inset-y-0 right-[max(-7rem,calc(50%-50vw))] w-[min(94vw,560px)] opacity-45 md:w-[min(62%,720px)] md:opacity-80 md:dark:opacity-100" />
-
-        <p className="relative z-10 m-0 max-w-[600px] pt-[clamp(8rem,20vw,14rem)] pb-6 text-[clamp(1.35rem,3vw,2.1rem)] leading-[1.45] text-pretty md:max-w-[660px] md:pb-8 xl:max-w-[720px]">
-          I&rsquo;m a fullstack engineer with{" "}
-          <strong className="font-semibold">6+ years</strong> building scalable,
-          high-performant and secure software, most of it in identity and
-          access management.
-        </p>
-      </section>
-
-      <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-block)]">
-        <div className="max-w-[760px]">
-          <Disclosure
-            openLabel="Hide the timeline"
-            closedLabel="See the timeline"
-            lead={
-              <>
-                Today I lead frontend work at Choreo Labs (formerly WSO2) on
-                Asgardeo and Choreo Identity Server, where security engineering
-                meets developer experience.
-                Before that it was Zone24x7, and before that a couple of very
-                different jobs in London.
-              </>
-            }
-          >
-            {experience.map((entry) => (
-              <div
-                key={entry.id}
-                className="grid grid-cols-1 gap-x-14 gap-y-3 border-b border-border py-9 last:border-b-0 md:grid-cols-[220px_minmax(0,1fr)]"
-              >
-                <div>
-                  <h3 className="card-title m-0">{entry.company}</h3>
-                  <p className="meta mt-2 text-muted-foreground">
-                    {entry.location}
-                  </p>
-                </div>
-                <div className="flex flex-col gap-2.5">
-                  {entry.roles.map((role) => (
-                    <div
-                      key={role.title}
-                      className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2"
-                    >
-                      <span className="text-[17px]">{role.title}</span>
-                      <span
-                        className={`meta ${role.isCurrent ? "text-primary" : "text-muted-foreground"}`}
-                      >
-                        {role.period}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </Disclosure>
-
-          <Disclosure
-            openLabel="Hide the list"
-            closedLabel="See the list"
-            lead={
-              <>
-                Somewhere along the way I picked up a First Class degree from
-                Westminster and a small pile of hackathon and award silverware.
-              </>
-            }
-          >
-            {honors.map((honor) => (
-              <div
-                key={honor.id}
-                className="grid grid-cols-1 gap-x-10 gap-y-2 border-b border-border py-7 last:border-b-0 md:grid-cols-[150px_minmax(0,1fr)]"
-              >
-                <span className="meta pt-0.5 text-muted-foreground">
-                  {honor.date}
-                </span>
-                <div>
-                  <h3 className="m-0 text-[17px] leading-[1.4] font-medium text-pretty">
-                    {honor.title}
-                  </h3>
-                  <p className="meta mt-1.5 text-muted-foreground">
-                    {honor.issuer}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </Disclosure>
-
-          <p className="mt-7 text-[17px] leading-[1.75] text-pretty text-muted-foreground">
-            Away from the keyboard I&rsquo;m a part-time reel creator &mdash;
-            usually behind a camera, eating my way through a city with my wife,
-            or planning the next trip.
+    <FlipProvider>
+      <section className="shell flex flex-wrap items-center gap-x-[clamp(40px,6vw,96px)] gap-y-12 pt-[var(--space-top)] pb-[clamp(72px,8vw,120px)]">
+        <div className="min-w-0 flex-[1.35_1_min(100%,420px)]">
+          <h1 className="brush page-title m-0">About</h1>
+          <p className="mt-9 mb-0 text-[clamp(1.5rem,2.3vw,2.05rem)] leading-[1.42] tracking-[-0.01em] text-pretty">
+            I&rsquo;m a fullstack engineer with {yearsOfExperience()}+ years
+            building scalable, fast and secure software, most of it in identity
+            and access management.
+          </p>
+          <p className="mt-7 mb-0 max-w-[600px] text-[21px] leading-[1.65] text-pretty text-muted-foreground">
+            Today I lead frontend work at Choreo Labs (formerly WSO2) on
+            Asgardeo and Choreo Identity Server, where security engineering
+            meets developer experience.
           </p>
         </div>
+        <Portrait className="m-0 min-w-0 flex-[1_1_min(100%,320px)] lg:order-first" />
       </section>
 
-      <section className="mt-10 px-[var(--gutter)] pt-[var(--space-section)] pb-0">
-        <div className="mx-auto max-w-[1800px]">
-          <SectionHeading index="01" title="Off the clock" />
+      <SplitSection
+        title="Work"
+        blurb="A couple of very different jobs in London, then software."
+      >
+        {experience.map((entry) => (
+          <Group
+            key={entry.id}
+            logo={entry.logoUrl}
+            formerly={entry.formerly}
+            title={
+              entry.location.endsWith("London")
+                ? `${entry.company}, London`
+                : entry.company
+            }
+          >
+            <Roles roles={entry.roles} />
+          </Group>
+        ))}
+      </SplitSection>
 
-          <div className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2">
-            {instagramAccounts.map((account) => (
-              <Reveal key={account.handle}>
-                <div className="group flex h-full flex-col border border-border bg-card transition-colors duration-200 hover:border-border-strong">
-                  <div className="p-6">
-                    <p className="eyebrow-sm mb-2 text-primary">
-                      {account.label}
-                    </p>
-                    <a
-                      href={account.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="card-title m-0 inline-block break-words no-underline transition-colors hover:text-primary"
-                    >
-                      {account.handle}
-                    </a>
-                    <p className="mt-2 text-sm leading-[1.55] text-muted-foreground">
-                      {account.note}
-                    </p>
-                  </div>
+      <SplitSection title="Education">
+        {education.map((entry) => (
+          <Group
+            key={entry.id}
+            title={entry.institution}
+            logo={entry.logoUrl}
+            logoFills={entry.logoFills}
+          >
+            <Line
+              label={[entry.degree, entry.honor].filter(Boolean).join(", ")}
+              note={entry.period}
+            />
+          </Group>
+        ))}
+      </SplitSection>
 
-                  <div className="px-6">
-                    <InstagramGrid
-                      posts={account.posts}
-                      handle={account.handle}
-                    />
-                  </div>
-
-                  <div className="mt-auto flex flex-wrap items-center justify-between gap-3 p-6">
-                    <a
-                      href={account.archiveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="eyebrow-sm inline-flex items-center gap-1.5 text-faint no-underline transition-colors hover:text-primary"
-                    >
-                      {account.archiveLabel}
-                      <ArrowUpRight className="size-3.5 shrink-0" aria-hidden />
-                    </a>
-                    <a
-                      href={account.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="eyebrow-sm inline-flex items-center gap-1.5 text-faint no-underline transition-colors hover:text-primary"
-                    >
-                      Open on Instagram
-                      <ArrowUpRight className="size-3.5 shrink-0" aria-hidden />
-                    </a>
-                  </div>
-                </div>
-              </Reveal>
+      <SplitSection
+        title="Awards"
+        blurb="A small pile of hackathon and award silverware."
+      >
+        <div className="-mt-[22px] [&>div:first-child]:border-t-0">
+          {honors
+            .filter((honor) => !honor.hidden)
+            .map((honor) => (
+              <Row
+                key={honor.id}
+                title={honor.title}
+                detail={honor.issuer}
+                note={honor.date.slice(-4)}
+              />
             ))}
+        </div>
+      </SplitSection>
 
-            <Reveal className="sm:col-span-2">
-              <div className="bg-card p-7">
-                <div className="flex flex-wrap items-baseline justify-between gap-4">
-                  <div>
-                    <p className="eyebrow-sm mb-2 text-primary">Passport</p>
-                    <h3 className="card-title m-0">
-                      {visitedCountries.length} countries · {regions.size}{" "}
-                      regions
-                    </h3>
-                  </div>
-                  <p className="m-0 max-w-[320px] text-sm leading-[1.6] text-muted-foreground sm:text-right">
-                    Still counting. The map below is the honest version.
-                  </p>
-                </div>
-
-                <div className="mt-7 grid grid-cols-1 gap-x-7 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
-                  {visitedCountries.map((country) => (
-                    <div
-                      key={country.isoCode}
-                      className="eyebrow-sm flex items-baseline justify-between gap-3.5 py-1"
-                    >
-                      <span className="normal-case">
-                        <span className="mr-2 text-[15px]">{country.flag}</span>
-                        {country.name}
-                      </span>
-                      <span className="text-faint">
-                        {country.visits.join(" · ")}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </Reveal>
+      <section className="shell">
+        <div className="border-t border-border pt-[clamp(72px,8vw,112px)]">
+          <PairHeading
+            title="Off the clock."
+            sub="Usually behind a camera, or eating my way through a city."
+          />
+          <PhotoGrid />
+          <div className="mt-9 flex flex-wrap gap-x-12 gap-y-4">
+            {instagramAccounts.map((account) => (
+              <span key={account.handle}>
+                <span className="text-muted-foreground">{account.label}</span>{" "}
+                <SmartLink href={account.url} className="text-link font-medium">
+                  {account.handle}
+                </SmartLink>
+              </span>
+            ))}
+            <PauseButton className="sm:ml-auto" />
           </div>
         </div>
       </section>
 
-      <section>
-        <div className="mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-block)]">
-          <SectionHeading index="02" title="Where I've been" className="mb-8" />
-        </div>
-        <TravelMap />
-      </section>
-    </>
+      <Travels countries={countries} />
+    </FlipProvider>
+  )
+}
+
+/** The latest year in a list like `["2019", "2025"]` or `["2013 to 2015"]`. */
+function lastVisit(visits: string[]): string {
+  return (visits.join(" ").match(/\d{4}/g) ?? []).sort().at(-1) ?? ""
+}
+
+function Group({
+  title,
+  logo,
+  logoFills,
+  formerly,
+  children,
+}: {
+  title: string
+  logo?: string
+  logoFills?: boolean
+  formerly?: string
+  children: ReactNode
+}) {
+  return (
+    <div className="mt-9 first:mt-0">
+      <h3 className="item-title mt-0 mb-2 flex items-center gap-4">
+        {logo && (
+          // White in both themes: the Choreo Labs mark is navy, and the
+          // Zone24x7 file has a white ground of its own.
+          <span
+            className={cn(
+              "flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border",
+              !logoFills && "bg-white p-[7px]"
+            )}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={logo}
+              alt=""
+              width={30}
+              height={30}
+              className="size-full object-contain"
+            />
+          </span>
+        )}
+        <span>
+          {title}
+          {formerly && (
+            <span className="font-normal text-muted-foreground">
+              {" "}
+              (formerly {formerly})
+            </span>
+          )}
+        </span>
+      </h3>
+      {/* Under the name rather than the logo: 44px of tile and a 16px gap. */}
+      <div className={cn(logo && "pl-[60px]")}>{children}</div>
+    </div>
+  )
+}
+
+/**
+ * The jobs held at one company, newest first. More than one makes a timeline:
+ * a rail runs down from the middle of the logo, with a dot level with each
+ * title, and the current job's dot filled in.
+ */
+function Roles({ roles }: { roles: ExperienceRole[] }) {
+  const timeline = roles.length > 1
+
+  return (
+    <ol className="m-0 list-none p-0">
+      {roles.map((role, index) => (
+        <li key={role.title} className="relative m-0">
+          {timeline && (
+            <span aria-hidden className="absolute inset-y-0 -left-[38px]">
+              <span
+                className={cn(
+                  "absolute -left-px w-0.5 bg-muted-foreground/35",
+                  // The first reaches up over the heading's margin.
+                  index === 0 ? "-top-2" : "top-0",
+                  index === roles.length - 1 ? "h-[27px]" : "bottom-0"
+                )}
+              />
+              <span
+                className={cn(
+                  "absolute top-[27px] size-[13px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2",
+                  role.isCurrent
+                    ? "border-primary bg-primary ring-4 ring-primary/20"
+                    : "border-muted-foreground bg-background"
+                )}
+              />
+            </span>
+          )}
+          <Line
+            label={role.title}
+            note={role.period}
+            current={role.isCurrent}
+          />
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+function Line({
+  label,
+  note,
+  current,
+}: {
+  label: string
+  note: string
+  current?: boolean
+}) {
+  return (
+    <div className="flex flex-wrap justify-between gap-x-8 gap-y-0.5 py-2.5">
+      <span className="text-[21px]">{label}</span>
+      <span className={current ? "text-primary" : "text-muted-foreground"}>
+        {note}
+      </span>
+    </div>
+  )
+}
+
+function Row({
+  title,
+  detail,
+  note,
+}: {
+  title: string
+  detail?: string
+  note: string
+}) {
+  return (
+    <div className="flex flex-wrap justify-between gap-x-8 gap-y-1 border-t border-border py-[22px]">
+      <div className="max-w-[540px] flex-[1_1_min(100%,240px)]">
+        <span className="block text-[21px] leading-[1.4]">{title}</span>
+        {detail && (
+          <span className="block text-muted-foreground">{detail}</span>
+        )}
+      </div>
+      <span className="text-muted-foreground">{note}</span>
+    </div>
   )
 }

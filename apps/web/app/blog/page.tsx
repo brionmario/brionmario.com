@@ -1,10 +1,12 @@
 import type { Metadata } from "next"
 
+import { BlogIndex } from "@/components/blog/blog-index"
+import { PostRow } from "@/components/blog/post-row"
+import { PageHeader, SplitSection } from "@/components/layout/section-heading"
 import { getAllBlogPosts } from "@/lib/blog-local"
 import { withTopic } from "@/lib/blog-topics"
 import { externalArticles } from "@/lib/data/articles"
-import { BlogIndex } from "@/components/blog/blog-index"
-import { CompactRow } from "@/components/cards/index-row"
+import { formatDate, plainTitle } from "@/lib/format"
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -13,45 +15,48 @@ export const metadata: Metadata = {
 }
 
 export default function BlogPage() {
-  const posts = getAllBlogPosts().map(withTopic)
-  // Posts arrive newest first, so the span of the archive is its two ends.
-  const newest = posts[0]?.year ?? ""
-  const oldest = posts[posts.length - 1]?.year ?? ""
+  const posts = getAllBlogPosts()
+  const index = posts.map(withTopic).map((post, position) => ({
+    slug: post.slug,
+    title: plainTitle(post.title),
+    topic: post.topic,
+    meta: [
+      formatDate(post.date, { month: "long", day: "numeric", year: "numeric" }),
+      post.readingTime,
+    ]
+      .filter(Boolean)
+      .join(" · "),
+    description: position === 0 ? post.description : undefined,
+    image: post.bannerImage,
+    coverFills: post.coverFills,
+  }))
 
   return (
     <>
-      <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-block)]">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <h1 className="brush m-0 text-[clamp(3.5rem,9vw,8.25rem)]">
-            Writing
-          </h1>
-          <p className="meta pb-3 text-muted-foreground">
-            {posts.length} posts · {oldest}–{newest}
-          </p>
-        </div>
-        <p className="lede mt-8 max-w-[620px] text-muted-foreground">
-          Posts on identity, the front end, and the tools in between.
-        </p>
-      </section>
+      <PageHeader
+        title="Writing"
+        lede="Posts on identity, the front end, and the tools in between."
+      />
 
-      <BlogIndex posts={posts} />
+      <BlogIndex posts={index} />
 
       {externalArticles.length > 0 && (
-        <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pb-[var(--space-section)]">
-          <p className="eyebrow mb-4 text-faint">Published elsewhere</p>
-          {externalArticles.map((article) => (
-            <CompactRow
-              key={article.url}
-              lead={article.date}
-              title={article.title}
-              trail={article.source}
-              href={article.url}
-              leadWidth="md"
-              external
-            />
-          ))}
-        </section>
+        <div className="pt-24">
+          <SplitSection title="Published elsewhere">
+            <div className="-mt-6 [&>a:first-child]:border-t-0">
+              {externalArticles.map((article) => (
+                <PostRow
+                  key={article.url}
+                  title={article.title.replace(/'/g, "’")}
+                  note={`${article.source}, ${article.date}`}
+                  href={article.url}
+                />
+              ))}
+            </div>
+          </SplitSection>
+        </div>
       )}
+      <div className="h-12" />
     </>
   )
 }

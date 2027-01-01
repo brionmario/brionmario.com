@@ -1,65 +1,32 @@
-import Link from "next/link"
-import type { ComponentProps, ReactNode } from "react"
-
 import { cn } from "@workspace/ui/lib/utils"
 
-type Variant = "solid" | "outline" | "accent"
+import { SmartLink, type SmartLinkProps } from "@/components/ui/smart-link"
+
+type Variant = "solid" | "outline"
 
 const base =
-  "inline-flex min-w-[172px] items-center justify-center px-7 py-4 text-[16px] font-semibold tracking-[-0.01em] transition-[opacity,background-color,border-color,color] duration-200"
+  "inline-flex min-h-[60px] items-center justify-center rounded-[30px] px-9 py-3 text-center font-medium transition-[opacity,border-color,color] duration-200"
 
-/*
- * Buttons keep the resting accent shadow, which is part of the printed look,
- * but nothing lifts on hover. One hover language across the site: surfaces
- * hold still and only colour changes.
- */
 const variants: Record<Variant, string> = {
-  solid:
-    "bg-foreground text-background shadow-[6px_6px_0_var(--bm-accent)] hover:opacity-85 hover:text-background",
+  solid: "bg-foreground text-background hover:text-background hover:opacity-85",
   outline:
-    "border border-border-strong text-foreground hover:border-foreground hover:text-foreground",
-  // Accent outline that fills on hover: the design's primary CTA on inner pages.
-  accent:
-    "border border-primary text-primary hover:bg-primary hover:text-primary-foreground",
+    "border-[1.5px] border-border-strong hover:border-primary hover:text-foreground",
 }
 
-interface ActionLinkProps extends Omit<
-  ComponentProps<typeof Link>,
-  "className"
-> {
+/** The class on its own, for the odd button that cannot be a `SmartLink`. */
+export function actionClass(variant: Variant, className?: string) {
+  return cn(base, variants[variant], className)
+}
+
+interface ActionLinkProps extends SmartLinkProps {
   variant?: Variant
-  className?: string
-  children: ReactNode
 }
 
-/** Internal navigation button. */
+/** The pill button. */
 export function ActionLink({
   variant = "outline",
   className,
-  children,
   ...props
 }: ActionLinkProps) {
-  return (
-    <Link className={cn(base, variants[variant], className)} {...props}>
-      {children}
-    </Link>
-  )
-}
-
-interface ActionAnchorProps extends ComponentProps<"a"> {
-  variant?: Variant
-}
-
-/** External / mailto variant of the same button. */
-export function ActionAnchor({
-  variant = "outline",
-  className,
-  children,
-  ...props
-}: ActionAnchorProps) {
-  return (
-    <a className={cn(base, variants[variant], className)} {...props}>
-      {children}
-    </a>
-  )
+  return <SmartLink className={actionClass(variant, className)} {...props} />
 }

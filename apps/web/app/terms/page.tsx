@@ -5,6 +5,7 @@ import {
   LegalDocument,
   type LegalSection,
 } from "@/components/layout/legal-document"
+import { SmartLink } from "@/components/ui/smart-link"
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -46,6 +47,25 @@ const sections: LegalSection[] = [
     body: [
       "Company names, product names and logos appearing on the site belong to their respective owners and are used only to identify the project, employer, event or technology being described. Their appearance implies no endorsement in either direction.",
     ],
+    note: (
+      <>
+        The{" "}
+        <SmartLink
+          href="https://commons.wikimedia.org/wiki/File:HCC_Crest.jpg"
+          className="text-link"
+        >
+          Holy Cross College crest
+        </SmartLink>{" "}
+        on the About page is by Cjesus, resized, and used under{" "}
+        <SmartLink
+          href="https://creativecommons.org/licenses/by-sa/4.0/"
+          className="text-link"
+        >
+          CC BY-SA 4.0
+        </SmartLink>
+        .
+      </>
+    ),
   },
   {
     heading: "No warranty",
@@ -92,25 +112,18 @@ const sections: LegalSection[] = [
 export default function TermsPage() {
   return (
     <LegalDocument
-      eyebrow="Legal / Terms"
       title="Terms"
       lede="The terms that apply to browsing this site, and how the writing, code and research on it may be used."
-      updated="22 October 2026"
+      updated="1 January 2027"
       sections={sections}
       footnote={
         <>
           Anything unclear, or a permission to ask for? Write to{" "}
-          <a
-            href={`mailto:${EMAIL}`}
-            className="text-foreground underline underline-offset-4 hover:text-primary"
-          >
+          <a href={`mailto:${EMAIL}`} className="text-link">
             {EMAIL}
           </a>
           . The companion document is the{" "}
-          <Link
-            href="/privacy"
-            className="text-foreground underline underline-offset-4 hover:text-primary"
-          >
+          <Link href="/privacy" className="text-link">
             Privacy Policy
           </Link>
           .

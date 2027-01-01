@@ -1,63 +1,81 @@
+import { ArrowLeft } from "lucide-react"
+import Link from "next/link"
+import type { ReactNode } from "react"
+
 import { cn } from "@workspace/ui/lib/utils"
 
-interface SectionHeadingProps {
-  /** Two-digit section counter, e.g. "01". */
-  index?: string
+interface PairHeadingProps {
   title: string
-  className?: string
+  /** The second line, set quieter than the first. */
+  sub: string
+  action?: ReactNode
 }
 
-/** The numbered section heading used across the site. */
-export function SectionHeading({
-  index,
-  title,
-  className,
-}: SectionHeadingProps) {
+/** A section heading in two lines: what this is, then a word about it. */
+export function PairHeading({ title, sub, action }: PairHeadingProps) {
   return (
-    <div className={cn("flex items-baseline gap-5", className)}>
-      {index && <span className="meta text-primary">{index}</span>}
-      <h2 className="section-title m-0">{title}</h2>
+    <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-7">
+      <h2 className="section-title m-0 max-w-[760px] flex-[1_1_420px]">
+        {title}
+        <br />
+        <span className="text-muted-foreground">{sub}</span>
+      </h2>
+      {action}
     </div>
   )
 }
 
-interface PageHeaderProps {
-  eyebrow?: string
-  title: string
-  lede?: string
-  aside?: string
-  className?: string
+/** The brush title and lede that open every index page. */
+export function PageHeader({ title, lede }: { title: string; lede: string }) {
+  return (
+    <section className="shell pt-[var(--space-top)]">
+      <h1 className="brush page-title m-0">{title}</h1>
+      <p className="lede mt-7 mb-0 max-w-[660px]">{lede}</p>
+    </section>
+  )
 }
 
-/** The oversized page title block that opens Projects / Writing / Research. */
-export function PageHeader({
-  eyebrow,
-  title,
-  lede,
-  aside,
-  className,
-}: PageHeaderProps) {
+interface SplitSectionProps {
+  title: string
+  blurb?: string
+  children: ReactNode
+}
+
+/** A ruled block: its name on the left, its contents on the right. */
+export function SplitSection({ title, blurb, children }: SplitSectionProps) {
   return (
-    <div
+    <section className="shell">
+      <div className="flex flex-wrap gap-x-[clamp(40px,6vw,96px)] gap-y-7 border-t border-border py-[var(--space-block)]">
+        <div className="flex-[1_1_260px]">
+          <h2 className="item-title m-0">{title}</h2>
+          {blurb && <p className="mt-2 mb-0 text-muted-foreground">{blurb}</p>}
+        </div>
+        <div className="min-w-0 flex-[2.4_1_min(100%,460px)]">{children}</div>
+      </div>
+    </section>
+  )
+}
+
+/** The way back up to an index, above the title of a detail page. */
+export function BackLink({
+  href,
+  children,
+  className,
+}: {
+  href: string
+  children: ReactNode
+  className?: string
+}) {
+  return (
+    <Link
+      href={href}
       className={cn(
-        "flex flex-wrap items-end justify-between gap-6",
+        "inline-flex items-center gap-3 font-medium text-muted-foreground hover:text-primary",
         className
       )}
     >
-      <div className="min-w-0">
-        {eyebrow && <p className="meta mb-5 text-primary">{eyebrow}</p>}
-        {/* The page title is the brush, same voice as the hero: one display
-            moment at the top, one at the close, and nothing in between. */}
-        <h1 className="brush m-0 text-[clamp(3.5rem,9vw,8.25rem)]">{title}</h1>
-        {lede && (
-          <p className="lede mt-8 max-w-[560px] text-pretty text-muted-foreground">
-            {lede}
-          </p>
-        )}
-      </div>
-      {aside && (
-        <p className="meta max-w-[340px] text-muted-foreground">{aside}</p>
-      )}
-    </div>
+      <ArrowLeft className="size-5 shrink-0" aria-hidden />
+      {children}
+    </Link>
   )
 }

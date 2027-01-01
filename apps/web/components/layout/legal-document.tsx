@@ -1,19 +1,18 @@
 import type { ReactNode } from "react"
 
 import { PageHeader } from "@/components/layout/section-heading"
-import { Reveal } from "@/components/motion/reveal"
 
 export interface LegalSection {
-  /** Heading shown beside the auto-numbered counter. */
   heading: string
   /** Paragraphs of prose. */
   body?: string[]
   /** Optional bulleted list rendered after the prose. */
   bullets?: string[]
+  /** Optional closing paragraph, for prose that needs links. */
+  note?: ReactNode
 }
 
 interface LegalDocumentProps {
-  eyebrow: string
   title: string
   lede: string
   /** Human-readable date, e.g. "22 October 2026". */
@@ -27,12 +26,10 @@ interface LegalDocumentProps {
  * The shared frame for the Privacy Policy and Terms of Service.
  *
  * The two documents differ only in their prose, so they share one layout: the
- * oversized page title the other index pages use, then numbered sections on
- * hairline rules, set at a narrower measure than the rest of the site so long
- * legal copy stays readable.
+ * brush title the index pages use, then plain sections set on the same measure
+ * as a blog post, because long legal copy is still something to read.
  */
 export function LegalDocument({
-  eyebrow,
   title,
   lede,
   updated,
@@ -41,62 +38,35 @@ export function LegalDocument({
 }: LegalDocumentProps) {
   return (
     <>
-      <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pt-[var(--space-block)] pb-[var(--space-block)]">
-        <PageHeader
-          eyebrow={eyebrow}
-          title={title}
-          lede={lede}
-          aside={`Last updated / ${updated}`}
-        />
-      </section>
+      <PageHeader title={title} lede={lede} />
 
-      <section className="mx-auto max-w-[1800px] px-[var(--gutter)] pb-[var(--space-section)]">
+      <section className="shell pt-12 pb-[var(--space-section)]">
         <div className="max-w-[760px]">
-          {sections.map((section, index) => (
-            <Reveal key={section.heading} delay={index * 45}>
-              <article className="grid gap-4 py-9">
-                <div className="flex items-baseline gap-4">
-                  <span className="eyebrow text-primary">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h2 className="m-0 text-[clamp(1.15rem,2.4vw,1.5rem)] leading-[1.2] font-extrabold tracking-[-0.025em] text-pretty">
-                    {section.heading}
-                  </h2>
-                </div>
+          <p className="m-0 text-muted-foreground">Last updated {updated}</p>
 
-                {section.body?.map((paragraph) => (
-                  <p
-                    key={paragraph}
-                    className="m-0 text-[15px] leading-[1.75] text-pretty text-muted-foreground"
-                  >
-                    {paragraph}
-                  </p>
-                ))}
-
-                {section.bullets && (
-                  <ul className="m-0 grid list-none gap-2.5 p-0">
-                    {section.bullets.map((bullet) => (
-                      <li
-                        key={bullet}
-                        className="grid grid-cols-[14px_minmax(0,1fr)] gap-3 text-[15px] leading-[1.75] text-pretty text-muted-foreground"
-                      >
-                        {/* A short accent rule for the marker, the same
-                            motif the bands and section openers use. */}
-                        <span
-                          aria-hidden
-                          className="mt-[0.75em] block h-0.5 w-3.5 bg-primary"
-                        />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </article>
-            </Reveal>
+          {sections.map((section) => (
+            <article key={section.heading} className="space-y-5 pt-14">
+              <h2 className="item-title">{section.heading}</h2>
+              {section.body?.map((paragraph) => (
+                <p key={paragraph} className="text-pretty">
+                  {paragraph}
+                </p>
+              ))}
+              {section.bullets && (
+                <ul className="list-disc space-y-3 pl-7 marker:text-primary">
+                  {section.bullets.map((bullet) => (
+                    <li key={bullet} className="pl-1.5 text-pretty">
+                      {bullet}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {section.note && <p className="text-pretty">{section.note}</p>}
+            </article>
           ))}
 
           {footnote && (
-            <p className="m-0 pt-9 text-[15px] leading-[1.75] text-pretty text-muted-foreground">
+            <p className="mt-14 mb-0 border-t border-border pt-8 text-pretty">
               {footnote}
             </p>
           )}

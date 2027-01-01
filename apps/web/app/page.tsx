@@ -1,14 +1,18 @@
+import { Building } from "@/components/home/building"
 import { HeroImmersive } from "@/components/home/hero-immersive"
-import { Lately } from "@/components/home/lately"
-import { ManifestoStage } from "@/components/home/manifesto-stage"
+import { Intro } from "@/components/home/intro"
 import { OutroCta } from "@/components/home/outro-cta"
+import { Speaking } from "@/components/home/speaking"
+import { Writing } from "@/components/home/writing"
 
 export default function HomePage() {
   return (
     <>
       <HeroImmersive />
-      <ManifestoStage />
-      <Lately />
+      <Intro />
+      <Building />
+      <Writing />
+      <Speaking />
       <OutroCta />
     </>
   )

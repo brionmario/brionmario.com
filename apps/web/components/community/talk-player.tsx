@@ -59,8 +59,8 @@ export function TalkPlayer({ engagement, className }: TalkPlayerProps) {
         alt=""
         className="absolute inset-0 size-full object-cover opacity-55 transition-opacity duration-300 group-hover:opacity-70"
       />
-      <span className="meta relative flex items-center gap-3 bg-primary px-6 py-3.5 font-medium text-primary-foreground transition-opacity duration-200 group-hover:opacity-90">
-        <Play className="size-3.5 shrink-0 fill-current" aria-hidden />
+      <span className="relative flex min-h-[60px] items-center gap-3 rounded-full bg-[#ff7f5c] px-8 font-medium text-[#1b1c20] transition-opacity duration-200 group-hover:opacity-90">
+        <Play className="size-4 shrink-0 fill-current" aria-hidden />
         Play the talk
       </span>
     </button>

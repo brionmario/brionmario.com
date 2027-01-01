@@ -50,7 +50,7 @@ const sections: LegalSection[] = [
       "Approximate location (country, and often region or city) worked out from your IP address",
       "Device, browser, operating system and screen size",
       "The page viewed, how you arrived, and how long the visit lasted",
-      "Three specific actions, if you take them: pressing play on an embedded talk, filtering the blog by topic, and clicking the email address in the footer. The first two record which talk and which topic. Nothing else on the site is counted, and nothing you type anywhere is",
+      "Three specific actions, if you take them: pressing play on an embedded talk, filtering the blog by topic, and clicking an email link. The first two record which talk and which topic. Nothing else on the site is counted, and nothing you type anywhere is",
       "A randomly generated identifier, stored in the cookies above, that links your page views into one visit",
     ],
   },
@@ -99,7 +99,6 @@ const sections: LegalSection[] = [
 export default function PrivacyPage() {
   return (
     <LegalDocument
-      eyebrow="Legal / Privacy"
       title="Privacy"
       lede="A personal site with no accounts and no advertising, and one analytics script that counts page views. Here is the full account of what that leaves."
       updated="29 November 2026"
@@ -107,17 +106,11 @@ export default function PrivacyPage() {
       footnote={
         <>
           Questions about any of this? Write to{" "}
-          <a
-            href={`mailto:${EMAIL}`}
-            className="text-foreground underline underline-offset-4 hover:text-primary"
-          >
+          <a href={`mailto:${EMAIL}`} className="text-link">
             {EMAIL}
           </a>
           . The companion document is the{" "}
-          <Link
-            href="/terms"
-            className="text-foreground underline underline-offset-4 hover:text-primary"
-          >
+          <Link href="/terms" className="text-link">
             Terms of Service
           </Link>
           .

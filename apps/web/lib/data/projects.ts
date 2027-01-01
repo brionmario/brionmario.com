@@ -23,6 +23,18 @@ export interface Project {
 }
 
 /**
+ * Sites that repos still link to but that no longer load. Listed by address, so
+ * giving a repo a working website on GitHub brings its link back by itself.
+ */
+const DEAD_SITES = new Set([
+  "https://identity-apps.vercel.app",
+  "https://gatsbystartermain82236.gatsbyjs.io/",
+  "https://php-starter-seed.herokuapp.com",
+  "https://html-starter.netlify.com",
+  "https://jquery-mobile-starter.herokuapp.com/",
+])
+
+/**
  * The projects index, straight from GitHub.
  *
  * Membership is the `featured-project` topic and nothing else: tag a repo on
@@ -31,9 +43,8 @@ export interface Project {
  * as well as its GitHub description reads. There is deliberately no curated
  * list to keep in sync; the repo is the single source of truth.
  */
-export const projects: Project[] = ghProjects as Project[]
-
-/** What the repo is written in: the language GitHub reports, else its first tag. */
-export function projectTech(project: Project): string {
-  return project.language ?? project.tags[0] ?? ""
-}
+export const projects: Project[] = (ghProjects as Project[]).map((project) =>
+  project.homepage && DEAD_SITES.has(project.homepage)
+    ? { ...project, homepage: undefined }
+    : project
+)

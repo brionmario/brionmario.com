@@ -11,6 +11,8 @@ export interface LocalBlogPost {
   date: string
   description: string
   bannerImage?: string
+  /** Whether the banner can be cropped to fill a tall card. */
+  coverFills?: boolean
   tags: string[]
   readingTime?: string
   content: string
@@ -51,14 +53,36 @@ function tagsFor(slug: string): string[] {
 function stripLeadingTitleHeading(content: string, title: string): string {
   if (!title) return content
 
+  // Compared on letters and digits alone: the heading carries Markdown that the
+  // frontmatter title does not, such as escaped backticks, bold or a link.
   const normalise = (value: string) =>
-    value.replace(/\s+/g, " ").trim().toLowerCase()
+    value
+      .replace(/^\[(.*)\]\(.*$/, "$1")
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}]/gu, "")
 
   const match = content.match(/^\s*#\s+(.+?)\s*(?:\r?\n|$)/)
   const heading = match?.[1]
-  if (!match || !heading || normalise(heading) !== normalise(title)) {
-    return content
-  }
+  if (!match || !heading) return content
+
+  // Medium cuts long titles off with an ellipsis, so a cut title only has to
+  // match the start of the heading.
+  const cut = /(…|\.\.\.)$/.test(title.trim())
+  const same = cut
+    ? normalise(heading).startsWith(normalise(title))
+    : normalise(heading) === normalise(title)
+  if (!same) return content
+
+  return content.slice(match[0].length).replace(/^\s*\r?\n/, "")
+}
+
+/**
+ * Medium repeats a post's subtitle as a heading straight after the title. The
+ * page shows it as the description already, so a matching one is dropped.
+ */
+function stripLeadingSubtitle(content: string, subtitle: string): string {
+  const match = content.match(/^\s*#{2,6}\s+(.+?)\s*(?:\r?\n|$)/)
+  if (!subtitle || match?.[1] !== subtitle.trim()) return content
 
   return content.slice(match[0].length).replace(/^\s*\r?\n/, "")
 }
@@ -80,7 +104,10 @@ export function getBlogPost(slug: string): LocalBlogPost | null {
   const raw = fs.readFileSync(filePath, "utf-8")
   const { data, content } = matter(raw)
   const title: string = data.title ?? ""
-  const body = stripLeadingTitleHeading(content, title)
+  const body = stripLeadingSubtitle(
+    stripLeadingTitleHeading(content, title),
+    data.description ?? ""
+  )
 
   // Three of these fields arrive empty from the importer. Each falls back in
   // the same order: a hand-written override first, because it is the only one
@@ -95,6 +122,7 @@ export function getBlogPost(slug: string): LocalBlogPost | null {
     date: data.date ?? "",
     description: override.description || data.description || summaryFrom(body),
     bannerImage: data.bannerImage ?? data.ogImage ?? undefined,
+    coverFills: override.coverFills,
     tags: importedTags.length > 0 ? importedTags : tagsFor(slug),
     readingTime:
       override.readingTime || data.readingTime || readingTimeFor(body),
